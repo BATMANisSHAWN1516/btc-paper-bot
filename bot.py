@@ -32,6 +32,13 @@ CFG = {
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70},
+    # --- Fix added 2026-12-13 after the 7:15 AM loss (see CHANGELOG.md) ---
+    # Use the average BTC price over the last N seconds instead of the latest tick,
+    # matching how Kalshi settles on a 60-second average.  0 = old behaviour.
+    "smooth_seconds": 60,
+    # Skip "discounts" bigger than this: they usually mean bad data, not a bargain.
+    # None = old behaviour (no cap).
+    "max_edge": 0.25,
     "min_left": 2.0, "max_left": 6.0,
     "min_cushion": 25.0,
     "min_edge": 0.08,
@@ -53,7 +60,7 @@ CHALLENGE = os.path.join(DATA, "challenge.csv")
 CH_COLS = ["day", "venue", "start", "end", "result", "trades", "wins"]
 TRADE_COLS = ["venue", "window_close_utc", "market", "entered_utc", "side", "minutes_left",
               "btc_price", "strike", "cushion", "sigma", "fair", "price", "edge",
-              "contracts", "cost", "fee", "status", "result", "pnl", "bankroll_after", "book"]
+              "contracts", "cost", "fee", "status", "result", "pnl", "bankroll_after", "book", "rules"]
 PAIR_COLS = ["venue", "window_close_utc", "market", "seen_utc", "minutes_left",
              "up_ask", "down_ask", "total", "fee_per_pair", "profit_per_pair_if_filled"]
 UA = {"User-Agent": "paper-bot/1.0", "Accept": "application/json"}
@@ -249,9 +256,10 @@ def migrate(st):
     if os.path.exists(TRADES):
         with open(TRADES) as f:
             old = list(csv.DictReader(f))
-        if old and "book" not in old[0]:
+        if old and list(old[0].keys()) != TRADE_COLS:
             for r in old:
-                r["book"] = r["venue"]
+                r["book"] = r.get("book") or r["venue"]
+                r["rules"] = r.get("rules") or "v1 (latest tick, no cap)"
             with open(TRADES, "w", newline="") as f:
                 w = csv.DictWriter(f, fieldnames=TRADE_COLS); w.writeheader()
                 for r in old:
@@ -293,10 +301,22 @@ def append_csv(path, cols, row):
         w.writerow({k: row.get(k, "") for k in cols})
 
 
+def RULES_TAG():
+    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']})"
+
+
+SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
+             "btc_raw", "smooth_seconds", "max_edge"]
+
+
 def snapshot(row):
     p = os.path.join(DATA, "snapshots", now().strftime("%Y-%m-%d") + ".csv")
+    if os.path.exists(p):
+        with open(p) as f:
+            if "btc_raw" not in f.readline():
+                p = p[:-4] + "-v2.csv"      # older file without the new columns: start a new one
     os.makedirs(os.path.dirname(p), exist_ok=True)
-    append_csv(p, ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask"], row)
+    append_csv(p, SNAP_COLS, row)
 
 
 # ---------------------------------------------------------------- Settlement
@@ -411,15 +431,23 @@ def run(minutes):
     os.makedirs(DATA, exist_ok=True)
     st = load_state()
     btc = Btc()
+    ticks = []
     sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
     st["sessions"].append(sess)
     end = time.time() + minutes * 60
     last_save = last_commit = time.time()
     challenge_tick(st)
+    log(f"Rules: smooth_seconds={CFG['smooth_seconds']} max_edge={CFG['max_edge']}")
     log(f"Paper bot started for {minutes} min. Bankrolls: {st['bankroll']}")
     while time.time() < end:
         loop_t = time.time()
-        price = btc.price()
+        raw = btc.price()
+        price = raw
+        if raw is not None:
+            ticks.append((time.time(), raw))
+            ticks[:] = [x for x in ticks if time.time() - x[0] <= max(CFG["smooth_seconds"], 1)]
+            if CFG["smooth_seconds"]:
+                price = sum(x[1] for x in ticks) / len(ticks)
         sigma = btc.sigma()
         if price is not None:
             for v in CFG["venues"]:
@@ -431,7 +459,8 @@ def run(minutes):
                     fair_up = phi((price - m["strike"]) / (sigma * math.sqrt(max(left, 0.05))))
                     snapshot({"utc": iso(now()), "venue": v, "market": m["id"], "minutes_left": round(left, 2),
                               "btc": price, "strike": m["strike"], "sigma": round(sigma, 2),
-                              "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"]})
+                              "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"],
+                              "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"]})
                     # pair idea: both sides cheap at once
                     ua, da = m["up_ask"], m["down_ask"]
                     if ua and da and ua < CFG["pair_each_under"] and da < CFG["pair_each_under"] and key not in st["pair_windows"]:
@@ -460,6 +489,9 @@ def run(minutes):
                     edge = fair - ask
                     if edge < CFG["min_edge"]:
                         continue
+                    if CFG["max_edge"] is not None and edge > CFG["max_edge"]:
+                        log(f"SKIP {v} {m['id']}: discount {edge*100:.0f}c is too big to trust (likely a price spike)")
+                        continue
                     bought = False
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
@@ -470,7 +502,7 @@ def run(minutes):
                              "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
                              "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,
                              "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
-                             "status": "open"}
+                             "status": "open", "rules": RULES_TAG()}
                         st["pending"].append(t); bought = True
                         log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (fair {fair:.2f}, edge {edge:+.2f}, {left:.1f} min left, cushion ${cushion:.0f})")
                     if ch_ok:
@@ -483,7 +515,7 @@ def run(minutes):
                                 "entered_utc": iso(now()), "side": side, "minutes_left": round(left, 2), "btc_price": price,
                                 "strike": m["strike"], "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4),
                                 "price": ask, "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2),
-                                "fee": fee(v, ask, n), "status": "open"})
+                                "fee": fee(v, ask, n), "status": "open", "rules": RULES_TAG()})
                             ch["trades"] += 1; bought = True
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
