@@ -1,12 +1,12 @@
 name: Paper bot (no real money)
 on:
   schedule:
-    - cron: "0 2 * * *"   # every night at 02:00 UTC (9 PM Eastern), runs ~5.5 hours
+    - cron: "0 */6 * * *"   # every 6 hours, around the clock (public repo = free minutes)
   workflow_dispatch:
     inputs:
       minutes:
         description: "How many minutes to watch the market"
-        default: "330"
+        default: "340"
 permissions:
   contents: write
 concurrency:
@@ -26,7 +26,7 @@ jobs:
       - name: Watch the market and paper-trade
         env:
           AUTOCOMMIT: "1"
-        run: python -u bot.py "${{ github.event.inputs.minutes || '330' }}"
+        run: python -u bot.py "${{ github.event.inputs.minutes || '340' }}"
       - name: Write report and save
         if: always()
         run: |

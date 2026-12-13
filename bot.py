@@ -373,7 +373,7 @@ def run(minutes):
             checkpoint("results update"); last_commit = time.time()
         time.sleep(max(1, CFG["poll_seconds"] - (time.time() - loop_t)))
     # let the last windows finish and settle
-    deadline = time.time() + 20 * 60
+    deadline = time.time() + 10 * 60
     while st["pending"] and time.time() < deadline:
         settle(st, btc, force_proxy=time.time() > deadline - 60)
         time.sleep(30)
@@ -384,4 +384,4 @@ def run(minutes):
 
 
 if __name__ == "__main__":
-    run(float(sys.argv[1]) if len(sys.argv) > 1 else 330)
+    run(float(sys.argv[1]) if len(sys.argv) > 1 else 340)
