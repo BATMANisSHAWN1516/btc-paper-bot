@@ -1,7 +1,7 @@
 name: Paper bot (no real money)
 on:
   schedule:
-    - cron: "0 */6 * * *"   # every 6 hours, around the clock (public repo = free minutes)
+    - cron: "23 */6 * * *"  # backup only: GitHub often skips top-of-hour schedules. Each run also starts the next one (last step).
   workflow_dispatch:
     inputs:
       minutes:
@@ -10,6 +10,7 @@ on:
 permissions:
   contents: write
   issues: write
+  actions: write
 concurrency:
   group: paper-bot
   cancel-in-progress: false
@@ -37,3 +38,11 @@ jobs:
           git commit -qm "results $(date -u +%F)" || true
           git pull -q --rebase || true
           git push -q
+      - name: Start the next run (keeps it going 24/7 even if GitHub skips a schedule)
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          curl -sf -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/actions/workflows/paper-bot.yml/dispatches" \
+            -d '{"ref":"main","inputs":{"minutes":"340"}}' && echo "next run requested"
