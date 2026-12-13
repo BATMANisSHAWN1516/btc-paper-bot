@@ -1,74 +1,13 @@
 {
  "bankroll": {
-  "kalshi": 422.73,
+  "kalshi": 426.05,
   "polymarket": 400.0,
-  "kalshi-6pct": 447.04,
+  "kalshi-6pct": 454.11,
   "polymarket-6pct": 400.0,
-  "kalshi-challenge": 17.35,
+  "kalshi-challenge": 21.71,
   "polymarket-challenge": 10.0
  },
- "pending": [
-  {
-   "venue": "kalshi",
-   "book": "kalshi",
-   "window_close_utc": "2026-12-13T08:15:00Z",
-   "market": "KXBTC15M-26DEC130315-15",
-   "entered_utc": "2026-12-13T08:09:01Z",
-   "side": "down",
-   "minutes_left": 5.97,
-   "btc_price": 48579.1,
-   "strike": 48627.46,
-   "cushion": 48.36,
-   "sigma": 18.08,
-   "fair": 0.8632,
-   "price": 0.78,
-   "edge": 0.0832,
-   "contracts": 16,
-   "cost": 12.48,
-   "fee": 0.2,
-   "status": "open"
-  },
-  {
-   "venue": "kalshi",
-   "book": "kalshi-6pct",
-   "window_close_utc": "2026-12-13T08:15:00Z",
-   "market": "KXBTC15M-26DEC130315-15",
-   "entered_utc": "2026-12-13T08:09:01Z",
-   "side": "down",
-   "minutes_left": 5.97,
-   "btc_price": 48579.1,
-   "strike": 48627.46,
-   "cushion": 48.36,
-   "sigma": 18.08,
-   "fair": 0.8632,
-   "price": 0.78,
-   "edge": 0.0832,
-   "contracts": 34,
-   "cost": 26.52,
-   "fee": 0.41,
-   "status": "open"
-  },
-  {
-   "venue": "kalshi",
-   "book": "kalshi-challenge",
-   "window_close_utc": "2026-12-13T08:15:00Z",
-   "market": "KXBTC15M-26DEC130315-15",
-   "entered_utc": "2026-12-13T08:09:01Z",
-   "side": "down",
-   "minutes_left": 5.97,
-   "btc_price": 48579.1,
-   "strike": 48627.46,
-   "cushion": 48.36,
-   "sigma": 18.08,
-   "fair": 0.8632,
-   "price": 0.78,
-   "edge": 0.0832,
-   "contracts": 21,
-   "cost": 16.38,
-   "fee": 0.26,
-   "status": "open"
-  }
- ],
+ "pending": [],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
@@ -102,7 +41,7 @@
    "day": "2026-12-13",
    "status": "active",
    "trades": 2,
-   "wins": 1
+   "wins": 2
   },
   "polymarket": {
    "day": "2026-12-13",
