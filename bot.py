@@ -351,21 +351,20 @@ def challenge_tick(st):
                 ch["status"] = "BUST"
                 log(f"CHALLENGE {v}: busted - done for the day")
         if ch["day"] != et_day() and not busy:
-            append_csv(CHALLENGE, CH_COLS, {"day": ch["day"], "venue": v, "start": c["start"],
+            append_csv(CHALLENGE, CH_COLS, {"day": ch["day"], "venue": v, "start": ch.get("start", c["start"]),
                        "end": st["bankroll"][acct], "result": ch["status"] if ch["status"] != "active" else "ENDED-UNDER",
                        "trades": ch["trades"], "wins": ch["wins"]})
-            # v2.5: Shawn's choice - every day starts with $10. On a HIT day $37.70 is pay;
-            # whatever else is left goes into a reserve that pays future $10 seeds. If the
-            # reserve can't cover a seed, the shortfall is logged as money Shawn would add.
+            # v2.5 (Shawn's pick): on a HIT day $37.70 is pay and everything above it becomes
+            # the next day's starting stake (at least $10). Any other day: what's left carries
+            # over, and the top-up to $10 is logged as money Shawn would add.
             end = st["bankroll"][acct]
-            left = end - c["target"] if ch["status"] == "HIT" else end
-            res = st.setdefault("challenge_reserve", {}).get(v, 0.0) + left - c["start"]
-            added = round(max(0.0, -res), 2)
-            st["challenge_reserve"][v] = round(max(0.0, res), 2)
+            nxt = end - c["target"] if ch["status"] == "HIT" else end
+            added = round(max(0.0, c["start"] - nxt), 2)
+            nxt = round(max(c["start"], nxt), 2)
             st.setdefault("challenge_added", {})[v] = round(st.get("challenge_added", {}).get(v, 0.0) + added, 2)
-            log(f"CHALLENGE {v}: new day. reserve ${st['challenge_reserve'][v]:.2f}, you'd add ${added:.2f}")
-            chs[v] = {"day": et_day(), "status": "active", "trades": 0, "wins": 0}
-            st["bankroll"][acct] = c["start"]
+            log(f"CHALLENGE {v}: new day starts with ${nxt:.2f} (you'd add ${added:.2f})")
+            chs[v] = {"day": et_day(), "status": "active", "trades": 0, "wins": 0, "start": nxt}
+            st["bankroll"][acct] = nxt
 
 
 def alert(settled, st):

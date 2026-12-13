@@ -4,7 +4,7 @@ import csv, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(ROOT, "data")
 
-CH_OUT = ["day", "venue", "start", "end", "result", "trades", "wins", "today", "kept_as_pay", "extra_toward_tomorrow", "you_add_tomorrow"]
+CH_OUT = ["day", "venue", "start", "end", "result", "trades", "wins", "today", "kept_as_pay", "tomorrow_starts_with", "you_add_tomorrow"]
 
 
 def carry(end, result, target=37.70, seed=10.0):
@@ -12,7 +12,8 @@ def carry(end, result, target=37.70, seed=10.0):
     end = float(end)
     pay = target if result == "HIT" else 0.0
     extra = round(max(0.0, end - target), 2) if result == "HIT" else 0.0
-    return [pay, extra, round(max(0.0, seed - extra), 2)]
+    nxt = extra if result == "HIT" else end
+    return [pay, round(max(seed, nxt), 2), round(max(0.0, seed - nxt), 2)]
 
 
 def rows(name):
@@ -73,13 +74,13 @@ lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
           f"Finished days: {len(ch)}, hit the target: {sum(r['result'] == 'HIT' for r in ch)}, busted: {sum(r['result'] == 'BUST' for r in ch)}", ""]
 for v, c in live.items():
     lines.append(f"- Today on {v}: ${st['bankroll'].get(v + '-challenge', 0):.2f} after {c['trades']} trades ({c['status']}); "
-                 f"reserve ${st.get('challenge_reserve', {}).get(v, 0):.2f}, you'd have added ${st.get('challenge_added', {}).get(v, 0):.2f} so far")
+                 f"started with ${c.get('start', 10):.2f}, you'd have added ${st.get('challenge_added', {}).get(v, 0):.2f} so far")
 with open(os.path.join(D, "challenge_days.csv"), "w", newline="") as f:
     w = csv.writer(f); w.writerow(CH_OUT)
     for r in ch:
         w.writerow([r[k] for k in CH_OUT[:7]] + ["no"] + carry(r["end"], r["result"]))
     for v, c in live.items():
-        w.writerow([c["day"], v, 10, st["bankroll"].get(v + "-challenge", 10), c["status"], c["trades"], c["wins"], "yes"] + carry(st["bankroll"].get(v + "-challenge", 10), c["status"]))
+        w.writerow([c["day"], v, c.get("start", 10), st["bankroll"].get(v + "-challenge", 10), c["status"], c["trades"], c["wins"], "yes"] + carry(st["bankroll"].get(v + "-challenge", 10), c["status"]))
 open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines) + "\n")
 json.dump(summ, open(os.path.join(D, "summary.json"), "w"), indent=1, default=str)
 print("report written")
