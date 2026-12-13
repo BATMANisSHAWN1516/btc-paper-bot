@@ -72,6 +72,8 @@ ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
           f"Finished days: {len(ch)}, hit the target: {sum(r['result'] == 'HIT' for r in ch)}, busted: {sum(r['result'] == 'BUST' for r in ch)}", ""]
+for a, info in st.get("paused", {}).items():
+    lines.insert(1, f"> **PAUSED: {a}** since {info['at']} ({info['why']}). Logging only, no new buys until turned back on.")
 for v, c in live.items():
     lines.append(f"- Today on {v}: ${st['bankroll'].get(v + '-challenge', 0):.2f} after {c['trades']} trades ({c['status']}); "
                  f"started with ${c.get('start', 10):.2f}, you'd have added ${st.get('challenge_added', {}).get(v, 0):.2f} so far")

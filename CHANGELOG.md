@@ -95,3 +95,11 @@ After each Kalshi paper buy, the bot reads Kalshi's public order book and logs i
 many contracts were really for sale at our price or better, next to our biggest order. If that number
 is often smaller than our order, the paper results are too rosy. Read-only; never places orders.
 Undo: revert this commit.
+
+## v2.7 safety switch (2026-12-13, Shawn asked for it)
+The 3% and 6% accounts pause themselves (keep logging, stop buying) if either:
+- the balance falls 25% below its highest point, or
+- the last 30 trades won less often than they cost (average price + fee per contract).
+A paused account stays paused until Shawn and Claude review and turn it back on
+(delete it from "paused" in data/state.json). The README shows a PAUSED banner.
+Undo: set `"pause_drawdown": 0` in CFG.

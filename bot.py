@@ -46,6 +46,9 @@ CFG = {
     "min_cushion": 25.0,
     "min_edge": 0.08,
     "stop_on_realized": True,
+    # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
+    # 25% below its highest balance, or its last 30 trades won less often than they cost.
+    "pause_drawdown": 0.25, "pause_lookback": 30,
     "session_stop": -0.10,
     "pair_each_under": 0.45,
     "poll_seconds": 10,
@@ -323,7 +326,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.6 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.7 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -447,6 +450,38 @@ def settle(st, btc, force_proxy=False):
     alert(settled, st)
 
 
+def guard(st):
+    """v2.7 safety switch for the 3%/6% accounts. Paused accounts keep logging but stop buying.
+    To turn one back on: delete it from "paused" in data/state.json (and its "peak" if you want a fresh high)."""
+    if not CFG.get("pause_drawdown"):
+        return
+    paused, peak = st.setdefault("paused", {}), st.setdefault("peak", {})
+    rows = []
+    if os.path.exists(TRADES):
+        with open(TRADES) as f:
+            rows = list(csv.DictReader(f))
+    for acct, bal in st["bankroll"].items():
+        if acct.endswith("-challenge"):
+            continue
+        mine = [r for r in rows if r.get("book") == acct and r.get("result") in ("WIN", "LOSS")]
+        hist = [float(r["bankroll_after"]) for r in mine if r.get("bankroll_after")]
+        peak[acct] = round(max([peak.get(acct, CFG["start_bankroll"]), bal] + hist), 2)
+        if acct in paused:
+            continue
+        why = None
+        if bal < peak[acct] * (1 - CFG["pause_drawdown"]):
+            why = f"down {100 * (1 - bal / peak[acct]):.0f}% from its high of ${peak[acct]:.2f}"
+        last = mine[-CFG["pause_lookback"]:]
+        if len(last) >= CFG["pause_lookback"]:
+            wr = sum(r["result"] == "WIN" for r in last) / len(last)
+            be = sum(float(r["price"]) + float(r["fee"]) / max(1, int(r["contracts"])) for r in last) / len(last)
+            if wr < be:
+                why = f"last {len(last)} trades won {wr*100:.0f}%, needed {be*100:.0f}% to break even"
+        if why:
+            paused[acct] = {"at": iso(now()), "why": why, "bankroll": bal}
+            log(f"PAUSED {acct}: {why}. No new buys until turned back on.")
+
+
 def checkpoint(label):
     """On GitHub, save results to the repo so they survive and show up on the phone."""
     if not os.environ.get("AUTOCOMMIT"):
@@ -472,6 +507,7 @@ def run(minutes):
     end = time.time() + minutes * 60
     last_save = last_commit = time.time()
     challenge_tick(st)
+    guard(st)
     log(f"Rules: smooth_seconds={CFG['smooth_seconds']} max_edge={CFG['max_edge']}")
     log(f"Paper bot started for {minutes} min. Bankrolls: {st['bankroll']}")
     while time.time() < end:
@@ -558,7 +594,7 @@ def run(minutes):
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
-                        if acct in sess["stopped"] or n < 1:
+                        if acct in sess["stopped"] or acct in st.get("paused", {}) or n < 1:
                             continue
                         t = {"venue": v, "book": acct, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
                              "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
@@ -593,6 +629,7 @@ def run(minutes):
                                 log(f"depth check failed: {e}")
         settle(st, btc)
         challenge_tick(st)
+        guard(st)
         for v in list(st["bankroll"]):
             if v not in sess["stopped"] and not v.endswith("-challenge"):
                 # v2.6: the -10% stop counts money actually lost, not trades still open
