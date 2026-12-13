@@ -56,7 +56,8 @@
    "result": "WIN",
    "pnl": "1.21",
    "bankroll_after": "401.21",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -79,7 +80,8 @@
    "result": "WIN",
    "pnl": "6.18",
    "bankroll_after": "407.39",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -102,7 +104,8 @@
    "result": "WIN",
    "pnl": "5.83",
    "bankroll_after": "413.22",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -125,7 +128,8 @@
    "result": "WIN",
    "pnl": "2.43",
    "bankroll_after": "402.43",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -148,7 +152,8 @@
    "result": "WIN",
    "pnl": "12.72",
    "bankroll_after": "415.15",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -171,7 +176,8 @@
    "result": "WIN",
    "pnl": "11.99",
    "bankroll_after": "427.14",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -194,7 +200,8 @@
    "result": "WIN",
    "pnl": "9.51",
    "bankroll_after": "422.73",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -217,7 +224,8 @@
    "result": "WIN",
    "pnl": "19.9",
    "bankroll_after": "447.04",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -240,7 +248,8 @@
    "result": "WIN",
    "pnl": "7.35",
    "bankroll_after": "17.35",
-   "book": "kalshi-challenge"
+   "book": "kalshi-challenge",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -263,7 +272,8 @@
    "result": "WIN",
    "pnl": "3.32",
    "bankroll_after": "426.05",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -286,7 +296,8 @@
    "result": "WIN",
    "pnl": "7.07",
    "bankroll_after": "454.11",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -309,7 +320,8 @@
    "result": "WIN",
    "pnl": "4.36",
    "bankroll_after": "21.71",
-   "book": "kalshi-challenge"
+   "book": "kalshi-challenge",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -332,7 +344,8 @@
    "result": "WIN",
    "pnl": "1.84",
    "bankroll_after": "427.89",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -355,7 +368,8 @@
    "result": "WIN",
    "pnl": "4.07",
    "bankroll_after": "458.18",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -378,7 +392,8 @@
    "result": "WIN",
    "pnl": "3.15",
    "bankroll_after": "24.86",
-   "book": "kalshi-challenge"
+   "book": "kalshi-challenge",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -401,7 +416,8 @@
    "result": "WIN",
    "pnl": "2.68",
    "bankroll_after": "430.57",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -424,7 +440,8 @@
    "result": "WIN",
    "pnl": "5.91",
    "bankroll_after": "464.09",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -447,7 +464,8 @@
    "result": "WIN",
    "pnl": "5.37",
    "bankroll_after": "30.23",
-   "book": "kalshi-challenge"
+   "book": "kalshi-challenge",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -470,7 +488,8 @@
    "result": "LOSS",
    "pnl": "-13.67",
    "bankroll_after": "416.9",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -493,7 +512,8 @@
    "result": "LOSS",
    "pnl": "-29.41",
    "bankroll_after": "434.68",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -516,7 +536,8 @@
    "result": "LOSS",
    "pnl": "-30.2",
    "bankroll_after": "0.03",
-   "book": "kalshi-challenge"
+   "book": "kalshi-challenge",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -539,7 +560,8 @@
    "result": "WIN",
    "pnl": "12.06",
    "bankroll_after": "428.96",
-   "book": "kalshi"
+   "book": "kalshi",
+   "rules": "v1 (latest tick, no cap)"
   },
   {
    "venue": "kalshi",
@@ -562,7 +584,8 @@
    "result": "WIN",
    "pnl": "25.08",
    "bankroll_after": "459.76",
-   "book": "kalshi-6pct"
+   "book": "kalshi-6pct",
+   "rules": "v1 (latest tick, no cap)"
   }
  ],
  "pair_rows": [],
@@ -598,6 +621,18 @@
    "stopped": {
     "kalshi-6pct": "2026-12-13T12:25:01Z"
    }
+  },
+  {
+   "started": "2026-12-13T12:41:22Z",
+   "start_bankroll": {
+    "kalshi": 428.96,
+    "polymarket": 400.0,
+    "kalshi-6pct": 459.76,
+    "polymarket-6pct": 400.0,
+    "kalshi-challenge": 0.03,
+    "polymarket-challenge": 10.0
+   },
+   "stopped": {}
   }
  ],
  "pending": []

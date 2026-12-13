@@ -52,6 +52,18 @@
    "stopped": {
     "kalshi-6pct": "2026-12-13T12:25:01Z"
    }
+  },
+  {
+   "started": "2026-12-13T12:41:22Z",
+   "start_bankroll": {
+    "kalshi": 428.96,
+    "polymarket": 400.0,
+    "kalshi-6pct": 459.76,
+    "polymarket-6pct": 400.0,
+    "kalshi-challenge": 0.03,
+    "polymarket-challenge": 10.0
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
