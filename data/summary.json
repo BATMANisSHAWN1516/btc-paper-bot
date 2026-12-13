@@ -1,12 +1,12 @@
 {
  "venues": {
   "kalshi": {
-   "trades": 21,
+   "trades": 22,
    "wins": 20,
-   "pnl": 113.61,
-   "avg_price": 0.662,
-   "avg_fair": 0.81,
-   "bankroll": 513.61
+   "pnl": 98.1,
+   "avg_price": 0.663,
+   "avg_fair": 0.809,
+   "bankroll": 498.1
   },
   "polymarket": {
    "trades": 0,
@@ -17,12 +17,12 @@
    "bankroll": 400.0
   },
   "kalshi-6pct": {
-   "trades": 21,
+   "trades": 22,
    "wins": 20,
-   "pnl": 260.89,
-   "avg_price": 0.662,
-   "avg_fair": 0.81,
-   "bankroll": 660.89
+   "pnl": 220.7,
+   "avg_price": 0.663,
+   "avg_fair": 0.809,
+   "bankroll": 620.7
   },
   "polymarket-6pct": {
    "trades": 0,
@@ -1160,6 +1160,54 @@
    "result": "WIN",
    "pnl": "24.14",
    "bankroll_after": "660.89",
+   "book": "kalshi-6pct",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T21:15:00Z",
+   "market": "KXBTC15M-26DEC131615-15",
+   "entered_utc": "2026-12-13T21:09:50Z",
+   "side": "up",
+   "minutes_left": "5.15",
+   "btc_price": "47970.5",
+   "strike": "47941.19",
+   "cushion": "29.31",
+   "sigma": "15.91",
+   "fair": "0.7914",
+   "price": "0.69",
+   "edge": "0.1014",
+   "contracts": "22",
+   "cost": "15.18",
+   "fee": "0.33",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-15.51",
+   "bankroll_after": "498.1",
+   "book": "kalshi",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T21:15:00Z",
+   "market": "KXBTC15M-26DEC131615-15",
+   "entered_utc": "2026-12-13T21:09:50Z",
+   "side": "up",
+   "minutes_left": "5.15",
+   "btc_price": "47970.5",
+   "strike": "47941.19",
+   "cushion": "29.31",
+   "sigma": "15.91",
+   "fair": "0.7914",
+   "price": "0.69",
+   "edge": "0.1014",
+   "contracts": "57",
+   "cost": "39.33",
+   "fee": "0.86",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-40.19",
+   "bankroll_after": "620.7",
    "book": "kalshi-6pct",
    "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
   }
