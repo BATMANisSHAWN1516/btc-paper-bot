@@ -1,12 +1,12 @@
 {
  "venues": {
   "kalshi": {
-   "trades": 7,
+   "trades": 8,
    "wins": 7,
-   "pnl": 30.57,
-   "avg_price": 0.743,
-   "avg_fair": 0.858,
-   "bankroll": 430.57
+   "pnl": 16.9,
+   "avg_price": 0.669,
+   "avg_fair": 0.852,
+   "bankroll": 416.9
   },
   "polymarket": {
    "trades": 0,
@@ -17,12 +17,12 @@
    "bankroll": 400.0
   },
   "kalshi-6pct": {
-   "trades": 7,
+   "trades": 8,
    "wins": 7,
-   "pnl": 64.09,
-   "avg_price": 0.743,
-   "avg_fair": 0.858,
-   "bankroll": 464.09
+   "pnl": 34.68,
+   "avg_price": 0.669,
+   "avg_fair": 0.852,
+   "bankroll": 434.68
   },
   "polymarket-6pct": {
    "trades": 0,
@@ -447,6 +447,75 @@
    "result": "WIN",
    "pnl": "5.37",
    "bankroll_after": "30.23",
+   "book": "kalshi-challenge"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T12:15:00Z",
+   "market": "KXBTC15M-26DEC130715-15",
+   "entered_utc": "2026-12-13T12:11:41Z",
+   "side": "up",
+   "minutes_left": "3.31",
+   "btc_price": "47700.96",
+   "strike": "47658.14",
+   "cushion": "42.82",
+   "sigma": "26.94",
+   "fair": "0.8087",
+   "price": "0.15",
+   "edge": "0.6587",
+   "contracts": "86",
+   "cost": "12.9",
+   "fee": "0.77",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-13.67",
+   "bankroll_after": "416.9",
+   "book": "kalshi"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T12:15:00Z",
+   "market": "KXBTC15M-26DEC130715-15",
+   "entered_utc": "2026-12-13T12:11:41Z",
+   "side": "up",
+   "minutes_left": "3.31",
+   "btc_price": "47700.96",
+   "strike": "47658.14",
+   "cushion": "42.82",
+   "sigma": "26.94",
+   "fair": "0.8087",
+   "price": "0.15",
+   "edge": "0.6587",
+   "contracts": "185",
+   "cost": "27.75",
+   "fee": "1.66",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-29.41",
+   "bankroll_after": "434.68",
+   "book": "kalshi-6pct"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T12:15:00Z",
+   "market": "KXBTC15M-26DEC130715-15",
+   "entered_utc": "2026-12-13T12:11:41Z",
+   "side": "up",
+   "minutes_left": "3.31",
+   "btc_price": "47700.96",
+   "strike": "47658.14",
+   "cushion": "42.82",
+   "sigma": "26.94",
+   "fair": "0.8087",
+   "price": "0.15",
+   "edge": "0.6587",
+   "contracts": "190",
+   "cost": "28.5",
+   "fee": "1.7",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-30.2",
+   "bankroll_after": "0.03",
    "book": "kalshi-challenge"
   }
  ],
