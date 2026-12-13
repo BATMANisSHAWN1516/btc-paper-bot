@@ -4,6 +4,9 @@ import csv, json, os
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(ROOT, "data")
 
+CH_OUT = ["day", "venue", "start", "end", "result", "trades", "wins", "today"]
+
+
 def rows(name):
     p = os.path.join(D, name)
     return list(csv.DictReader(open(p))) if os.path.exists(p) else []
@@ -19,6 +22,7 @@ lines_note = "Accounts ending in -6pct copy the same trades with 6% bets instead
 for r in trades:
     r.setdefault("book", r["venue"]); r["book"] = r["book"] or r["venue"]
 books = ["kalshi", "polymarket"] + sorted(({r["book"] for r in trades} | set(st.get("bankroll", {}))) - {"kalshi", "polymarket"})
+books = [b for b in books if not b.endswith("-challenge")]
 for v in books:
     t = [r for r in trades if r["book"] == v]
     w = sum(r["result"] == "WIN" for r in t)
@@ -42,6 +46,18 @@ with open(os.path.join(D, "venues.csv"), "w", newline="") as f:
     w = csv.writer(f); w.writerow(["venue", "trades", "wins", "win_rate", "avg_price", "avg_fair", "pnl", "bankroll"])
     for v, x in summ["venues"].items():
         w.writerow([v, x["trades"], x["wins"], round(x["wins"] / x["trades"], 4) if x["trades"] else "", x["avg_price"], x["avg_fair"], x["pnl"], x["bankroll"]])
+ch = rows("challenge.csv")
+live = st.get("challenge", {})
+lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
+          f"Finished days: {len(ch)}, hit the target: {sum(r['result'] == 'HIT' for r in ch)}, busted: {sum(r['result'] == 'BUST' for r in ch)}", ""]
+for v, c in live.items():
+    lines.append(f"- Today on {v}: ${st['bankroll'].get(v + '-challenge', 0):.2f} after {c['trades']} trades ({c['status']})")
+with open(os.path.join(D, "challenge_days.csv"), "w", newline="") as f:
+    w = csv.writer(f); w.writerow(CH_OUT)
+    for r in ch:
+        w.writerow([r[k] for k in CH_OUT[:-1]] + ["no"])
+    for v, c in live.items():
+        w.writerow([c["day"], v, 10, st["bankroll"].get(v + "-challenge", 10), c["status"], c["trades"], c["wins"], "yes"])
 open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines) + "\n")
 json.dump(summ, open(os.path.join(D, "summary.json"), "w"), indent=1, default=str)
 print("report written")
