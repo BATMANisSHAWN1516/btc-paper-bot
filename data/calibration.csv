@@ -1,0 +1,43 @@
+split,group,moments,formula_says,really_won,gap_cents
+by formula chance,100-110%,1867,1.0,1.0,0.0
+by formula chance,50-60%,457,0.579,0.626,4.7
+by formula chance,60-70%,3264,0.659,0.703,4.4
+by formula chance,70-80%,5516,0.752,0.788,3.6
+by formula chance,80-90%,7268,0.852,0.884,3.2
+by formula chance,90-100%,15624,0.967,0.967,-0.0
+"by volatility (calm<30, wild>45 $/min)",1 calm,11240,0.904,0.907,0.3
+"by volatility (calm<30, wild>45 $/min)",2 normal,11456,0.872,0.885,1.3
+"by volatility (calm<30, wild>45 $/min)",3 wild,11300,0.848,0.884,3.6
+by chop so far in window,0 crosses,14449,0.909,0.926,1.7
+by chop so far in window,1-2 crosses,14758,0.861,0.879,1.9
+by chop so far in window,3+ crosses (choppy),4789,0.815,0.828,1.3
+by minutes left,2 min left,6909,0.925,0.939,1.5
+by minutes left,3 min left,6846,0.897,0.917,1.9
+by minutes left,4 min left,6830,0.872,0.889,1.7
+by minutes left,5 min left,6773,0.849,0.865,1.7
+by minutes left,6 min left,6638,0.828,0.847,1.8
+by hour,00:00 ET,1412,0.889,0.893,0.4
+by hour,01:00 ET,1364,0.885,0.916,3.1
+by hour,02:00 ET,1384,0.881,0.91,2.9
+by hour,03:00 ET,1450,0.88,0.894,1.4
+by hour,04:00 ET,1429,0.878,0.883,0.5
+by hour,05:00 ET,1344,0.866,0.908,4.2
+by hour,06:00 ET,1319,0.872,0.886,1.4
+by hour,07:00 ET,1419,0.882,0.883,0.1
+by hour,08:00 ET,1475,0.87,0.888,1.9
+by hour,09:00 ET,1532,0.866,0.855,-1.0
+by hour,10:00 ET,1544,0.851,0.907,5.5
+by hour,11:00 ET,1507,0.843,0.867,2.5
+by hour,12:00 ET,1502,0.87,0.914,4.4
+by hour,13:00 ET,1353,0.862,0.887,2.5
+by hour,14:00 ET,1398,0.867,0.894,2.7
+by hour,15:00 ET,1330,0.878,0.883,0.5
+by hour,16:00 ET,1353,0.881,0.919,3.8
+by hour,17:00 ET,1378,0.889,0.893,0.3
+by hour,18:00 ET,1373,0.896,0.891,-0.5
+by hour,19:00 ET,1440,0.882,0.862,-2.0
+by hour,20:00 ET,1473,0.882,0.891,0.9
+by hour,21:00 ET,1410,0.872,0.886,1.4
+by hour,22:00 ET,1461,0.875,0.895,2.0
+by hour,23:00 ET,1346,0.883,0.907,2.5
+all (90 days),all,33996,0.875,0.892,1.7
