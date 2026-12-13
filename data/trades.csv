@@ -1,3 +1,0 @@
-venue,window_close_utc,market,entered_utc,side,minutes_left,btc_price,strike,cushion,sigma,fair,price,edge,contracts,cost,fee,status,result,pnl,bankroll_after
-kalshi,2026-12-13T04:30:00Z,KXBTC15M-26DEC122330-30,2026-12-13T04:27:31Z,up,2.48,47929.64,47901.56,28.08,16.99,0.8532,0.74,0.1132,16,11.84,0.22,settled-venue,WIN,3.94,403.94
-polymarket,2026-12-13T04:15:00Z,btc-updown-15m-1797134400,2026-12-13T04:10:01Z,down,4.97,47903.23,47941.57,38.34,16.76,0.8475,0.57,0.2775,21,11.97,0.37,settled-coinbase-proxy,WIN,8.66,408.66

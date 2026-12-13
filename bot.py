@@ -172,28 +172,34 @@ def kalshi_result(mid):
     return None
 
 
+def best_ask(token):
+    """Lowest sell offer on Polymarket's live order book (gamma's cached prices can lag)."""
+    d = get(f"https://clob.polymarket.com/book?token_id={token}")
+    asks = [fnum(x.get("price")) for x in (d or {}).get("asks", [])]
+    asks = [a for a in asks if a is not None]
+    return min(asks) if asks else None
+
+
 def poly_markets(btc):
     out = []
     t = int(time.time())
-    for start in (t - t % 900, t - t % 900 + 900):
-        d = get(f"https://gamma-api.polymarket.com/events?slug=btc-updown-15m-{start}")
-        if not d:
-            continue
-        for ev in d:
-            for m in ev.get("markets", []):
-                if m.get("closed"):
-                    continue
-                outcomes = json.loads(m.get("outcomes") or "[]")
-                if [o.lower() for o in outcomes][:2] != ["up", "down"]:
-                    continue
-                bid, ask = fnum(m.get("bestBid")), fnum(m.get("bestAsk"))
-                if ask is None or bid is None:
-                    continue
-                strike = btc.open_at(start)  # Polymarket uses Chainlink's start price; Coinbase is a close proxy
-                out.append({"venue": "polymarket", "id": m.get("slug") or ev.get("slug"),
-                            "open": datetime.fromtimestamp(start, timezone.utc),
-                            "close": datetime.fromtimestamp(start + 900, timezone.utc),
-                            "strike": strike, "up_ask": ask, "down_ask": round(1 - bid, 4)})
+    start = t - t % 900                      # only the window that is running now
+    d = get(f"https://gamma-api.polymarket.com/events?slug=btc-updown-15m-{start}")
+    for ev in d or []:
+        strike = fnum((ev.get("eventMetadata") or {}).get("priceToBeat"))  # Chainlink start price
+        if strike is None:
+            continue                         # don't guess the start price: a wrong one fakes an edge
+        for m in ev.get("markets", []):
+            if m.get("closed"):
+                continue
+            outcomes = [o.lower() for o in json.loads(m.get("outcomes") or "[]")]
+            tokens = json.loads(m.get("clobTokenIds") or "[]")
+            if outcomes[:2] != ["up", "down"] or len(tokens) < 2:
+                continue
+            out.append({"venue": "polymarket", "id": m.get("slug") or ev.get("slug"),
+                        "open": datetime.fromtimestamp(start, timezone.utc),
+                        "close": datetime.fromtimestamp(start + 900, timezone.utc),
+                        "strike": strike, "up_ask": best_ask(tokens[0]), "down_ask": best_ask(tokens[1])})
     return out
 
 
