@@ -1,12 +1,12 @@
 {
  "venues": {
   "kalshi": {
-   "trades": 8,
-   "wins": 7,
-   "pnl": 16.9,
-   "avg_price": 0.669,
-   "avg_fair": 0.852,
-   "bankroll": 416.9
+   "trades": 9,
+   "wins": 8,
+   "pnl": 28.96,
+   "avg_price": 0.65,
+   "avg_fair": 0.827,
+   "bankroll": 428.96
   },
   "polymarket": {
    "trades": 0,
@@ -17,12 +17,12 @@
    "bankroll": 400.0
   },
   "kalshi-6pct": {
-   "trades": 8,
-   "wins": 7,
-   "pnl": 34.68,
-   "avg_price": 0.669,
-   "avg_fair": 0.852,
-   "bankroll": 434.68
+   "trades": 9,
+   "wins": 8,
+   "pnl": 59.76,
+   "avg_price": 0.65,
+   "avg_fair": 0.827,
+   "bankroll": 459.76
   },
   "polymarket-6pct": {
    "trades": 0,
@@ -517,6 +517,52 @@
    "pnl": "-30.2",
    "bankroll_after": "0.03",
    "book": "kalshi-challenge"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T12:30:00Z",
+   "market": "KXBTC15M-26DEC130730-30",
+   "entered_utc": "2026-12-13T12:25:01Z",
+   "side": "down",
+   "minutes_left": "4.98",
+   "btc_price": "47618.02",
+   "strike": "47643.68",
+   "cushion": "25.66",
+   "sigma": "34.7",
+   "fair": "0.6298",
+   "price": "0.5",
+   "edge": "0.1298",
+   "contracts": "25",
+   "cost": "12.5",
+   "fee": "0.44",
+   "status": "settled-venue",
+   "result": "WIN",
+   "pnl": "12.06",
+   "bankroll_after": "428.96",
+   "book": "kalshi"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T12:30:00Z",
+   "market": "KXBTC15M-26DEC130730-30",
+   "entered_utc": "2026-12-13T12:25:01Z",
+   "side": "down",
+   "minutes_left": "4.98",
+   "btc_price": "47618.02",
+   "strike": "47643.68",
+   "cushion": "25.66",
+   "sigma": "34.7",
+   "fair": "0.6298",
+   "price": "0.5",
+   "edge": "0.1298",
+   "contracts": "52",
+   "cost": "26.0",
+   "fee": "0.92",
+   "status": "settled-venue",
+   "result": "WIN",
+   "pnl": "25.08",
+   "bankroll_after": "459.76",
+   "book": "kalshi-6pct"
   }
  ],
  "pair_rows": [],
@@ -549,7 +595,9 @@
     "kalshi-challenge": 24.86,
     "polymarket-challenge": 10.0
    },
-   "stopped": {}
+   "stopped": {
+    "kalshi-6pct": "2026-12-13T12:25:01Z"
+   }
   }
  ],
  "pending": []
