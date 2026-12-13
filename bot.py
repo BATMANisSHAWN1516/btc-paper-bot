@@ -1,0 +1,365 @@
+#!/usr/bin/env python3
+"""
+BTC 15-minute PAPER-TRADING bot.  No real money.  No orders.  No API keys.
+
+It only READS public prices:
+  - BTC price + 1-minute candles from Coinbase (public)
+  - Contract prices for BTC "up in the next 15 min" markets from
+    Kalshi (public market data) and Polymarket (public market data)
+
+Every few seconds it applies the rules from the conditions list and, when they
+all pass, it writes down the trade it WOULD have made.  After each 15-minute
+window closes it checks who won and updates a simulated bankroll.
+
+Rules (from the conditions list / fair-value calculator):
+  fair value  = Phi( cushion / (sigma * sqrt(minutes_left)) )
+  sigma       = typical 1-minute BTC move, from the last 60 one-minute candles
+  enter only with 2-6 minutes left and a cushion over $25
+  buy the favoured side only if its price is at least 8c under fair value
+  one buy per window per venue, stake 3% of the simulated bankroll, hold to the end
+  stop for the night at -10% of the bankroll the night started with
+Also logged separately: the "both sides under 45c" pair idea.
+"""
+import csv, json, math, os, sys, time, urllib.request, urllib.error
+from datetime import datetime, timezone
+
+CFG = {
+    "start_bankroll": 400.0,
+    "stake_pct": 0.03,
+    "min_left": 2.0, "max_left": 6.0,
+    "min_cushion": 25.0,
+    "min_edge": 0.08,
+    "session_stop": -0.10,
+    "pair_each_under": 0.45,
+    "poll_seconds": 10,
+    # Fee models (dollars per contract).  Kalshi: 0.07*P*(1-P), rounded up per order.
+    # Polymarket 15-min crypto markets charge a taker fee; modelled the same way so
+    # results are not flattered.  Change if their fee schedule differs.
+    "fee_rate": {"kalshi": 0.07, "polymarket": 0.07},
+    "venues": ["kalshi", "polymarket"],
+}
+ROOT = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(ROOT, "data")
+STATE = os.path.join(DATA, "state.json")
+TRADES = os.path.join(DATA, "trades.csv")
+PAIRS = os.path.join(DATA, "pairs.csv")
+TRADE_COLS = ["venue", "window_close_utc", "market", "entered_utc", "side", "minutes_left",
+              "btc_price", "strike", "cushion", "sigma", "fair", "price", "edge",
+              "contracts", "cost", "fee", "status", "result", "pnl", "bankroll_after"]
+PAIR_COLS = ["venue", "window_close_utc", "market", "seen_utc", "minutes_left",
+             "up_ask", "down_ask", "total", "fee_per_pair", "profit_per_pair_if_filled"]
+UA = {"User-Agent": "paper-bot/1.0", "Accept": "application/json"}
+
+
+def now():
+    return datetime.now(timezone.utc)
+
+
+def iso(dt):
+    return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def parse_t(s):
+    if not s:
+        return None
+    s = s.replace("Z", "+00:00")
+    try:
+        return datetime.fromisoformat(s)
+    except ValueError:
+        return datetime.fromisoformat(s.split(".")[0] + "+00:00")
+
+
+def get(url, tries=3):
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=10) as r:
+                return json.loads(r.read().decode())
+        except Exception as e:  # network hiccup: retry, then give up quietly
+            err = e
+            time.sleep(1 + i)
+    log(f"fetch failed {url[:90]} : {err}")
+    return None
+
+
+def log(msg):
+    print(f"[{iso(now())}] {msg}", flush=True)
+
+
+def phi(x):
+    return 0.5 * (1 + math.erf(x / math.sqrt(2)))
+
+
+def fnum(*vals):
+    for v in vals:
+        if v is None or v == "":
+            continue
+        try:
+            return float(v)
+        except (TypeError, ValueError):
+            pass
+    return None
+
+
+# ---------------------------------------------------------------- BTC (Coinbase)
+class Btc:
+    def __init__(self):
+        self.candles = {}      # minute start (int ts) -> (open, close)
+        self.last_candle_fetch = 0
+
+    def price(self):
+        d = get("https://api.exchange.coinbase.com/products/BTC-USD/ticker")
+        return fnum(d.get("price")) if d else None
+
+    def refresh_candles(self):
+        if time.time() - self.last_candle_fetch < 50:
+            return
+        d = get("https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity=60")
+        if d:
+            for t, lo, hi, op, cl, vol in d:
+                self.candles[int(t)] = (float(op), float(cl))
+            self.last_candle_fetch = time.time()
+
+    def sigma(self):
+        self.refresh_candles()
+        ks = sorted(self.candles)[-61:-1]          # last 60 finished minutes
+        moves = [self.candles[k][1] - self.candles[k][0] for k in ks]
+        if len(moves) < 20:
+            return 40.0
+        m = sum(moves) / len(moves)
+        return max(5.0, math.sqrt(sum((x - m) ** 2 for x in moves) / (len(moves) - 1)))
+
+    def open_at(self, ts):
+        """Coinbase open price of the minute starting at ts (proxy for a window's start price)."""
+        self.refresh_candles()
+        c = self.candles.get(int(ts))
+        return c[0] if c else None
+
+    def close_before(self, ts):
+        self.refresh_candles()
+        c = self.candles.get(int(ts) - 60)
+        return c[1] if c else None
+
+
+# ---------------------------------------------------------------- Venues
+def kalshi_markets(btc):
+    d = get("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=20")
+    out = []
+    for m in (d or {}).get("markets", []):
+        close = parse_t(m.get("close_time"))
+        opn = parse_t(m.get("open_time"))
+        if not close or not opn:
+            continue
+        strike = fnum(m.get("floor_strike"), m.get("functional_strike"))
+        if strike is None:
+            strike = btc.open_at(opn.timestamp())
+        yes_ask = fnum(m.get("yes_ask_dollars"))
+        if yes_ask is None and m.get("yes_ask") is not None:
+            yes_ask = float(m["yes_ask"]) / 100
+        no_ask = fnum(m.get("no_ask_dollars"))
+        if no_ask is None and m.get("no_ask") is not None:
+            no_ask = float(m["no_ask"]) / 100
+        out.append({"venue": "kalshi", "id": m["ticker"], "open": opn, "close": close,
+                    "strike": strike, "up_ask": yes_ask, "down_ask": no_ask})
+    return out
+
+
+def kalshi_result(mid):
+    d = get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{mid}")
+    m = (d or {}).get("market") or {}
+    r = (m.get("result") or "").lower()
+    if r in ("yes", "no"):
+        return "up" if r == "yes" else "down"
+    return None
+
+
+def poly_markets(btc):
+    out = []
+    t = int(time.time())
+    for start in (t - t % 900, t - t % 900 + 900):
+        d = get(f"https://gamma-api.polymarket.com/events?slug=btc-updown-15m-{start}")
+        if not d:
+            continue
+        for ev in d:
+            for m in ev.get("markets", []):
+                if m.get("closed"):
+                    continue
+                outcomes = json.loads(m.get("outcomes") or "[]")
+                if [o.lower() for o in outcomes][:2] != ["up", "down"]:
+                    continue
+                bid, ask = fnum(m.get("bestBid")), fnum(m.get("bestAsk"))
+                if ask is None or bid is None:
+                    continue
+                strike = btc.open_at(start)  # Polymarket uses Chainlink's start price; Coinbase is a close proxy
+                out.append({"venue": "polymarket", "id": m.get("slug") or ev.get("slug"),
+                            "open": datetime.fromtimestamp(start, timezone.utc),
+                            "close": datetime.fromtimestamp(start + 900, timezone.utc),
+                            "strike": strike, "up_ask": ask, "down_ask": round(1 - bid, 4)})
+    return out
+
+
+def poly_result(mid):
+    d = get(f"https://gamma-api.polymarket.com/markets?slug={mid}")
+    if not d:
+        return None
+    m = d[0]
+    try:
+        prices = [float(x) for x in json.loads(m.get("outcomePrices") or "[]")]
+    except ValueError:
+        return None
+    if m.get("closed") and len(prices) == 2 and max(prices) > 0.99:
+        return "up" if prices[0] > prices[1] else "down"
+    return None
+
+
+VENUES = {"kalshi": (kalshi_markets, kalshi_result), "polymarket": (poly_markets, poly_result)}
+
+
+def fee(venue, price, n):
+    return math.ceil(CFG["fee_rate"][venue] * n * price * (1 - price) * 100) / 100
+
+
+# ---------------------------------------------------------------- State + files
+def load_state():
+    if os.path.exists(STATE):
+        with open(STATE) as f:
+            return json.load(f)
+    return {"bankroll": {v: CFG["start_bankroll"] for v in CFG["venues"]}, "pending": [], "done_windows": [],
+            "pair_windows": [], "sessions": []}
+
+
+def save_state(st):
+    st["done_windows"] = st["done_windows"][-400:]
+    st["pair_windows"] = st["pair_windows"][-400:]
+    with open(STATE, "w") as f:
+        json.dump(st, f, indent=1, default=str)
+
+
+def append_csv(path, cols, row):
+    new = not os.path.exists(path)
+    with open(path, "a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        if new:
+            w.writeheader()
+        w.writerow({k: row.get(k, "") for k in cols})
+
+
+def snapshot(row):
+    p = os.path.join(DATA, "snapshots", now().strftime("%Y-%m-%d") + ".csv")
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    append_csv(p, ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask"], row)
+
+
+# ---------------------------------------------------------------- Settlement
+def settle(st, btc, force_proxy=False):
+    still = []
+    for t in st["pending"]:
+        close = parse_t(t["window_close_utc"])
+        age = (now() - close).total_seconds()
+        if age < 20:
+            still.append(t); continue
+        winner = VENUES[t["venue"]][1](t["market"])
+        how = "venue"
+        if winner is None and (age > 1800 or force_proxy):
+            # venue hasn't published a result yet: use Coinbase last-minute close vs strike
+            last = btc.close_before(close.timestamp())
+            if last is None:
+                still.append(t); continue
+            winner, how = ("up" if last > float(t["strike"]) else "down"), "coinbase-proxy"
+        if winner is None:
+            still.append(t); continue
+        won = winner == t["side"]
+        pnl = (float(t["contracts"]) if won else 0.0) - float(t["cost"]) - float(t["fee"])
+        st["bankroll"][t["venue"]] = round(st["bankroll"][t["venue"]] + pnl, 2)
+        t.update(status="settled-" + how, result="WIN" if won else "LOSS", pnl=round(pnl, 2),
+                 bankroll_after=st["bankroll"][t["venue"]])
+        append_csv(TRADES, TRADE_COLS, t)
+        log(f"SETTLED {t['venue']} {t['market']} {t['side']} -> {t['result']} pnl {pnl:+.2f}  bankroll {st['bankroll'][t['venue']]:.2f}")
+    st["pending"] = still
+
+
+# ---------------------------------------------------------------- Main loop
+def run(minutes):
+    os.makedirs(DATA, exist_ok=True)
+    st = load_state()
+    btc = Btc()
+    sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
+    st["sessions"].append(sess)
+    end = time.time() + minutes * 60
+    last_save = 0
+    log(f"Paper bot started for {minutes} min. Bankrolls: {st['bankroll']}")
+    while time.time() < end:
+        loop_t = time.time()
+        price = btc.price()
+        sigma = btc.sigma()
+        if price is not None:
+            for v in CFG["venues"]:
+                for m in VENUES[v][0](btc):
+                    left = (m["close"] - now()).total_seconds() / 60
+                    if left <= 0 or left > 15 or m["strike"] is None:
+                        continue
+                    key = f"{v}|{m['id']}"
+                    fair_up = phi((price - m["strike"]) / (sigma * math.sqrt(max(left, 0.05))))
+                    snapshot({"utc": iso(now()), "venue": v, "market": m["id"], "minutes_left": round(left, 2),
+                              "btc": price, "strike": m["strike"], "sigma": round(sigma, 2),
+                              "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"]})
+                    # pair idea: both sides cheap at once
+                    ua, da = m["up_ask"], m["down_ask"]
+                    if ua and da and ua < CFG["pair_each_under"] and da < CFG["pair_each_under"] and key not in st["pair_windows"]:
+                        f = fee(v, ua, 1) + fee(v, da, 1)
+                        append_csv(PAIRS, PAIR_COLS, {"venue": v, "window_close_utc": iso(m["close"]), "market": m["id"],
+                                   "seen_utc": iso(now()), "minutes_left": round(left, 2), "up_ask": ua, "down_ask": da,
+                                   "total": round(ua + da, 4), "fee_per_pair": f,
+                                   "profit_per_pair_if_filled": round(1 - ua - da - f, 4)})
+                        st["pair_windows"].append(key)
+                        log(f"PAIR seen {v} {m['id']} up {ua} + down {da}")
+                    # main rule
+                    if key in st["done_windows"] or v in sess["stopped"]:
+                        continue
+                    if not (CFG["min_left"] <= left <= CFG["max_left"]):
+                        continue
+                    cushion = abs(price - m["strike"])
+                    if cushion <= CFG["min_cushion"]:
+                        continue
+                    side = "up" if price > m["strike"] else "down"
+                    fair = fair_up if side == "up" else 1 - fair_up
+                    ask = ua if side == "up" else da
+                    if not ask or ask <= 0 or ask >= 1:
+                        continue
+                    edge = fair - ask
+                    if edge < CFG["min_edge"]:
+                        continue
+                    stake = st["bankroll"][v] * CFG["stake_pct"]
+                    n = int(stake // ask)
+                    if n < 1:
+                        continue
+                    t = {"venue": v, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
+                         "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
+                         "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,
+                         "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
+                         "status": "open"}
+                    st["pending"].append(t)
+                    st["done_windows"].append(key)
+                    log(f"PAPER BUY {v} {m['id']} {side} x{n} @ {ask} (fair {fair:.2f}, edge {edge:+.2f}, {left:.1f} min left, cushion ${cushion:.0f})")
+        settle(st, btc)
+        for v in CFG["venues"]:
+            if v not in sess["stopped"]:
+                open_cost = sum(float(t["cost"]) + float(t["fee"]) for t in st["pending"] if t["venue"] == v)
+                worst = st["bankroll"][v] - open_cost
+                if worst <= sess["start_bankroll"][v] * (1 + CFG["session_stop"]):
+                    sess["stopped"][v] = iso(now())
+                    log(f"STOP {v}: down 10% for this session, no more buys tonight")
+        if time.time() - last_save > 60:
+            save_state(st); last_save = time.time()
+        time.sleep(max(1, CFG["poll_seconds"] - (time.time() - loop_t)))
+    # let the last windows finish and settle
+    deadline = time.time() + 20 * 60
+    while st["pending"] and time.time() < deadline:
+        settle(st, btc, force_proxy=time.time() > deadline - 60)
+        time.sleep(30)
+    sess["ended"] = iso(now()); sess["end_bankroll"] = dict(st["bankroll"])
+    save_state(st)
+    log(f"Done. Bankrolls: {st['bankroll']}")
+
+
+if __name__ == "__main__":
+    run(float(sys.argv[1]) if len(sys.argv) > 1 else 330)
