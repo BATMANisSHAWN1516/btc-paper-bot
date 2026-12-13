@@ -1,5 +1,5 @@
 venue,trades,wins,win_rate,avg_price,avg_fair,pnl,bankroll
-kalshi,16,15,0.9375,0.664,0.817,73.72,473.72
+kalshi,17,16,0.9412,0.661,0.811,81.71,481.71
 polymarket,0,0,,0,0,0,400.0
-kalshi-6pct,16,15,0.9375,0.664,0.817,161.5,561.5
+kalshi-6pct,17,16,0.9412,0.661,0.811,181.12,581.12
 polymarket-6pct,0,0,,0,0,0,400.0
