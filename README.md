@@ -34,8 +34,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 22 | 22 | 0 | $+63.98 |
-| kalshi | 1c | 20 | 20 | 0 | $+58.00 |
+| kalshi | 0c | 23 | 23 | 0 | $+64.13 |
+| kalshi | 1c | 21 | 21 | 0 | $+58.15 |
 | kalshi | 2c | 15 | 15 | 0 | $+53.56 |
 | kalshi | 3c | 14 | 13 | 1 | $+37.40 |
 | kalshi | 4c | 13 | 12 | 1 | $+33.46 |
@@ -45,7 +45,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 8 | 7 | 1 | $+19.39 |
 | kalshi | 9c | 6 | 5 | 1 | $+15.07 |
 | kalshi | 10c | 6 | 5 | 1 | $+12.98 |
-| polymarket | 0c | 13 | 13 | 0 | $+17.27 |
+| polymarket | 0c | 14 | 14 | 0 | $+17.38 |
 | polymarket | 1c | 4 | 4 | 0 | $+9.20 |
 | polymarket | 2c | 4 | 3 | 1 | $-3.60 |
 | polymarket | 3c | 2 | 1 | 1 | $-10.17 |
@@ -61,16 +61,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 29 | 25 | 86% | 85c | $+1.22 |
-| kalshi | 0-2c | 19 | 19 | 100% | 87c | $+34.99 |
+| kalshi | below fair (no discount) | 30 | 26 | 87% | 85c | $+1.29 |
+| kalshi | 0-2c | 20 | 20 | 100% | 88c | $+35.14 |
 | kalshi | 2-4c | 11 | 11 | 100% | 83c | $+28.35 |
 | kalshi | 4-6c | 9 | 9 | 100% | 80c | $+28.40 |
 | kalshi | 6-8c | 4 | 4 | 100% | 74c | $+18.01 |
 | kalshi | 8-10c | 6 | 5 | 83% | 76c | $+6.80 |
 | kalshi | 10-15c | 5 | 5 | 100% | 71c | $+25.70 |
 | kalshi | 15c+ | 2 | 1 | 50% | 48c | $-10.22 |
-| polymarket | below fair (no discount) | 32 | 29 | 91% | 86c | $+19.74 |
-| polymarket | 0-2c | 13 | 13 | 100% | 92c | $+16.16 |
+| polymarket | below fair (no discount) | 33 | 30 | 91% | 86c | $+19.85 |
+| polymarket | 0-2c | 14 | 14 | 100% | 92c | $+16.27 |
 | polymarket | 2-4c | 4 | 3 | 75% | 83c | $-4.51 |
 | polymarket | 4-6c | 2 | 1 | 50% | 93c | $-11.26 |
 | polymarket | 6-8c | 1 | 1 | 100% | 88c | $+1.51 |
