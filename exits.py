@@ -8,6 +8,7 @@ using the saved price checks after the buy.  Pretend money; no live change.
               (or 99c, if 2x is above $1)
   half      - sell as soon as it can only be sold for half what we paid
   both      - double OR half, whichever happens first
+  trail     - sell as soon as it drops to half of the highest price seen since buying
 
 The sell price is the best bid, which for these yes/no markets is
 1 - (the other side's ask).  Fees are charged on the sale too.
@@ -18,7 +19,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, ROOT)
 import bot
 
-RULES = ["hold", "double", "half", "both"]
+RULES = ["hold", "double", "half", "both", "trail"]
 
 
 def main():
@@ -46,7 +47,11 @@ def main():
                "worst_bid_after": min((b for _, b in bids), default="")}
         for rule in RULES:
             sold = None
+            peak = price
             for when, b in bids:
+                peak = max(peak, b)
+                if rule == "trail" and b <= 0.5 * peak:
+                    sold = (when, b); break
                 if rule in ("double", "both") and b >= min(2 * price, 0.99):
                     sold = (when, b); break
                 if rule in ("half", "both") and b <= 0.5 * price:
@@ -62,7 +67,8 @@ def main():
             x["wins" if pnl > 0 else "losses"] += 1
         per.append(row)
     labels = {"hold": "Hold to the end (current)", "double": "Sell if it doubles", "half": "Sell if it halves",
-              "both": "Sell if it doubles or halves"}
+              "both": "Sell if it doubles or halves",
+              "trail": "Sell at half of its highest price"}
     with open(os.path.join(D, "exits.csv"), "w", newline="") as f:
         w = csv.writer(f); w.writerow(["rule", "label", "trades", "wins", "losses", "early_exits", "pnl"])
         for r in RULES:

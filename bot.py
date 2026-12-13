@@ -308,7 +308,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half {CFG['challenge'].get('sell_at_half')})"
+    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -477,12 +477,15 @@ def run(minutes):
                             if other is None:
                                 continue
                             bid = round(1 - other, 4)
-                            if bid <= 0.5 * float(t["price"]):
+                            # v2.4: half of the HIGHEST price since buying (trailing stop),
+                            # not half of what we paid.
+                            t["peak_bid"] = max(float(t.get("peak_bid") or t["price"]), bid)
+                            if bid <= 0.5 * t["peak_bid"]:
                                 n = int(t["contracts"]); sf = fee(v, bid, n) if bid > 0 else 0
                                 pnl = n * bid - sf - float(t["cost"]) - float(t["fee"])
                                 acct = t["book"]
                                 st["bankroll"][acct] = round(st["bankroll"][acct] + pnl, 2)
-                                t.update(status=f"sold-at-half {bid*100:.0f}c", result="WIN" if pnl > 0 else "LOSS",
+                                t.update(status=f"sold-at-half-of-peak {bid*100:.0f}c (peak {t['peak_bid']*100:.0f}c)", result="WIN" if pnl > 0 else "LOSS",
                                          pnl=round(pnl, 2), bankroll_after=st["bankroll"][acct])
                                 append_csv(TRADES, TRADE_COLS, t)
                                 st["pending"].remove(t)

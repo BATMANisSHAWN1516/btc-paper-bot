@@ -4,6 +4,19 @@ Every rule change is listed here with how to undo it. Each trade in
 `data/trades.csv` has a `rules` column saying which version made it, so
 results before and after a change can be compared.
 
+## v2.4 - 2026-12-13, 8:00 AM ET - challenge sells at half of its HIGHEST price
+
+**Why:** the 7:15 AM trade was bought at 15c, rose to 85c, then slid to 4c.
+"Half of what we paid" (7.5c) only triggered at the bottom. "Half of the
+highest price" would have sold at about 42c.
+
+**What changed:** the $10 challenge tracks the best sell price since buying
+and sells if it falls to half of that. Also added as the "trail" rule in the
+`exits.py` replay so it can be compared with holding.
+
+**How to undo:** set `"sell_at_half": False` (hold to the end), or restore
+v2.2's code from git history to measure half from the buy price again.
+
 ## v2.3 - 2026-12-13, 8:00 AM ET - check every 3 seconds while a trade is open
 
 **What changed:** `poll_seconds_open: 3`. With no open trade it still checks
