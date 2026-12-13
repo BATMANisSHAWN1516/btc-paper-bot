@@ -4,6 +4,15 @@ Every rule change is listed here with how to undo it. Each trade in
 `data/trades.csv` has a `rules` column saying which version made it, so
 results before and after a change can be compared.
 
+## v2.2 - 2026-12-13, 7:55 AM ET - "sell at half" on the $10 challenge only
+
+**What changed:** the $10 all-in challenge now sells its contract early if it
+can only be sold for half (or less) of what it paid, instead of riding it to $0.
+The 3% and 6% accounts still hold to the end. Sales are logged in
+`data/trades.csv` with status `sold-at-half <price>`.
+
+**How to undo:** set `"sell_at_half": False` in the `challenge` settings in `bot.py`.
+
 ## v2.1 - 2026-12-13, 7:45 AM ET - keep the cap, drop the averaging
 
 **Why:** replaying the night showed the 60-second average lags a trending

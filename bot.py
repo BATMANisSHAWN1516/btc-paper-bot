@@ -31,7 +31,10 @@ CFG = {
     "accounts": {"": 0.03, "-6pct": 0.06},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
-    "challenge": {"start": 10.0, "target": 37.70},
+    "challenge": {"start": 10.0, "target": 37.70,
+                  # v2.2: sell the challenge's contract early if it can only be sold for
+                  # half (or less) of what it paid.  False = old behaviour (hold to the end).
+                  "sell_at_half": True},
     # --- Fix added 2026-12-13 after the 7:15 AM loss (see CHANGELOG.md) ---
     # Use the average BTC price over the last N seconds instead of the latest tick,
     # matching how Kalshi settles on a 60-second average.  0 = old behaviour.
@@ -302,7 +305,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']})"
+    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -461,6 +464,23 @@ def run(minutes):
                               "btc": price, "strike": m["strike"], "sigma": round(sigma, 2),
                               "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"],
                               "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"]})
+                    # challenge "sell at half" rule
+                    if CFG["challenge"].get("sell_at_half"):
+                        for t in [t for t in st["pending"] if t.get("book") == v + "-challenge" and t["market"] == m["id"]]:
+                            other = m["down_ask"] if t["side"] == "up" else m["up_ask"]
+                            if other is None:
+                                continue
+                            bid = round(1 - other, 4)
+                            if bid <= 0.5 * float(t["price"]):
+                                n = int(t["contracts"]); sf = fee(v, bid, n) if bid > 0 else 0
+                                pnl = n * bid - sf - float(t["cost"]) - float(t["fee"])
+                                acct = t["book"]
+                                st["bankroll"][acct] = round(st["bankroll"][acct] + pnl, 2)
+                                t.update(status=f"sold-at-half {bid*100:.0f}c", result="WIN" if pnl > 0 else "LOSS",
+                                         pnl=round(pnl, 2), bankroll_after=st["bankroll"][acct])
+                                append_csv(TRADES, TRADE_COLS, t)
+                                st["pending"].remove(t)
+                                log(f"SOLD AT HALF {acct} {m['id']} {t['side']} @ {bid} (paid {t['price']}) pnl {pnl:+.2f}")
                     # pair idea: both sides cheap at once
                     ua, da = m["up_ask"], m["down_ask"]
                     if ua and da and ua < CFG["pair_each_under"] and da < CFG["pair_each_under"] and key not in st["pair_windows"]:
