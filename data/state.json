@@ -1,13 +1,79 @@
 {
  "bankroll": {
   "kalshi": 413.22,
-  "polymarket": 400.0
+  "polymarket": 400.0,
+  "kalshi-6pct": 427.14,
+  "polymarket-6pct": 400.0,
+  "kalshi-challenge": 10.0,
+  "polymarket-challenge": 10.0
  },
- "pending": [],
+ "pending": [
+  {
+   "venue": "kalshi",
+   "book": "kalshi",
+   "window_close_utc": "2026-12-13T08:00:00Z",
+   "market": "KXBTC15M-26DEC130300-00",
+   "entered_utc": "2026-12-13T07:56:21Z",
+   "side": "up",
+   "minutes_left": 3.64,
+   "btc_price": 48644.42,
+   "strike": 48609.42,
+   "cushion": 35.0,
+   "sigma": 23.03,
+   "fair": 0.7872,
+   "price": 0.55,
+   "edge": 0.2372,
+   "contracts": 22,
+   "cost": 12.1,
+   "fee": 0.39,
+   "status": "open"
+  },
+  {
+   "venue": "kalshi",
+   "book": "kalshi-6pct",
+   "window_close_utc": "2026-12-13T08:00:00Z",
+   "market": "KXBTC15M-26DEC130300-00",
+   "entered_utc": "2026-12-13T07:56:21Z",
+   "side": "up",
+   "minutes_left": 3.64,
+   "btc_price": 48644.42,
+   "strike": 48609.42,
+   "cushion": 35.0,
+   "sigma": 23.03,
+   "fair": 0.7872,
+   "price": 0.55,
+   "edge": 0.2372,
+   "contracts": 46,
+   "cost": 25.3,
+   "fee": 0.8,
+   "status": "open"
+  },
+  {
+   "venue": "kalshi",
+   "book": "kalshi-challenge",
+   "window_close_utc": "2026-12-13T08:00:00Z",
+   "market": "KXBTC15M-26DEC130300-00",
+   "entered_utc": "2026-12-13T07:56:21Z",
+   "side": "up",
+   "minutes_left": 3.64,
+   "btc_price": 48644.42,
+   "strike": 48609.42,
+   "cushion": 35.0,
+   "sigma": 23.03,
+   "fair": 0.7872,
+   "price": 0.55,
+   "edge": 0.2372,
+   "contracts": 17,
+   "cost": 9.35,
+   "fee": 0.3,
+   "status": "open"
+  }
+ ],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
-  "kalshi|KXBTC15M-26DEC130130-30"
+  "kalshi|KXBTC15M-26DEC130130-30",
+  "kalshi|KXBTC15M-26DEC130300-00"
  ],
  "pair_windows": [],
  "sessions": [
@@ -18,6 +84,30 @@
     "polymarket": 400.0
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-13T07:43:11Z",
+   "start_bankroll": {
+    "kalshi": 413.22,
+    "polymarket": 400.0,
+    "kalshi-6pct": 427.14,
+    "polymarket-6pct": 400.0
+   },
+   "stopped": {}
   }
- ]
+ ],
+ "challenge": {
+  "kalshi": {
+   "day": "2026-12-13",
+   "status": "active",
+   "trades": 1,
+   "wins": 0
+  },
+  "polymarket": {
+   "day": "2026-12-13",
+   "status": "active",
+   "trades": 0,
+   "wins": 0
+  }
+ }
 }

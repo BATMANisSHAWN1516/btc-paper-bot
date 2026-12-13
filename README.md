@@ -6,6 +6,10 @@
 |---|---|---|---|---|---|---|
 | kalshi | 3 | 3 | 100% | 73¢ (fair said 83¢) | $+13.22 | $413.22 |
 | polymarket | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| kalshi-6pct | 3 | 3 | 100% | 73¢ (fair said 83¢) | $+27.14 | $427.14 |
+| polymarket-6pct | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+
+Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
@@ -21,3 +25,10 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 ## Pair idea (both sides under 45¢): seen 0 times
 
+
+## $10 to $37.70 daily challenge (all-in, pretend money)
+
+Finished days: 0, hit the target: 0, busted: 0
+
+- Today on kalshi: $10.00 after 1 trades (active)
+- Today on polymarket: $10.00 after 0 trades (active)
