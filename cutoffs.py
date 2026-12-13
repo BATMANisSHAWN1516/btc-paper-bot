@@ -84,6 +84,49 @@ def main():
                 x = out[(v, c)]
                 x["trades"] += 1; x["wins"] += oc == side; x["pnl"] += pnl; x["paid"] += a; x["fair"] += fair
                 break
+    # Discount buckets: does a bigger discount win more often?  For each window and
+    # bucket, the first check whose discount falls inside that bucket.
+    BUCKETS = [(-1.0, 0.0, "below fair (no discount)"), (0.0, 0.02, "0-2c"), (0.02, 0.04, "2-4c"), (0.04, 0.06, "4-6c"),
+               (0.06, 0.08, "6-8c"), (0.08, 0.10, "8-10c"), (0.10, 0.15, "10-15c"), (0.15, 1.0, "15c+")]
+    bk = {(v, b[2]): {"chances": 0, "wins": 0, "pnl": 0.0, "paid": 0.0, "fair": 0.0} for v in bot.CFG["venues"] for b in BUCKETS}
+    for (v, mk), rs in wins.items():
+        oc = outcome(rs, settled)
+        if oc is None:
+            continue
+        seen = set()
+        for r in sorted(rs, key=lambda r: r["utc"]):
+            m = float(r["minutes_left"])
+            if not (bot.CFG["min_left"] <= m <= bot.CFG["max_left"]):
+                continue
+            b, k = float(r["btc"]), float(r["strike"])
+            if abs(b - k) <= bot.CFG["min_cushion"]:
+                continue
+            side = "up" if b > k else "down"
+            fu = float(r["fair_up"]); fair = fu if side == "up" else 1 - fu
+            try:
+                a = float(r["up_ask"] if side == "up" else r["down_ask"])
+            except ValueError:
+                continue
+            if not (0 < a < 1):
+                continue
+            e = fair - a
+            for lo, hi, name in BUCKETS:
+                if lo <= e < hi and name not in seen:
+                    seen.add(name)
+                    n = int(BET // a)
+                    if n < 1:
+                        break
+                    x = bk[(v, name)]
+                    x["chances"] += 1; x["wins"] += oc == side
+                    x["pnl"] += (n if oc == side else 0) - n * a - bot.fee(v, a, n); x["paid"] += a; x["fair"] += fair
+                    break
+    with open(os.path.join(D, "discounts.csv"), "w", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["venue", "discount", "order", "trades", "wins", "losses", "win_rate", "avg_price", "avg_fair", "pnl"])
+        for i, (v, (lo, hi, name)) in enumerate([(v, b) for v in bot.CFG["venues"] for b in BUCKETS]):
+            x = bk[(v, name)]; n = x["chances"]
+            w.writerow([v, name, i, n, x["wins"], n - x["wins"], round(x["wins"] / n, 4) if n else "",
+                        round(x["paid"] / n, 4) if n else "", round(x["fair"] / n, 4) if n else "", round(x["pnl"], 2)])
     with open(os.path.join(D, "cutoffs.csv"), "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["venue", "cutoff_cents", "windows_scored", "trades", "wins", "losses", "win_rate", "avg_price", "avg_fair", "pnl"])

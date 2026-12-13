@@ -52,6 +52,13 @@ lines += ["", "## What if the cents rule were different? (replay of every logged
           "| Venue | Cutoff | Trades | Wins | Losses | P&L |", "|---|---|---|---|---|---|"]
 for r in cut:
     lines.append(f"| {r['venue']} | {r['cutoff_cents']}c | {r['trades']} | {r['wins']} | {r['losses']} | ${float(r['pnl']):+.2f} |")
+disc = rows("discounts.csv")
+lines += ["", "## Does a bigger discount win more? ($12 per trade, one per window per bucket)", "",
+          "| Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |", "|---|---|---|---|---|---|---|"]
+for r in disc:
+    wr = f"{float(r['win_rate'])*100:.0f}%" if r["win_rate"] else "-"
+    ap = f"{float(r['avg_price'])*100:.0f}c" if r["avg_price"] else "-"
+    lines.append(f"| {r['venue']} | {r['discount']} | {r['trades']} | {r['wins']} | {wr} | {ap} | ${float(r['pnl']):+.2f} |")
 ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
