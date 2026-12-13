@@ -1,12 +1,12 @@
 {
  "venues": {
   "kalshi": {
-   "trades": 1,
-   "wins": 1,
-   "pnl": 1.21,
-   "avg_price": 0.9,
-   "avg_fair": 0.982,
-   "bankroll": 401.21
+   "trades": 2,
+   "wins": 2,
+   "pnl": 7.39,
+   "avg_price": 0.77,
+   "avg_fair": 0.855,
+   "bankroll": 407.39
   },
   "polymarket": {
    "trades": 0,
@@ -40,6 +40,28 @@
    "result": "WIN",
    "pnl": "1.21",
    "bankroll_after": "401.21"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-13T06:15:00Z",
+   "market": "KXBTC15M-26DEC130115-15",
+   "entered_utc": "2026-12-13T06:09:52Z",
+   "side": "up",
+   "minutes_left": "5.13",
+   "btc_price": "48448.36",
+   "strike": "48410.07",
+   "cushion": "38.29",
+   "sigma": "27.68",
+   "fair": "0.7293",
+   "price": "0.64",
+   "edge": "0.0893",
+   "contracts": "18",
+   "cost": "11.52",
+   "fee": "0.3",
+   "status": "settled-venue",
+   "result": "WIN",
+   "pnl": "6.18",
+   "bankroll_after": "407.39"
   }
  ],
  "pair_rows": [],
