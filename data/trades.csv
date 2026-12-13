@@ -1,3 +1,4 @@
 venue,window_close_utc,market,entered_utc,side,minutes_left,btc_price,strike,cushion,sigma,fair,price,edge,contracts,cost,fee,status,result,pnl,bankroll_after
 kalshi,2026-12-13T05:00:00Z,KXBTC15M-26DEC130000-00,2026-12-13T04:54:12Z,up,5.8,48057.93,47981.59,76.34,15.2,0.9815,0.9,0.0815,13,11.7,0.09,settled-venue,WIN,1.21,401.21
 kalshi,2026-12-13T06:15:00Z,KXBTC15M-26DEC130115-15,2026-12-13T06:09:52Z,up,5.13,48448.36,48410.07,38.29,27.68,0.7293,0.64,0.0893,18,11.52,0.3,settled-venue,WIN,6.18,407.39
+kalshi,2026-12-13T06:30:00Z,KXBTC15M-26DEC130130-30,2026-12-13T06:25:12Z,up,4.8,48522.03,48473.96,48.07,27.88,0.7845,0.66,0.1245,18,11.88,0.29,settled-venue,WIN,5.83,413.22

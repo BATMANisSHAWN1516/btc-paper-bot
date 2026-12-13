@@ -1,12 +1,13 @@
 {
  "bankroll": {
-  "kalshi": 407.39,
+  "kalshi": 413.22,
   "polymarket": 400.0
  },
  "pending": [],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
-  "kalshi|KXBTC15M-26DEC130115-15"
+  "kalshi|KXBTC15M-26DEC130115-15",
+  "kalshi|KXBTC15M-26DEC130130-30"
  ],
  "pair_windows": [],
  "sessions": [
