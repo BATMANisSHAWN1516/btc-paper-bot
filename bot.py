@@ -246,7 +246,7 @@ def kalshi_depth(mid, side, ask):
     """How many contracts were really for sale at our price or better (checks if a fill was realistic).
     Kalshi's book lists bids only: buying YES at a = selling into NO bids at (1 - a) or higher."""
     d = get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{mid}/orderbook")
-    ob = (d or {}).get("orderbook") or {}
+    ob = (d or {}).get("orderbook_fp") or (d or {}).get("orderbook") or {}   # Kalshi now answers with "orderbook_fp"
     other = "no" if side == "up" else "yes"
     levels = ob.get(other + "_dollars") or [[float(p) / 100, q] for p, q in (ob.get(other) or [])]
     tot = 0
