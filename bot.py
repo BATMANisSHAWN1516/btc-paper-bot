@@ -26,6 +26,9 @@ from datetime import datetime, timezone
 CFG = {
     "start_bankroll": 400.0,
     "stake_pct": 0.03,
+    # Extra pretend accounts that copy every trade with a different bet size.
+    # Account name = venue + suffix.  "" is the main 3% account.
+    "accounts": {"": 0.03, "-6pct": 0.06},
     "min_left": 2.0, "max_left": 6.0,
     "min_cushion": 25.0,
     "min_edge": 0.08,
@@ -45,7 +48,7 @@ TRADES = os.path.join(DATA, "trades.csv")
 PAIRS = os.path.join(DATA, "pairs.csv")
 TRADE_COLS = ["venue", "window_close_utc", "market", "entered_utc", "side", "minutes_left",
               "btc_price", "strike", "cushion", "sigma", "fair", "price", "edge",
-              "contracts", "cost", "fee", "status", "result", "pnl", "bankroll_after"]
+              "contracts", "cost", "fee", "status", "result", "pnl", "bankroll_after", "book"]
 PAIR_COLS = ["venue", "window_close_utc", "market", "seen_utc", "minutes_left",
              "up_ask", "down_ask", "total", "fee_per_pair", "profit_per_pair_if_filled"]
 UA = {"User-Agent": "paper-bot/1.0", "Accept": "application/json"}
@@ -228,9 +231,45 @@ def fee(venue, price, n):
 def load_state():
     if os.path.exists(STATE):
         with open(STATE) as f:
-            return json.load(f)
-    return {"bankroll": {v: CFG["start_bankroll"] for v in CFG["venues"]}, "pending": [], "done_windows": [],
-            "pair_windows": [], "sessions": []}
+            st = json.load(f)
+    else:
+        st = {"bankroll": {}, "pending": [], "done_windows": [], "pair_windows": [], "sessions": []}
+    migrate(st)
+    return st
+
+
+def migrate(st):
+    """Add the 'book' column and any new pretend accounts, replaying past trades for them."""
+    old = []
+    if os.path.exists(TRADES):
+        with open(TRADES) as f:
+            old = list(csv.DictReader(f))
+        if old and "book" not in old[0]:
+            for r in old:
+                r["book"] = r["venue"]
+            with open(TRADES, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=TRADE_COLS); w.writeheader()
+                for r in old:
+                    w.writerow({k: r.get(k, "") for k in TRADE_COLS})
+    for v in CFG["venues"]:
+        for suf, pct in CFG["accounts"].items():
+            acct = v + suf
+            if acct in st["bankroll"]:
+                continue
+            br = CFG["start_bankroll"]
+            for r in [r for r in old if r["venue"] == v and r.get("book", v) == v and r["result"] in ("WIN", "LOSS")]:
+                price = float(r["price"]); n = int(br * pct // price)
+                if n < 1:
+                    continue
+                fe = fee(v, price, n); cost = round(n * price, 2)
+                pnl = (n if r["result"] == "WIN" else 0) - cost - fe
+                br = round(br + pnl, 2)
+                row = dict(r, contracts=n, cost=cost, fee=fe, pnl=round(pnl, 2), bankroll_after=br, book=acct,
+                           status=r["status"] + "-replayed")
+                append_csv(TRADES, TRADE_COLS, row)
+            st["bankroll"][acct] = br
+    for t in st["pending"]:
+        t.setdefault("book", t["venue"])
 
 
 def save_state(st):
@@ -275,11 +314,12 @@ def settle(st, btc, force_proxy=False):
             still.append(t); continue
         won = winner == t["side"]
         pnl = (float(t["contracts"]) if won else 0.0) - float(t["cost"]) - float(t["fee"])
-        st["bankroll"][t["venue"]] = round(st["bankroll"][t["venue"]] + pnl, 2)
+        b = t.get("book", t["venue"])
+        st["bankroll"][b] = round(st["bankroll"][b] + pnl, 2)
         t.update(status="settled-" + how, result="WIN" if won else "LOSS", pnl=round(pnl, 2),
-                 bankroll_after=st["bankroll"][t["venue"]])
+                 bankroll_after=st["bankroll"][b])
         append_csv(TRADES, TRADE_COLS, t)
-        log(f"SETTLED {t['venue']} {t['market']} {t['side']} -> {t['result']} pnl {pnl:+.2f}  bankroll {st['bankroll'][t['venue']]:.2f}")
+        log(f"SETTLED {b} {t['market']} {t['side']} -> {t['result']} pnl {pnl:+.2f}  bankroll {st['bankroll'][b]:.2f}")
     st["pending"] = still
 
 
@@ -332,7 +372,7 @@ def run(minutes):
                         st["pair_windows"].append(key)
                         log(f"PAIR seen {v} {m['id']} up {ua} + down {da}")
                     # main rule
-                    if key in st["done_windows"] or v in sess["stopped"]:
+                    if key in st["done_windows"] or all(v + s_ in sess["stopped"] for s_ in CFG["accounts"]):
                         continue
                     if not (CFG["min_left"] <= left <= CFG["max_left"]):
                         continue
@@ -347,24 +387,27 @@ def run(minutes):
                     edge = fair - ask
                     if edge < CFG["min_edge"]:
                         continue
-                    stake = st["bankroll"][v] * CFG["stake_pct"]
-                    n = int(stake // ask)
-                    if n < 1:
-                        continue
-                    t = {"venue": v, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
-                         "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
-                         "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,
-                         "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
-                         "status": "open"}
-                    st["pending"].append(t)
-                    st["done_windows"].append(key)
-                    log(f"PAPER BUY {v} {m['id']} {side} x{n} @ {ask} (fair {fair:.2f}, edge {edge:+.2f}, {left:.1f} min left, cushion ${cushion:.0f})")
+                    bought = False
+                    for suf, pct in CFG["accounts"].items():
+                        acct = v + suf
+                        n = int(st["bankroll"][acct] * pct // ask)
+                        if acct in sess["stopped"] or n < 1:
+                            continue
+                        t = {"venue": v, "book": acct, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
+                             "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
+                             "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,
+                             "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
+                             "status": "open"}
+                        st["pending"].append(t); bought = True
+                        log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (fair {fair:.2f}, edge {edge:+.2f}, {left:.1f} min left, cushion ${cushion:.0f})")
+                    if bought:
+                        st["done_windows"].append(key)
         settle(st, btc)
-        for v in CFG["venues"]:
+        for v in list(st["bankroll"]):
             if v not in sess["stopped"]:
-                open_cost = sum(float(t["cost"]) + float(t["fee"]) for t in st["pending"] if t["venue"] == v)
+                open_cost = sum(float(t["cost"]) + float(t["fee"]) for t in st["pending"] if t.get("book", t["venue"]) == v)
                 worst = st["bankroll"][v] - open_cost
-                if worst <= sess["start_bankroll"][v] * (1 + CFG["session_stop"]):
+                if worst <= sess["start_bankroll"].get(v, CFG["start_bankroll"]) * (1 + CFG["session_stop"]):
                     sess["stopped"][v] = iso(now())
                     log(f"STOP {v}: down 10% for this session, no more buys tonight")
         if time.time() - last_save > 60:
