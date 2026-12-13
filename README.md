@@ -7,6 +7,8 @@
 | kalshi | 3 | 3 | 100% | 73¢ (fair said 83¢) | $+13.22 | $413.22 |
 | polymarket | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
 
+Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
+
 **How to read it:** the price you pay is what the market thinks the odds are. If the win rate ends up higher than the average price paid (after ~30+ trades), the rules beat the market. If not, there's no edge.
 
 ## Last 25 trades

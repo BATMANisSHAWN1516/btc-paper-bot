@@ -39,7 +39,8 @@
    "status": "settled-venue",
    "result": "WIN",
    "pnl": "1.21",
-   "bankroll_after": "401.21"
+   "bankroll_after": "401.21",
+   "book": "kalshi"
   },
   {
    "venue": "kalshi",
@@ -61,7 +62,8 @@
    "status": "settled-venue",
    "result": "WIN",
    "pnl": "6.18",
-   "bankroll_after": "407.39"
+   "bankroll_after": "407.39",
+   "book": "kalshi"
   },
   {
    "venue": "kalshi",
@@ -83,7 +85,8 @@
    "status": "settled-venue",
    "result": "WIN",
    "pnl": "5.83",
-   "bankroll_after": "413.22"
+   "bankroll_after": "413.22",
+   "book": "kalshi"
   }
  ],
  "pair_rows": [],
