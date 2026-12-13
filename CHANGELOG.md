@@ -80,3 +80,12 @@ Undo: `git revert` this commit.
 Shawn's pick: on a HIT day $37.70 counts as pay and everything above it is the next day's starting
 stake (never less than $10). Other days carry whatever is left; the top-up to $10 is logged in
 state.json challenge_added as money Shawn would add. Undo: revert this commit.
+
+## v2.6 fixes found by the scenario tester (2026-12-13)
+Found with `sim/scenarios.py` / `sim/compare.py` (runs the real bot on made-up days, fake clock).
+1. Challenge trailing stop: one bad Kalshi quote could fake a crash (sell) or a fake new high.
+   Now a price only counts when two checks in a row agree. In the "one bad quote" test the
+   challenge went from 0 of 10 days hitting $37.70 to 5 of 10. Undo: `"confirm_quotes": False`.
+2. The -10% stop counted open bets as already lost, so the 6% account stopped after one loss.
+   Now it counts money actually lost. Undo: `"stop_on_realized": False`.
+3. The challenge's midnight reset now follows daylight saving time (was fixed UTC-5).

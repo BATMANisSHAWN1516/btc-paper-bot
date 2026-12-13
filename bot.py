@@ -31,7 +31,7 @@ CFG = {
     "accounts": {"": 0.03, "-6pct": 0.06},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
-    "challenge": {"start": 10.0, "target": 37.70,
+    "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
                   # v2.2: sell the challenge's contract early if it can only be sold for
                   # half (or less) of what it paid.  False = old behaviour (hold to the end).
                   "sell_at_half": True},
@@ -45,6 +45,7 @@ CFG = {
     "min_left": 2.0, "max_left": 6.0,
     "min_cushion": 25.0,
     "min_edge": 0.08,
+    "stop_on_realized": True,
     "session_stop": -0.10,
     "pair_each_under": 0.45,
     "poll_seconds": 10,
@@ -308,7 +309,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.6 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -327,8 +328,12 @@ def snapshot(row):
 
 # ---------------------------------------------------------------- Settlement
 def et_day():
-    """Today's date in US Eastern time (UTC-5; close enough for a daily reset)."""
-    return (now() - timedelta(hours=5)).strftime("%Y-%m-%d")
+    """Today's date in US Eastern time (v2.6: follows daylight saving time)."""
+    try:
+        from zoneinfo import ZoneInfo
+        return now().astimezone(ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
+    except Exception:
+        return (now() - timedelta(hours=5)).strftime("%Y-%m-%d")
 
 
 def challenge_tick(st):
@@ -488,8 +493,13 @@ def run(minutes):
                             bid = round(1 - other, 4)
                             # v2.4: half of the HIGHEST price since buying (trailing stop),
                             # not half of what we paid.
-                            t["peak_bid"] = max(float(t.get("peak_bid") or t["price"]), bid)
-                            if bid <= 0.5 * t["peak_bid"]:
+                            # v2.6: a price only counts if two checks in a row agree, so one bad
+                            # quote can't fake a new high or a crash (undo: confirm_quotes False).
+                            prev = float(t["last_bid"]) if t.get("last_bid") is not None else bid
+                            t["last_bid"] = bid
+                            lo, hi = (min(bid, prev), max(bid, prev)) if CFG["challenge"].get("confirm_quotes") else (bid, bid)
+                            t["peak_bid"] = max(float(t.get("peak_bid") or t["price"]), lo)
+                            if hi <= 0.5 * t["peak_bid"]:
                                 n = int(t["contracts"]); sf = fee(v, bid, n) if bid > 0 else 0
                                 pnl = n * bid - sf - float(t["cost"]) - float(t["fee"])
                                 acct = t["book"]
@@ -562,7 +572,9 @@ def run(minutes):
         challenge_tick(st)
         for v in list(st["bankroll"]):
             if v not in sess["stopped"] and not v.endswith("-challenge"):
-                open_cost = sum(float(t["cost"]) + float(t["fee"]) for t in st["pending"] if t.get("book", t["venue"]) == v)
+                # v2.6: the -10% stop counts money actually lost, not trades still open
+                # (before, one loss plus one open 6% bet looked like -12% and stopped the 6% account).
+                open_cost = 0 if CFG.get("stop_on_realized") else sum(float(t["cost"]) + float(t["fee"]) for t in st["pending"] if t.get("book", t["venue"]) == v)
                 worst = st["bankroll"][v] - open_cost
                 if worst <= sess["start_bankroll"].get(v, CFG["start_bankroll"]) * (1 + CFG["session_stop"]):
                     sess["stopped"][v] = iso(now())
