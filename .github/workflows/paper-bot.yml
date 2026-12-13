@@ -21,11 +21,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Save results every 15 minutes in the background
-        run: |
-          git config user.name "paper-bot"; git config user.email "paper-bot@users.noreply.github.com"
-          ( while true; do sleep 900; python report.py >/dev/null; git add -A data README.md; git commit -qm "results update" && git pull -q --rebase && git push -q; done ) &
+      - name: Git identity
+        run: git config user.name "paper-bot" && git config user.email "paper-bot@users.noreply.github.com"
       - name: Watch the market and paper-trade
+        env:
+          AUTOCOMMIT: "1"
         run: python -u bot.py "${{ github.event.inputs.minutes || '330' }}"
       - name: Write report and save
         if: always()

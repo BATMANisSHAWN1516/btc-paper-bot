@@ -34,6 +34,10 @@ for r in trades[-25:][::-1]:
 lines += ["", f"## Pair idea (both sides under 45¢): seen {len(pairs)} times", ""]
 for r in pairs[-10:][::-1]:
     lines.append(f"- {r['seen_utc'][5:16]} {r['venue']}: up {r['up_ask']} + down {r['down_ask']} = {r['total']}, profit per pair after fees ≈ ${r['profit_per_pair_if_filled']}")
+with open(os.path.join(D, "venues.csv"), "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["venue", "trades", "wins", "win_rate", "avg_price", "avg_fair", "pnl", "bankroll"])
+    for v, x in summ["venues"].items():
+        w.writerow([v, x["trades"], x["wins"], round(x["wins"] / x["trades"], 4) if x["trades"] else "", x["avg_price"], x["avg_fair"], x["pnl"], x["bankroll"]])
 open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines) + "\n")
 json.dump(summ, open(os.path.join(D, "summary.json"), "w"), indent=1, default=str)
 print("report written")

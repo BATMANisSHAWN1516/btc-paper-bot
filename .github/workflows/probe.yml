@@ -1,0 +1,18 @@
+name: Probe market data (debug)
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          T=$(( $(date +%s) / 900 * 900 ))
+          curl -s "https://gamma-api.polymarket.com/events?slug=btc-updown-15m-$T" | python3 -c "
+          import json,sys; d=json.load(sys.stdin); e=d[0]
+          print('EVENT KEYS', sorted(e.keys())); print('eventMetadata', e.get('eventMetadata')); print('desc', (e.get('description') or '')[:600])
+          m=e['markets'][0]; print('MARKET KEYS', sorted(m.keys()))
+          print({k:m.get(k) for k in ['bestBid','bestAsk','lastTradePrice','outcomePrices','clobTokenIds','spread','closed','umaResolutionStatus','eventStartTime','startDate','endDate']})"
+          TOK=$(curl -s "https://gamma-api.polymarket.com/events?slug=btc-updown-15m-$T" | python3 -c "import json,sys; print(json.loads(json.load(sys.stdin)[0]['markets'][0]['clobTokenIds'])[0])")
+          curl -s "https://clob.polymarket.com/book?token_id=$TOK" | head -c 1500; echo
+          curl -s "https://clob.polymarket.com/price?token_id=$TOK&side=buy"; echo
+          P=$(( T - 1800 ))
+          curl -s "https://gamma-api.polymarket.com/markets?slug=btc-updown-15m-$P" | python3 -c "import json,sys; m=json.load(sys.stdin)[0]; print('OLD', {k:m.get(k) for k in ['closed','outcomePrices','umaResolutionStatus']})"

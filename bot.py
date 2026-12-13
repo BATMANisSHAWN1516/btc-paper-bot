@@ -277,6 +277,19 @@ def settle(st, btc, force_proxy=False):
     st["pending"] = still
 
 
+def checkpoint(label):
+    """On GitHub, save results to the repo so they survive and show up on the phone."""
+    if not os.environ.get("AUTOCOMMIT"):
+        return
+    import subprocess
+    sh = lambda c: subprocess.run(c, shell=True, cwd=ROOT, capture_output=True, text=True)
+    sh(f"{sys.executable} report.py")
+    sh("git add -A data README.md")
+    if sh(f'git commit -qm "{label}"').returncode == 0:
+        r = sh("git pull -q --rebase -X ours && git push -q")
+        log("saved results to GitHub" if r.returncode == 0 else f"save failed: {r.stderr[-200:]}")
+
+
 # ---------------------------------------------------------------- Main loop
 def run(minutes):
     os.makedirs(DATA, exist_ok=True)
@@ -285,7 +298,7 @@ def run(minutes):
     sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
     st["sessions"].append(sess)
     end = time.time() + minutes * 60
-    last_save = 0
+    last_save = last_commit = time.time()
     log(f"Paper bot started for {minutes} min. Bankrolls: {st['bankroll']}")
     while time.time() < end:
         loop_t = time.time()
@@ -350,6 +363,8 @@ def run(minutes):
                     log(f"STOP {v}: down 10% for this session, no more buys tonight")
         if time.time() - last_save > 60:
             save_state(st); last_save = time.time()
+        if time.time() - last_commit > 900:
+            checkpoint("results update"); last_commit = time.time()
         time.sleep(max(1, CFG["poll_seconds"] - (time.time() - loop_t)))
     # let the last windows finish and settle
     deadline = time.time() + 20 * 60
@@ -359,6 +374,7 @@ def run(minutes):
     sess["ended"] = iso(now()); sess["end_bankroll"] = dict(st["bankroll"])
     save_state(st)
     log(f"Done. Bankrolls: {st['bankroll']}")
+    checkpoint("results " + now().strftime("%Y-%m-%d"))
 
 
 if __name__ == "__main__":
