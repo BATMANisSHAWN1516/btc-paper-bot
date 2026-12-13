@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Builds README.md (results you can read in the GitHub app) and data/summary.json."""
-import csv, json, os
+import csv, json, os, subprocess, sys
 ROOT = os.path.dirname(os.path.abspath(__file__))
 D = os.path.join(ROOT, "data")
 
@@ -11,6 +11,7 @@ def rows(name):
     p = os.path.join(D, name)
     return list(csv.DictReader(open(p))) if os.path.exists(p) else []
 
+subprocess.run([sys.executable, os.path.join(ROOT, "cutoffs.py")], check=False)
 trades, pairs = rows("trades.csv"), rows("pairs.csv")
 st = json.load(open(os.path.join(D, "state.json"))) if os.path.exists(os.path.join(D, "state.json")) else {}
 summ = {"venues": {}, "pairs": len(pairs), "trades": trades[-200:], "pair_rows": pairs[-100:],
@@ -46,6 +47,11 @@ with open(os.path.join(D, "venues.csv"), "w", newline="") as f:
     w = csv.writer(f); w.writerow(["venue", "trades", "wins", "win_rate", "avg_price", "avg_fair", "pnl", "bankroll"])
     for v, x in summ["venues"].items():
         w.writerow([v, x["trades"], x["wins"], round(x["wins"] / x["trades"], 4) if x["trades"] else "", x["avg_price"], x["avg_fair"], x["pnl"], x["bankroll"]])
+cut = rows("cutoffs.csv")
+lines += ["", "## What if the cents rule were different? (replay of every logged price check, $12 per trade)", "",
+          "| Venue | Cutoff | Trades | Wins | Losses | P&L |", "|---|---|---|---|---|---|"]
+for r in cut:
+    lines.append(f"| {r['venue']} | {r['cutoff_cents']}c | {r['trades']} | {r['wins']} | {r['losses']} | ${float(r['pnl']):+.2f} |")
 ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
