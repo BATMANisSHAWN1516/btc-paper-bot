@@ -169,6 +169,7 @@ def run_scenario(name, hours=24, seed=1, cfg=None, **kw):
                 if k >= world.t0 - 3600:
                     self.candles[k] = (world.p[world.i(k)], world.p[world.i(k + 59)])
     bot.Btc = FakeBtc
+    bot.kalshi_depth = lambda *a: None
     bot.VENUES = {"kalshi": (lambda b: world.market(clock.t), lambda mid: world.result(mid, clock.t))}
     out = open(os.path.join(tmp, "log.txt"), "w")
     real_print = print

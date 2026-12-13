@@ -239,6 +239,20 @@ def poly_result(mid):
     return None
 
 
+def kalshi_depth(mid, side, ask):
+    """How many contracts were really for sale at our price or better (checks if a fill was realistic).
+    Kalshi's book lists bids only: buying YES at a = selling into NO bids at (1 - a) or higher."""
+    d = get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{mid}/orderbook")
+    ob = (d or {}).get("orderbook") or {}
+    other = "no" if side == "up" else "yes"
+    levels = ob.get(other + "_dollars") or [[float(p) / 100, q] for p, q in (ob.get(other) or [])]
+    tot = 0
+    for p, q in levels:
+        if float(p) >= round(1 - ask, 4) - 1e-9:
+            tot += float(q)
+    return tot if d else None
+
+
 VENUES = {"kalshi": (kalshi_markets, kalshi_result), "polymarket": (poly_markets, poly_result)}
 
 
@@ -568,6 +582,15 @@ def run(minutes):
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
                         st["done_windows"].append(key)
+                        if v == "kalshi":
+                            try:
+                                dep = kalshi_depth(m["id"], side, ask)
+                                want = max([int(t["contracts"]) for t in st["pending"] if t["market"] == m["id"]] or [0])
+                                append_csv(os.path.join(DATA, "depth.csv"), ["utc", "market", "side", "price", "contracts_for_sale", "biggest_order"],
+                                           {"utc": iso(now()), "market": m["id"], "side": side, "price": ask,
+                                            "contracts_for_sale": dep, "biggest_order": want})
+                            except Exception as e:
+                                log(f"depth check failed: {e}")
         settle(st, btc)
         challenge_tick(st)
         for v in list(st["bankroll"]):

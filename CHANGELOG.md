@@ -89,3 +89,9 @@ Found with `sim/scenarios.py` / `sim/compare.py` (runs the real bot on made-up d
 2. The -10% stop counted open bets as already lost, so the 6% account stopped after one loss.
    Now it counts money actually lost. Undo: `"stop_on_realized": False`.
 3. The challenge's midnight reset now follows daylight saving time (was fixed UTC-5).
+
+## v2.6b fill check (2026-12-13)
+After each Kalshi paper buy, the bot reads Kalshi's public order book and logs in data/depth.csv how
+many contracts were really for sale at our price or better, next to our biggest order. If that number
+is often smaller than our order, the paper results are too rosy. Read-only; never places orders.
+Undo: revert this commit.
