@@ -1,10 +1,10 @@
 {
  "bankroll": {
-  "kalshi": 427.89,
+  "kalshi": 430.57,
   "polymarket": 400.0,
-  "kalshi-6pct": 458.18,
+  "kalshi-6pct": 464.09,
   "polymarket-6pct": 400.0,
-  "kalshi-challenge": 24.86,
+  "kalshi-challenge": 30.23,
   "polymarket-challenge": 10.0
  },
  "pending": [],
@@ -14,7 +14,8 @@
   "kalshi|KXBTC15M-26DEC130130-30",
   "kalshi|KXBTC15M-26DEC130300-00",
   "kalshi|KXBTC15M-26DEC130315-15",
-  "kalshi|KXBTC15M-26DEC130400-00"
+  "kalshi|KXBTC15M-26DEC130400-00",
+  "kalshi|KXBTC15M-26DEC130530-30"
  ],
  "pair_windows": [],
  "sessions": [
@@ -53,8 +54,8 @@
   "kalshi": {
    "day": "2026-12-13",
    "status": "active",
-   "trades": 3,
-   "wins": 3
+   "trades": 4,
+   "wins": 4
   },
   "polymarket": {
    "day": "2026-12-13",
