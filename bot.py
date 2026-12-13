@@ -31,7 +31,7 @@ CFG = {
     "accounts": {"": 0.03, "-6pct": 0.06},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
-    "challenge": {"start": 10.0, "target": 37.70, "carry_surplus": True,
+    "challenge": {"start": 10.0, "target": 37.70,
                   # v2.2: sell the challenge's contract early if it can only be sold for
                   # half (or less) of what it paid.  False = old behaviour (hold to the end).
                   "sell_at_half": True},
@@ -351,16 +351,21 @@ def challenge_tick(st):
                 ch["status"] = "BUST"
                 log(f"CHALLENGE {v}: busted - done for the day")
         if ch["day"] != et_day() and not busy:
-            append_csv(CHALLENGE, CH_COLS, {"day": ch["day"], "venue": v, "start": ch.get("start", c["start"]),
+            append_csv(CHALLENGE, CH_COLS, {"day": ch["day"], "venue": v, "start": c["start"],
                        "end": st["bankroll"][acct], "result": ch["status"] if ch["status"] != "active" else "ENDED-UNDER",
                        "trades": ch["trades"], "wins": ch["wins"]})
-            # v2.5: after a HIT day, the surplus over the target (if more than $10) is
-            # tomorrow's starting stake, so fewer all-in wins are needed. Undo: carry_surplus False.
-            nxt = c["start"]
-            if c.get("carry_surplus") and ch["status"] == "HIT":
-                nxt = max(c["start"], round(st["bankroll"][acct] - c["target"], 2))
-            chs[v] = {"day": et_day(), "status": "active", "trades": 0, "wins": 0, "start": nxt}
-            st["bankroll"][acct] = nxt
+            # v2.5: Shawn's choice - every day starts with $10. On a HIT day $37.70 is pay;
+            # whatever else is left goes into a reserve that pays future $10 seeds. If the
+            # reserve can't cover a seed, the shortfall is logged as money Shawn would add.
+            end = st["bankroll"][acct]
+            left = end - c["target"] if ch["status"] == "HIT" else end
+            res = st.setdefault("challenge_reserve", {}).get(v, 0.0) + left - c["start"]
+            added = round(max(0.0, -res), 2)
+            st["challenge_reserve"][v] = round(max(0.0, res), 2)
+            st.setdefault("challenge_added", {})[v] = round(st.get("challenge_added", {}).get(v, 0.0) + added, 2)
+            log(f"CHALLENGE {v}: new day. reserve ${st['challenge_reserve'][v]:.2f}, you'd add ${added:.2f}")
+            chs[v] = {"day": et_day(), "status": "active", "trades": 0, "wins": 0}
+            st["bankroll"][acct] = c["start"]
 
 
 def alert(settled, st):

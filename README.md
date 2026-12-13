@@ -83,5 +83,5 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 Finished days: 0, hit the target: 0, busted: 0
 
-- Today on kalshi: $58.21 after 5 trades (HIT)
-- Today on polymarket: $10.00 after 0 trades (active)
+- Today on kalshi: $58.21 after 5 trades (HIT); reserve $0.00, you'd have added $0.00 so far
+- Today on polymarket: $10.00 after 0 trades (active); reserve $0.00, you'd have added $0.00 so far
