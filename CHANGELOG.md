@@ -4,6 +4,14 @@ Every rule change is listed here with how to undo it. Each trade in
 `data/trades.csv` has a `rules` column saying which version made it, so
 results before and after a change can be compared.
 
+## v2.3 - 2026-12-13, 8:00 AM ET - check every 3 seconds while a trade is open
+
+**What changed:** `poll_seconds_open: 3`. With no open trade it still checks
+every 10 seconds; with one open it checks every 3 seconds, so "sell at half"
+reacts faster. The snapshot log still saves about every 10 seconds.
+
+**How to undo:** set `"poll_seconds_open": 10`.
+
 ## v2.2 - 2026-12-13, 7:55 AM ET - "sell at half" on the $10 challenge only
 
 **What changed:** the $10 all-in challenge now sells its contract early if it

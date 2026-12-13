@@ -48,6 +48,9 @@ CFG = {
     "session_stop": -0.10,
     "pair_each_under": 0.45,
     "poll_seconds": 10,
+    # v2.3: check every 3 seconds while any trade is open (prices are still only
+    # written to the snapshot log every ~10 seconds to keep files small).
+    "poll_seconds_open": 3,
     # Fee models (dollars per contract).  Kalshi: 0.07*P*(1-P), rounded up per order.
     # Polymarket 15-min crypto markets charge a taker fee; modelled the same way so
     # results are not flattered.  Change if their fee schedule differs.
@@ -435,6 +438,7 @@ def run(minutes):
     st = load_state()
     btc = Btc()
     ticks = []
+    last_snap = {}
     sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
     st["sessions"].append(sess)
     end = time.time() + minutes * 60
@@ -460,7 +464,9 @@ def run(minutes):
                         continue
                     key = f"{v}|{m['id']}"
                     fair_up = phi((price - m["strike"]) / (sigma * math.sqrt(max(left, 0.05))))
-                    snapshot({"utc": iso(now()), "venue": v, "market": m["id"], "minutes_left": round(left, 2),
+                    if time.time() - last_snap.get(key, 0) >= 9:
+                      last_snap[key] = time.time()
+                      snapshot({"utc": iso(now()), "venue": v, "market": m["id"], "minutes_left": round(left, 2),
                               "btc": price, "strike": m["strike"], "sigma": round(sigma, 2),
                               "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"],
                               "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"]})
@@ -553,7 +559,8 @@ def run(minutes):
             save_state(st); last_save = time.time()
         if time.time() - last_commit > 900:
             checkpoint("results update"); last_commit = time.time()
-        time.sleep(max(1, CFG["poll_seconds"] - (time.time() - loop_t)))
+        gap = CFG["poll_seconds_open"] if st["pending"] else CFG["poll_seconds"]
+        time.sleep(max(0.5, gap - (time.time() - loop_t)))
     # let the last windows finish and settle
     deadline = time.time() + 10 * 60
     while st["pending"] and time.time() < deadline:
