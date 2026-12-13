@@ -35,7 +35,7 @@ CFG = {
     # --- Fix added 2026-12-13 after the 7:15 AM loss (see CHANGELOG.md) ---
     # Use the average BTC price over the last N seconds instead of the latest tick,
     # matching how Kalshi settles on a 60-second average.  0 = old behaviour.
-    "smooth_seconds": 60,
+    "smooth_seconds": 0,   # v2.1: averaging turned off (it skipped too many good trades)
     # Skip "discounts" bigger than this: they usually mean bad data, not a bargain.
     # None = old behaviour (no cap).
     "max_edge": 0.25,

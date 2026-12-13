@@ -4,6 +4,18 @@ Every rule change is listed here with how to undo it. Each trade in
 `data/trades.csv` has a `rules` column saying which version made it, so
 results before and after a change can be compared.
 
+## v2.1 - 2026-12-13, 7:45 AM ET - keep the cap, drop the averaging
+
+**Why:** replaying the night showed the 60-second average lags a trending
+price, so v2 would have skipped 6 of the 7 winning trades. The 25c cap on its
+own blocks the 7:15 AM spike loss (its "discount" was 66c) and keeps every win
+(their discounts were 8-13c).
+
+**What changed:** `smooth_seconds: 0` (latest tick again). `max_edge: 0.25` stays.
+
+**How to undo:** set `"smooth_seconds": 60` to go back to v2, or also set
+`"max_edge": None` (or use branch `restore-before-smoothing-fix`) to go back to v1.
+
 ## v2 - 2026-12-13, 7:40 AM ET - "price spike" fix
 
 **Why:** the first loss (7:00-7:15 AM window, Kalshi). Coinbase showed a
