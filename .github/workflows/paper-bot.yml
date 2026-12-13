@@ -9,6 +9,7 @@ on:
         default: "340"
 permissions:
   contents: write
+  issues: write
 concurrency:
   group: paper-bot
   cancel-in-progress: false
@@ -26,6 +27,8 @@ jobs:
       - name: Watch the market and paper-trade
         env:
           AUTOCOMMIT: "1"
+          ALERT_ISSUE: "1"
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: python -u bot.py "${{ github.event.inputs.minutes || '340' }}"
       - name: Write report and save
         if: always()

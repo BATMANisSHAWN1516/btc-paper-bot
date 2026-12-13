@@ -332,8 +332,35 @@ def challenge_tick(st):
             st["bankroll"][acct] = c["start"]
 
 
+def alert(settled, st):
+    """Post one comment per settled window on the repo's 'Trade alerts' issue -> GitHub app notification."""
+    tok, repo, issue = os.environ.get("GITHUB_TOKEN"), os.environ.get("GITHUB_REPOSITORY"), os.environ.get("ALERT_ISSUE")
+    if not (tok and repo and issue and settled):
+        return
+    groups = {}
+    for t in settled:
+        groups.setdefault((t["venue"], t["market"]), []).append(t)
+    for (v, mkt), ts in groups.items():
+        main = next((t for t in ts if t.get("book") == v), ts[0])
+        close_et = (parse_t(main["window_close_utc"]) - timedelta(hours=5)).strftime("%-I:%M %p ET")
+        lines = [f"**{main['result']}** on {v.title()}: bought {main['side'].upper()} at {float(main['price'])*100:.0f}c "
+                 f"(fair value {float(main['fair'])*100:.0f}c), window closed {close_et}. Pretend money only.", ""]
+        names = {"": "3% account", "-6pct": "6% account", "-challenge": "$10 challenge"}
+        for t in ts:
+            suf = t["book"][len(v):]
+            lines.append(f"- {names.get(suf, t['book'])}: {float(t['pnl']):+.2f} -> ${float(t['bankroll_after']):.2f}")
+        body = json.dumps({"body": "\n".join(lines)}).encode()
+        req = urllib.request.Request(f"https://api.github.com/repos/{repo}/issues/{issue}/comments", data=body, method="POST",
+                                     headers={"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json", **UA})
+        try:
+            urllib.request.urlopen(req, timeout=10).read()
+        except Exception as e:
+            log(f"alert failed: {e}")
+
+
 def settle(st, btc, force_proxy=False):
     still = []
+    settled = []
     for t in st["pending"]:
         close = parse_t(t["window_close_utc"])
         age = (now() - close).total_seconds()
@@ -356,12 +383,14 @@ def settle(st, btc, force_proxy=False):
         t.update(status="settled-" + how, result="WIN" if won else "LOSS", pnl=round(pnl, 2),
                  bankroll_after=st["bankroll"][b])
         append_csv(TRADES, TRADE_COLS, t)
+        settled.append(t)
         if b.endswith("-challenge"):
             ch = st.get("challenge", {}).get(t["venue"])
             if ch:
                 ch["wins"] += 1 if won else 0
         log(f"SETTLED {b} {t['market']} {t['side']} -> {t['result']} pnl {pnl:+.2f}  bankroll {st['bankroll'][b]:.2f}")
     st["pending"] = still
+    alert(settled, st)
 
 
 def checkpoint(label):
