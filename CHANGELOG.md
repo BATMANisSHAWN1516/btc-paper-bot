@@ -69,3 +69,9 @@ Logged with it: snapshots now also store `btc_raw` (the latest tick) next to
 ## v1 - 2026-12-12 - first version
 Latest-tick price, no cap on the discount. 8c minimum discount, 2-6 min left,
 cushion over $25, 3% bets, -10% session stop.
+
+## 2026-12-13 challenge replay
+Shawn asked to pretend all rules (v2.4) were in place from the start of today's $10 challenge.
+With the 25¢ cap, the 7:15 AM spike buy (15¢, 66¢ edge) is skipped. The 7:30 AM down trade at 50¢
+(58 contracts all-in, fee $1.02) wins, taking $30.23 → $58.21, so Kalshi day 2026-12-13 is marked HIT.
+Undo: `git revert` this commit.

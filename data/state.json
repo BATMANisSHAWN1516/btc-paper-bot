@@ -4,7 +4,7 @@
   "polymarket": 400.0,
   "kalshi-6pct": 459.76,
   "polymarket-6pct": 400.0,
-  "kalshi-challenge": 0.03,
+  "kalshi-challenge": 58.21,
   "polymarket-challenge": 10.0
  },
  "pending": [],
@@ -69,9 +69,9 @@
  "challenge": {
   "kalshi": {
    "day": "2026-12-13",
-   "status": "active",
+   "status": "HIT",
    "trades": 5,
-   "wins": 4
+   "wins": 5
   },
   "polymarket": {
    "day": "2026-12-13",

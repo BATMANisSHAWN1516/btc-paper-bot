@@ -1,0 +1,10 @@
+venue,market,window_close_utc,side,paid,result,best_bid_after,worst_bid_after,hold,hold_pnl,double,double_pnl,half,half_pnl,both,both_pnl,trail,trail_pnl
+kalshi,KXBTC15M-26DEC130000-00,2026-12-13T05:00:00Z,up,0.9,WIN,0.999,0.89,held,1.21,sold 100c,1.15,held,1.21,sold 100c,1.15,held,1.21
+kalshi,KXBTC15M-26DEC130115-15,2026-12-13T06:15:00Z,up,0.64,WIN,0.999,0.63,held,6.18,sold 100c,6.1,held,6.18,sold 100c,6.1,held,6.18
+kalshi,KXBTC15M-26DEC130130-30,2026-12-13T06:30:00Z,up,0.66,WIN,0.999,0.65,held,5.83,sold 99c,5.63,held,5.83,sold 99c,5.63,held,5.83
+kalshi,KXBTC15M-26DEC130300-00,2026-12-13T08:00:00Z,up,0.55,WIN,0.996,0.83,held,9.51,sold 100c,9.41,held,9.51,sold 100c,9.41,held,9.51
+kalshi,KXBTC15M-26DEC130315-15,2026-12-13T08:15:00Z,down,0.78,WIN,0.999,0.82,held,3.32,sold 99c,3.14,held,3.32,sold 99c,3.14,held,3.32
+kalshi,KXBTC15M-26DEC130400-00,2026-12-13T09:00:00Z,down,0.86,WIN,0.999,0.985,held,1.84,sold 99c,1.7,held,1.84,sold 99c,1.7,held,1.84
+kalshi,KXBTC15M-26DEC130530-30,2026-12-13T10:30:00Z,down,0.81,WIN,0.999,0.8,held,2.68,sold 100c,2.61,held,2.68,sold 100c,2.61,held,2.68
+kalshi,KXBTC15M-26DEC130715-15,2026-12-13T12:15:00Z,up,0.15,LOSS,0.85,0.041,held,-13.67,sold 78c,52.37,sold 4c,-10.38,sold 78c,52.37,sold 28c,9.19
+kalshi,KXBTC15M-26DEC130730-30,2026-12-13T12:30:00Z,down,0.5,WIN,0.954,0.49,held,12.06,held,12.06,held,12.06,held,12.06,held,12.06
