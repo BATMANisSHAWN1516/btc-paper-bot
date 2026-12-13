@@ -1,13 +1,79 @@
 {
  "bankroll": {
-  "kalshi": 498.1,
+  "kalshi": 504.29,
   "polymarket": 400.0,
-  "kalshi-6pct": 620.7,
+  "kalshi-6pct": 636.33,
   "polymarket-6pct": 400.0,
   "kalshi-challenge": 58.21,
   "polymarket-challenge": 10.0
  },
- "pending": [],
+ "pending": [
+  {
+   "venue": "polymarket",
+   "book": "polymarket",
+   "window_close_utc": "2026-12-13T21:30:00Z",
+   "market": "btc-updown-15m-1797196500",
+   "entered_utc": "2026-12-13T21:24:01Z",
+   "side": "down",
+   "minutes_left": 5.98,
+   "btc_price": 47901.59,
+   "strike": 47937.366131785646,
+   "cushion": 35.78,
+   "sigma": 14.79,
+   "fair": 0.8387,
+   "price": 0.72,
+   "edge": 0.1187,
+   "contracts": 16,
+   "cost": 11.52,
+   "fee": 0.23,
+   "status": "open",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "polymarket",
+   "book": "polymarket-6pct",
+   "window_close_utc": "2026-12-13T21:30:00Z",
+   "market": "btc-updown-15m-1797196500",
+   "entered_utc": "2026-12-13T21:24:01Z",
+   "side": "down",
+   "minutes_left": 5.98,
+   "btc_price": 47901.59,
+   "strike": 47937.366131785646,
+   "cushion": 35.78,
+   "sigma": 14.79,
+   "fair": 0.8387,
+   "price": 0.72,
+   "edge": 0.1187,
+   "contracts": 33,
+   "cost": 23.76,
+   "fee": 0.47,
+   "status": "open",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "polymarket",
+   "book": "polymarket-challenge",
+   "window_close_utc": "2026-12-13T21:30:00Z",
+   "market": "btc-updown-15m-1797196500",
+   "entered_utc": "2026-12-13T21:24:01Z",
+   "side": "down",
+   "minutes_left": 5.98,
+   "btc_price": 47901.59,
+   "strike": 47937.366131785646,
+   "cushion": 35.78,
+   "sigma": 14.79,
+   "fair": 0.8387,
+   "price": 0.72,
+   "edge": 0.1187,
+   "contracts": 13,
+   "cost": 9.36,
+   "fee": 0.19,
+   "status": "open",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)",
+   "last_bid": 0.99,
+   "peak_bid": 0.99
+  }
+ ],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
@@ -30,7 +96,9 @@
   "kalshi|KXBTC15M-26DEC131330-30",
   "kalshi|KXBTC15M-26DEC131445-45",
   "kalshi|KXBTC15M-26DEC131500-00",
-  "kalshi|KXBTC15M-26DEC131615-15"
+  "kalshi|KXBTC15M-26DEC131615-15",
+  "polymarket|btc-updown-15m-1797196500",
+  "kalshi|KXBTC15M-26DEC131630-30"
  ],
  "pair_windows": [],
  "sessions": [
@@ -122,7 +190,7 @@
   "polymarket": {
    "day": "2026-12-13",
    "status": "active",
-   "trades": 0,
+   "trades": 1,
    "wins": 0
   }
  },
