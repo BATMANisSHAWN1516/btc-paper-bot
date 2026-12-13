@@ -78,7 +78,7 @@ with open(os.path.join(D, "challenge_days.csv"), "w", newline="") as f:
     for r in ch:
         w.writerow([r[k] for k in CH_OUT[:7]] + ["no"] + carry(r["end"], r["result"]))
     for v, c in live.items():
-        w.writerow([c["day"], v, 10, st["bankroll"].get(v + "-challenge", 10), c["status"], c["trades"], c["wins"], "yes"] + carry(st["bankroll"].get(v + "-challenge", 10), c["status"]))
+        w.writerow([c["day"], v, c.get("start", 10), st["bankroll"].get(v + "-challenge", 10), c["status"], c["trades"], c["wins"], "yes"] + carry(st["bankroll"].get(v + "-challenge", 10), c["status"]))
 open(os.path.join(ROOT, "README.md"), "w").write("\n".join(lines) + "\n")
 json.dump(summ, open(os.path.join(D, "summary.json"), "w"), indent=1, default=str)
 print("report written")

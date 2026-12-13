@@ -75,3 +75,7 @@ Shawn asked to pretend all rules (v2.4) were in place from the start of today's 
 With the 25¢ cap, the 7:15 AM spike buy (15¢, 66¢ edge) is skipped. The 7:30 AM down trade at 50¢
 (58 contracts all-in, fee $1.02) wins, taking $30.23 → $58.21, so Kalshi day 2026-12-13 is marked HIT.
 Undo: `git revert` this commit.
+
+## v2.5 challenge carries surplus (2026-12-13)
+After a HIT day, $37.70 counts as pay and anything above it (if more than $10) becomes the next
+day's starting stake instead of a fresh $10. Undo: set `"carry_surplus": False` in CFG["challenge"].
