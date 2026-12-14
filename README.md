@@ -4,9 +4,9 @@
 
 | Venue | Trades | Wins | Win rate | Avg price paid | P&L | Bankroll |
 |---|---|---|---|---|---|---|
-| kalshi | 30 | 27 | 90% | 67¢ (fair said 81¢) | $+119.58 | $519.58 |
+| kalshi | 31 | 27 | 87% | 67¢ (fair said 80¢) | $+103.69 | $503.69 |
 | polymarket | 2 | 2 | 100% | 66¢ (fair said 77¢) | $+12.11 | $412.11 |
-| kalshi-6pct | 30 | 27 | 90% | 67¢ (fair said 81¢) | $+275.08 | $675.08 |
+| kalshi-6pct | 31 | 27 | 87% | 67¢ (fair said 80¢) | $+233.66 | $633.66 |
 | polymarket-6pct | 2 | 2 | 100% | 66¢ (fair said 77¢) | $+24.88 | $424.88 |
 
 Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
@@ -17,6 +17,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Window ends (UTC) | Venue | Side | Min left | Paid | Fair | Result | P&L |
 |---|---|---|---|---|---|---|---|
+| 12-14T04:45 | kalshi | up | 5.79 | 55¢ | 67¢ | LOSS | $-15.89 |
 | 12-14T04:15 | kalshi | down | 5.62 | 64¢ | 74¢ | WIN | $+7.90 |
 | 12-14T02:15 | kalshi | up | 5.12 | 64¢ | 73¢ | WIN | $+7.90 |
 | 12-14T01:30 | kalshi | up | 5.98 | 76¢ | 85¢ | WIN | $+4.31 |
@@ -41,7 +42,6 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | 12-13T14:15 | kalshi | up | 2.29 | 51¢ | 74¢ | WIN | $+11.81 |
 | 12-13T14:00 | kalshi | down | 5.73 | 63¢ | 74¢ | WIN | $+7.07 |
 | 12-13T12:30 | kalshi | down | 4.98 | 50¢ | 63¢ | WIN | $+12.06 |
-| 12-13T12:15 | kalshi | up | 3.31 | 15¢ | 81¢ | LOSS | $-13.67 |
 
 ## Pair idea (both sides under 45¢): seen 0 times
 
@@ -50,18 +50,18 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 75 | 67 | 8 | $+108.18 |
-| kalshi | 1c | 69 | 62 | 7 | $+135.21 |
-| kalshi | 2c | 55 | 48 | 7 | $+127.41 |
-| kalshi | 3c | 51 | 45 | 6 | $+139.20 |
-| kalshi | 4c | 47 | 43 | 4 | $+185.74 |
-| kalshi | 5c | 41 | 37 | 4 | $+169.79 |
-| kalshi | 6c | 36 | 32 | 4 | $+161.23 |
-| kalshi | 7c | 35 | 31 | 4 | $+153.26 |
-| kalshi | 8c | 32 | 28 | 4 | $+144.47 |
-| kalshi | 9c | 28 | 24 | 4 | $+131.34 |
-| kalshi | 10c | 26 | 22 | 4 | $+124.27 |
-| polymarket | 0c | 46 | 42 | 4 | $+23.76 |
+| kalshi | 0c | 76 | 67 | 9 | $+96.26 |
+| kalshi | 1c | 70 | 62 | 8 | $+123.29 |
+| kalshi | 2c | 56 | 48 | 8 | $+115.49 |
+| kalshi | 3c | 52 | 45 | 7 | $+127.28 |
+| kalshi | 4c | 48 | 43 | 5 | $+173.82 |
+| kalshi | 5c | 42 | 37 | 5 | $+157.87 |
+| kalshi | 6c | 37 | 32 | 5 | $+149.31 |
+| kalshi | 7c | 36 | 31 | 5 | $+141.34 |
+| kalshi | 8c | 33 | 28 | 5 | $+132.55 |
+| kalshi | 9c | 29 | 24 | 5 | $+119.42 |
+| kalshi | 10c | 27 | 22 | 5 | $+112.35 |
+| polymarket | 0c | 47 | 43 | 4 | $+26.00 |
 | polymarket | 1c | 23 | 20 | 3 | $+12.75 |
 | polymarket | 2c | 18 | 15 | 3 | $+2.61 |
 | polymarket | 3c | 11 | 8 | 3 | $-10.65 |
@@ -77,16 +77,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 75 | 63 | 84% | 84c | $-11.83 |
-| kalshi | 0-2c | 60 | 54 | 90% | 88c | $+12.18 |
-| kalshi | 2-4c | 41 | 34 | 83% | 82c | $+3.02 |
-| kalshi | 4-6c | 29 | 26 | 90% | 80c | $+47.23 |
+| kalshi | below fair (no discount) | 76 | 64 | 84% | 84c | $-10.25 |
+| kalshi | 0-2c | 61 | 55 | 90% | 88c | $+12.64 |
+| kalshi | 2-4c | 42 | 35 | 83% | 82c | $+4.60 |
+| kalshi | 4-6c | 30 | 27 | 90% | 80c | $+48.81 |
 | kalshi | 6-8c | 22 | 20 | 91% | 73c | $+61.64 |
 | kalshi | 8-10c | 17 | 16 | 94% | 76c | $+46.77 |
-| kalshi | 10-15c | 16 | 15 | 94% | 71c | $+63.48 |
+| kalshi | 10-15c | 17 | 15 | 88% | 70c | $+51.56 |
 | kalshi | 15c+ | 15 | 12 | 80% | 51c | $+93.54 |
-| polymarket | below fair (no discount) | 82 | 70 | 85% | 84c | $+10.42 |
-| polymarket | 0-2c | 42 | 39 | 93% | 90c | $+19.60 |
+| polymarket | below fair (no discount) | 83 | 71 | 86% | 84c | $+14.36 |
+| polymarket | 0-2c | 43 | 40 | 93% | 90c | $+21.84 |
 | polymarket | 2-4c | 16 | 13 | 81% | 82c | $-4.21 |
 | polymarket | 4-6c | 5 | 3 | 60% | 87c | $-19.92 |
 | polymarket | 6-8c | 2 | 2 | 100% | 78c | $+6.52 |

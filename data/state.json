@@ -1,8 +1,8 @@
 {
  "bankroll": {
-  "kalshi": 519.58,
+  "kalshi": 503.69,
   "polymarket": 412.11,
-  "kalshi-6pct": 675.08,
+  "kalshi-6pct": 633.66,
   "polymarket-6pct": 424.88,
   "kalshi-challenge": 58.21,
   "polymarket-challenge": 5.93
@@ -40,7 +40,8 @@
   "kalshi|KXBTC15M-26DEC132015-15",
   "kalshi|KXBTC15M-26DEC132030-30",
   "kalshi|KXBTC15M-26DEC132115-15",
-  "kalshi|KXBTC15M-26DEC132315-15"
+  "kalshi|KXBTC15M-26DEC132315-15",
+  "kalshi|KXBTC15M-26DEC132345-45"
  ],
  "pair_windows": [],
  "sessions": [
