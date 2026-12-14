@@ -1,8 +1,8 @@
 {
  "bankroll": {
-  "kalshi": 511.68,
+  "kalshi": 519.58,
   "polymarket": 412.11,
-  "kalshi-6pct": 654.11,
+  "kalshi-6pct": 675.08,
   "polymarket-6pct": 424.88,
   "kalshi-challenge": 58.21,
   "polymarket-challenge": 5.93
@@ -39,7 +39,8 @@
   "polymarket|btc-updown-15m-1797209100",
   "kalshi|KXBTC15M-26DEC132015-15",
   "kalshi|KXBTC15M-26DEC132030-30",
-  "kalshi|KXBTC15M-26DEC132115-15"
+  "kalshi|KXBTC15M-26DEC132115-15",
+  "kalshi|KXBTC15M-26DEC132315-15"
  ],
  "pair_windows": [],
  "sessions": [
@@ -158,9 +159,9 @@
  },
  "paused": {},
  "peak": {
-  "kalshi": 513.61,
+  "kalshi": 519.58,
   "polymarket": 412.11,
-  "kalshi-6pct": 660.89,
+  "kalshi-6pct": 675.08,
   "polymarket-6pct": 424.88
  }
 }
