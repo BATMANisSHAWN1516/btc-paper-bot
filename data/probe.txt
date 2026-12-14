@@ -1,0 +1,4 @@
+{'venue': 'kalshi', 'id': 'KXBTC15M-26DEC132345-45', 'open': datetime.datetime(2026, 12, 14, 4, 30, tzinfo=datetime.timezone.utc), 'close': datetime.datetime(2026, 12, 14, 4, 45, tzinfo=datetime.timezone.utc), 'strike': 47241.04, 'up_ask': 0.14, 'down_ask': 0.87}
+['orderbook_fp'] {'no_dollars': (235, [['0.0010', '3566264.05'], ['0.0020', '369025.00']], [['0.9610', '726.13'], ['0.9620', '1973.00']]), 'yes_dollars': (37, [['0.0010', '3158675.45'], ['0.0020', '420882.00']], [['0.0360', '1317.00'], ['0.0370', '635.21']])}
+up 0.14 111247.69000000003
+down 0.87 0
