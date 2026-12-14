@@ -26,7 +26,7 @@ st = json.load(open(os.path.join(D, "state.json"))) if os.path.exists(os.path.jo
 summ = {"venues": {}, "pairs": len(pairs), "trades": trades[-200:], "pair_rows": pairs[-100:],
         "sessions": st.get("sessions", [])[-30:], "pending": st.get("pending", [])}
 lines = ["# BTC 15-minute paper-trading bot", "",
-         "**Simulated only. No real money, no orders, no account.** Starting bankroll $400 per venue.", ""]
+         "**Simulated only. No real money, no orders, no account.** Starting bankroll $500 per account (restarted Dec 14 on live prices).", ""]
 lines += ["| Venue | Trades | Wins | Win rate | Avg price paid | P&L | Bankroll |", "|---|---|---|---|---|---|---|"]
 lines_note = "Accounts ending in -6pct copy the same trades with 6% bets instead of 3%."
 for r in trades:
@@ -39,7 +39,7 @@ for v in books:
     pnl = sum(float(r["pnl"]) for r in t)
     avgp = sum(float(r["price"]) for r in t) / len(t) if t else 0
     avgf = sum(float(r["fair"]) for r in t) / len(t) if t else 0
-    br = st.get("bankroll", {}).get(v, 400)
+    br = st.get("bankroll", {}).get(v, 500)
     summ["venues"][v] = {"trades": len(t), "wins": w, "pnl": round(pnl, 2), "avg_price": round(avgp, 3),
                          "avg_fair": round(avgf, 3), "bankroll": br}
     lines.append(f"| {v} | {len(t)} | {w} | {(w/len(t)*100 if t else 0):.0f}% | {avgp*100:.0f}¢ (fair said {avgf*100:.0f}¢) | ${pnl:+.2f} | ${br:.2f} |")

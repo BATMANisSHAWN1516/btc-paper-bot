@@ -126,7 +126,7 @@ A probe of the 1:45 and 2:00 AM windows showed the Coinbase estimate had matched
 results change. Undo: revert this commit.
 
 ## Money-count reset (2026-12-14, Shawn asked)
-Because Kalshi results before v2.8 used delayed prices, every 3% / 6% / double account restarts at $400
-on the next run (one-time `data/RESET` flag; old trades moved to data/archive/). Challenges continue.
+Because Kalshi results before v2.8 used delayed prices, every 3% / 6% / double account restarts at $500 (Shawn picked $500)
+on the next run (CFG["reset_id"]; old trades moved to data/archive/). Challenges continue.
 The cutoff test now only counts Kalshi snapshots taken from the live order book.
 Undo: restore data/archive/trades-before-reset-*.csv to data/trades.csv and the old balances from git history.

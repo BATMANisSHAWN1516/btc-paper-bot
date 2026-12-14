@@ -24,7 +24,7 @@ import csv, json, math, os, sys, time, urllib.request, urllib.error
 from datetime import datetime, timedelta, timezone
 
 CFG = {
-    "start_bankroll": 400.0,
+    "start_bankroll": 500,
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
@@ -49,6 +49,7 @@ CFG = {
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
     "fresh_accounts": ["-double"],
+    "reset_id": "2026-12-14 live prices, $500",   # change this text to restart the money count again
     "live_book": True,   # v2.8: trade on Kalshi's live order book, not its delayed price list (undo: False)
     # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
     # 25% below its highest balance, or its last 30 trades won less often than they cost.
@@ -302,10 +303,10 @@ def load_state():
 
 
 def apply_reset(st):
-    """One-time money-count reset: if data/RESET exists, archive trades.csv and put every 3%/6%/double
-    account back to the starting bankroll (challenges untouched), then delete the RESET file."""
-    flag = os.path.join(DATA, "RESET")
-    if not os.path.exists(flag) or st["pending"]:
+    """One-time money-count reset: when CFG["reset_id"] changes, archive trades.csv and put every 3%/6%/double
+    account back to the starting bankroll (challenges untouched)."""
+    rid = CFG.get("reset_id")
+    if not rid or st.get("reset_id") == rid or st["pending"]:
         return
     stamp = now().strftime("%Y-%m-%dT%H%M")
     os.makedirs(os.path.join(DATA, "archive"), exist_ok=True)
@@ -315,8 +316,7 @@ def apply_reset(st):
         if not acct.endswith("-challenge"):
             st["bankroll"][acct] = CFG["start_bankroll"]
     st["peak"], st["paused"] = {}, {}
-    st["reset_at"] = iso(now())
-    os.remove(flag)
+    st["reset_at"] = iso(now()); st["reset_id"] = rid
     log(f"RESET: money count restarted at ${CFG['start_bankroll']:.0f} per account; old trades archived")
 
 
