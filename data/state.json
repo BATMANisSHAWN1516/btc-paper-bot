@@ -1,13 +1,13 @@
 {
  "bankroll": {
-  "kalshi": 400.0,
-  "polymarket": 400.0,
-  "kalshi-6pct": 400.0,
-  "polymarket-6pct": 400.0,
+  "kalshi": 500,
+  "polymarket": 500,
+  "kalshi-6pct": 500,
+  "polymarket-6pct": 500,
   "kalshi-challenge": 4.06,
   "polymarket-challenge": 1.94,
-  "kalshi-double": 400.0,
-  "polymarket-double": 400.0
+  "kalshi-double": 500,
+  "polymarket-double": 500
  },
  "pending": [],
  "done_windows": [
@@ -208,6 +208,20 @@
     "polymarket-double": 400.0
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-14T11:25:27Z",
+   "start_bankroll": {
+    "kalshi": 500,
+    "polymarket": 500,
+    "kalshi-6pct": 500,
+    "polymarket-6pct": 500,
+    "kalshi-challenge": 4.06,
+    "polymarket-challenge": 1.94,
+    "kalshi-double": 500,
+    "polymarket-double": 500
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
@@ -228,16 +242,17 @@
  },
  "paused": {},
  "peak": {
-  "kalshi": 400.0,
-  "polymarket": 400.0,
-  "kalshi-6pct": 400.0,
-  "polymarket-6pct": 400.0,
-  "kalshi-double": 400.0,
-  "polymarket-double": 400.0
+  "kalshi": 500,
+  "polymarket": 500,
+  "kalshi-6pct": 500,
+  "polymarket-6pct": 500,
+  "kalshi-double": 500,
+  "polymarket-double": 500
  },
  "challenge_added": {
   "kalshi": 0.0,
   "polymarket": 4.07
  },
- "reset_at": "2026-12-14T11:17:09Z"
+ "reset_at": "2026-12-14T11:25:27Z",
+ "reset_id": "2026-12-14 live prices, $500"
 }
