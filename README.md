@@ -5,12 +5,12 @@
 
 | Venue | Trades | Wins | Win rate | Avg price paid | P&L | Bankroll |
 |---|---|---|---|---|---|---|
-| kalshi | 34 | 29 | 85% | 68¢ (fair said 81¢) | $+97.55 | $497.55 |
-| polymarket | 9 | 6 | 67% | 65¢ (fair said 79¢) | $-3.64 | $396.36 |
-| kalshi-6pct | 34 | 29 | 85% | 68¢ (fair said 81¢) | $+216.39 | $616.39 |
-| kalshi-double | 2 | 1 | 50% | 76¢ (fair said 89¢) | $-10.00 | $390.00 |
-| polymarket-6pct | 9 | 6 | 67% | 65¢ (fair said 79¢) | $-10.37 | $389.63 |
-| polymarket-double | 6 | 3 | 50% | 64¢ (fair said 79¢) | $-20.38 | $379.62 |
+| kalshi | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| polymarket | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| kalshi-6pct | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| kalshi-double | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| polymarket-6pct | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
+| polymarket-double | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $400.00 |
 
 Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
@@ -20,31 +20,6 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Window ends (UTC) | Venue | Side | Min left | Paid | Fair | Result | P&L |
 |---|---|---|---|---|---|---|---|
-| 12-14T10:30 | polymarket | up | 3.64 | 69¢ | 81¢ | LOSS | $-11.99 |
-| 12-14T10:30 | kalshi | up | 3.64 | 70¢ | 83¢ | LOSS | $-15.01 |
-| 12-14T08:00 | polymarket | up | 4.47 | 51¢ | 65¢ | LOSS | $-12.66 |
-| 12-14T07:00 | polymarket | up | 5.27 | 51¢ | 70¢ | LOSS | $-12.66 |
-| 12-14T06:45 | polymarket | up | 5.23 | 50¢ | 74¢ | WIN | $+12.06 |
-| 12-14T06:15 | polymarket | up | 5.53 | 81¢ | 90¢ | WIN | $+2.68 |
-| 12-14T06:00 | polymarket | up | 3.33 | 85¢ | 94¢ | WIN | $+1.97 |
-| 12-14T05:45 | polymarket | up | 4.94 | 70¢ | 79¢ | WIN | $+4.85 |
-| 12-14T06:00 | kalshi | up | 3.33 | 83¢ | 94¢ | WIN | $+2.88 |
-| 12-14T05:45 | kalshi | up | 4.95 | 70¢ | 79¢ | WIN | $+5.99 |
-| 12-14T04:45 | kalshi | up | 5.79 | 55¢ | 67¢ | LOSS | $-15.89 |
-| 12-14T04:15 | kalshi | down | 5.62 | 64¢ | 74¢ | WIN | $+7.90 |
-| 12-14T02:15 | kalshi | up | 5.12 | 64¢ | 73¢ | WIN | $+7.90 |
-| 12-14T01:30 | kalshi | up | 5.98 | 76¢ | 85¢ | WIN | $+4.31 |
-| 12-14T01:00 | polymarket | down | 2.82 | 59¢ | 69¢ | WIN | $+7.86 |
-| 12-14T01:15 | kalshi | down | 5.98 | 78¢ | 88¢ | WIN | $+3.95 |
-| 12-14T01:00 | kalshi | up | 5.68 | 48¢ | 65¢ | LOSS | $-15.43 |
-| 12-14T00:15 | kalshi | up | 5.82 | 84¢ | 92¢ | WIN | $+2.71 |
-| 12-13T21:30 | polymarket | down | 5.98 | 72¢ | 84¢ | WIN | $+4.25 |
-| 12-13T21:45 | kalshi | down | 3.89 | 78¢ | 87¢ | WIN | $+3.95 |
-| 12-13T21:30 | kalshi | down | 5.54 | 69¢ | 83¢ | WIN | $+6.19 |
-| 12-13T21:15 | kalshi | up | 5.15 | 69¢ | 79¢ | LOSS | $-15.51 |
-| 12-13T20:00 | kalshi | up | 3.45 | 60¢ | 80¢ | WIN | $+9.57 |
-| 12-13T19:45 | kalshi | up | 5.97 | 68¢ | 76¢ | WIN | $+6.40 |
-| 12-13T18:30 | kalshi | up | 5.99 | 89¢ | 98¢ | WIN | $+1.65 |
 
 ## Pair idea (both sides under 45¢): seen 0 times
 
@@ -53,17 +28,17 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 96 | 83 | 13 | $+77.48 |
-| kalshi | 1c | 85 | 73 | 12 | $+94.20 |
-| kalshi | 2c | 65 | 54 | 11 | $+95.54 |
-| kalshi | 3c | 59 | 50 | 9 | $+118.30 |
-| kalshi | 4c | 54 | 47 | 7 | $+163.50 |
-| kalshi | 5c | 46 | 40 | 6 | $+154.26 |
-| kalshi | 6c | 40 | 34 | 6 | $+143.71 |
-| kalshi | 7c | 38 | 32 | 6 | $+134.56 |
-| kalshi | 8c | 35 | 29 | 6 | $+125.25 |
-| kalshi | 9c | 31 | 25 | 6 | $+112.12 |
-| kalshi | 10c | 28 | 22 | 6 | $+100.20 |
+| kalshi | 0c | 20 | 16 | 4 | $-18.78 |
+| kalshi | 1c | 15 | 11 | 4 | $-29.09 |
+| kalshi | 2c | 9 | 6 | 3 | $-19.95 |
+| kalshi | 3c | 7 | 5 | 2 | $-8.98 |
+| kalshi | 4c | 6 | 4 | 2 | $-10.32 |
+| kalshi | 5c | 4 | 3 | 1 | $-3.62 |
+| kalshi | 6c | 3 | 2 | 1 | $-5.60 |
+| kalshi | 7c | 2 | 1 | 1 | $-6.78 |
+| kalshi | 8c | 2 | 1 | 1 | $-7.30 |
+| kalshi | 9c | 2 | 1 | 1 | $-7.30 |
+| kalshi | 10c | 1 | 0 | 1 | $-12.15 |
 | polymarket | 0c | 66 | 57 | 9 | $+38.00 |
 | polymarket | 1c | 41 | 33 | 8 | $+24.99 |
 | polymarket | 2c | 32 | 24 | 8 | $+7.95 |
@@ -80,14 +55,14 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 96 | 79 | 82% | 84c | $-44.44 |
-| kalshi | 0-2c | 81 | 71 | 88% | 87c | $-7.27 |
-| kalshi | 2-4c | 50 | 40 | 80% | 83c | $-20.65 |
-| kalshi | 4-6c | 35 | 30 | 86% | 79c | $+36.39 |
-| kalshi | 6-8c | 25 | 22 | 88% | 74c | $+56.04 |
-| kalshi | 8-10c | 18 | 17 | 94% | 76c | $+51.62 |
-| kalshi | 10-15c | 18 | 15 | 83% | 70c | $+39.41 |
-| kalshi | 15c+ | 15 | 12 | 80% | 51c | $+93.54 |
+| kalshi | below fair (no discount) | 20 | 15 | 75% | 85c | $-34.19 |
+| kalshi | 0-2c | 20 | 16 | 80% | 86c | $-19.91 |
+| kalshi | 2-4c | 8 | 5 | 62% | 84c | $-25.25 |
+| kalshi | 4-6c | 5 | 3 | 60% | 74c | $-12.42 |
+| kalshi | 6-8c | 3 | 2 | 67% | 81c | $-5.60 |
+| kalshi | 8-10c | 1 | 1 | 100% | 70c | $+4.85 |
+| kalshi | 10-15c | 1 | 0 | 0% | 70c | $-12.15 |
+| kalshi | 15c+ | 0 | 0 | - | - | $+0.00 |
 | polymarket | below fair (no discount) | 100 | 84 | 84% | 84c | $-6.35 |
 | polymarket | 0-2c | 55 | 49 | 89% | 89c | $+3.33 |
 | polymarket | 2-4c | 23 | 17 | 74% | 82c | $-32.36 |
@@ -101,10 +76,10 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Rule | Trades | Wins | Losses | Sold early | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | Hold to the end | 2 | 1 | 1 | 0 | $-12.13 |
-| kalshi | Sell if it doubles | 2 | 1 | 1 | 1 | $-10.00 |
-| polymarket | Hold to the end | 6 | 3 | 3 | 0 | $-20.60 |
-| polymarket | Sell if it doubles | 6 | 3 | 3 | 1 | $-20.38 |
+| kalshi | Hold to the end | 0 | 0 | 0 | 0 | $+0.00 |
+| kalshi | Sell if it doubles | 0 | 0 | 0 | 0 | $+0.00 |
+| polymarket | Hold to the end | 0 | 0 | 0 | 0 | $+0.00 |
+| polymarket | Sell if it doubles | 0 | 0 | 0 | 0 | $+0.00 |
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
