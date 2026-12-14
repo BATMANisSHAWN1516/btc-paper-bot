@@ -247,7 +247,15 @@ def poly_markets(btc):
 
 
 def poly_result(mid):
-    d = get(f"https://gamma-api.polymarket.com/markets?slug={mid}")
+    # v2.9b: closed markets aren't returned by markets?slug=..., so every Polymarket trade was falling
+    # back to the Coinbase estimate after 30 min. The event's own final price vs price-to-beat is official.
+    e = get(f"https://gamma-api.polymarket.com/events?slug={mid}")
+    for ev in e or []:
+        md = ev.get("eventMetadata") or {}
+        fin, beat = fnum(md.get("finalPrice")), fnum(md.get("priceToBeat"))
+        if ev.get("closed") and fin is not None and beat is not None:
+            return "up" if fin >= beat else "down"
+    d = get(f"https://gamma-api.polymarket.com/markets?slug={mid}&closed=true")
     if not d:
         return None
     m = d[0]

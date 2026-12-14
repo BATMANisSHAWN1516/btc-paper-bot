@@ -1,6 +1,0 @@
-btc-updown-15m-1797230700 []
-poly_result -> None
-event [{"slug": "btc-updown-15m-1797230700", "closed": true, "eventMetadata": {"finalPrice": 47453.723940278, "priceToBeat": 47482.179636722634}, "mslugs": ["btc-updown-15m-1797230700"]}]
-btc-updown-15m-1797229800 []
-poly_result -> None
-event [{"slug": "btc-updown-15m-1797229800", "closed": true, "eventMetadata": {"finalPrice": 47482.179636722634, "priceToBeat": 47457.66879770619}, "mslugs": ["btc-updown-15m-1797229800"]}]

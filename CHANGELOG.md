@@ -118,3 +118,9 @@ New pretend accounts kalshi-double / polymarket-double: same buys and 3% size as
 each trade is sold as soon as it can be sold for 2x what was paid, or 99c if that's lower (two checks
 in a row must agree). Starts fresh at $400 so it can be compared with the main 3% (hold) account.
 The 3% and 6% accounts are unchanged. Undo: remove "-double" from CFG["accounts"].
+
+## v2.9b Polymarket results (2026-12-14)
+Every Polymarket trade was being settled by the Coinbase estimate after 30 minutes, because Polymarket's
+markets lookup hides closed markets. Now the bot reads the event's official final price vs price-to-beat.
+A probe of the 1:45 and 2:00 AM windows showed the Coinbase estimate had matched both, so no past
+results change. Undo: revert this commit.
