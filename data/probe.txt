@@ -1,4 +1,15 @@
-{'venue': 'kalshi', 'id': 'KXBTC15M-26DEC132345-45', 'open': datetime.datetime(2026, 12, 14, 4, 30, tzinfo=datetime.timezone.utc), 'close': datetime.datetime(2026, 12, 14, 4, 45, tzinfo=datetime.timezone.utc), 'strike': 47241.04, 'up_ask': 0.14, 'down_ask': 0.87}
-['orderbook_fp'] {'no_dollars': (235, [['0.0010', '3566264.05'], ['0.0020', '369025.00']], [['0.9610', '726.13'], ['0.9620', '1973.00']]), 'yes_dollars': (37, [['0.0010', '3158675.45'], ['0.0020', '420882.00']], [['0.0360', '1317.00'], ['0.0370', '635.21']])}
-up 0.14 111247.69000000003
-down 0.87 0
+04:43:21 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0080 0.9930 | order book up/down ask 0.003 0.998 | last 0.0080
+04:43:41 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0080 0.9930 | order book up/down ask 0.005 0.996 | last 0.0080
+04:44:01 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0020 0.9990 | order book up/down ask 0.002 0.999 | last 0.0020
+04:44:21 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0010 1.0000 | order book up/down ask 0.001 1 | last 0.0010
+04:44:41 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0010 1.0000 | order book up/down ask 0.001 1 | last 0.0010
+04:45:01 KXBTC15M-26DEC132345-45 markets-api up/down ask 0.0010 1.0000 | order book up/down ask 1 1 | last 0.0010
+04:45:22 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5500 0.4600 | order book up/down ask 0.59 0.42 | last 0.5400
+04:45:42 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5500 0.4600 | order book up/down ask 0.56 0.45 | last 0.5400
+04:46:02 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5700 0.4400 | order book up/down ask 0.56 0.45 | last 0.5600
+04:46:22 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5900 0.4200 | order book up/down ask 0.57 0.44 | last 0.5800
+04:46:42 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5900 0.4200 | order book up/down ask 0.63 0.38 | last 0.5800
+04:47:02 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.6500 0.3600 | order book up/down ask 0.65 0.36 | last 0.6400
+04:47:22 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.6500 0.3600 | order book up/down ask 0.72 0.29 | last 0.6400
+04:47:43 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.6300 0.3800 | order book up/down ask 0.58 0.43 | last 0.6200
+04:48:03 KXBTC15M-26DEC140000-00 markets-api up/down ask 0.5600 0.4500 | order book up/down ask 0.5 0.51 | last 0.5500
