@@ -1460,5 +1460,48 @@
    "stopped": {}
   }
  ],
- "pending": []
+ "pending": [
+  {
+   "venue": "kalshi",
+   "book": "kalshi",
+   "window_close_utc": "2026-12-14T00:15:00Z",
+   "market": "KXBTC15M-26DEC131915-15",
+   "entered_utc": "2026-12-14T00:09:11Z",
+   "side": "up",
+   "minutes_left": 5.82,
+   "btc_price": 47692.68,
+   "strike": 47598.16,
+   "cushion": 94.52,
+   "sigma": 27.65,
+   "fair": 0.9219,
+   "price": 0.84,
+   "edge": 0.0819,
+   "contracts": 18,
+   "cost": 15.12,
+   "fee": 0.17,
+   "status": "open",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "kalshi",
+   "book": "kalshi-6pct",
+   "window_close_utc": "2026-12-14T00:15:00Z",
+   "market": "KXBTC15M-26DEC131915-15",
+   "entered_utc": "2026-12-14T00:09:11Z",
+   "side": "up",
+   "minutes_left": 5.82,
+   "btc_price": 47692.68,
+   "strike": 47598.16,
+   "cushion": 94.52,
+   "sigma": 27.65,
+   "fair": 0.9219,
+   "price": 0.84,
+   "edge": 0.0819,
+   "contracts": 46,
+   "cost": 38.64,
+   "fee": 0.44,
+   "status": "open",
+   "rules": "v2.7 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  }
+ ]
 }
