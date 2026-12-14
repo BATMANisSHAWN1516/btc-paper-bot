@@ -112,3 +112,9 @@ delayed prices as discounts, so many past "trades" were at prices that no longer
 Now Kalshi prices come from the live order book; the old list prices are still logged in snapshots
 (up_ask_api / down_ask_api) for comparison. Past results before v2.8 are likely too rosy.
 Undo: `"live_book": False`.
+
+## v2.9 "sell if it doubles" test account (2026-12-14, Shawn asked)
+New pretend accounts kalshi-double / polymarket-double: same buys and 3% size as the main account, but
+each trade is sold as soon as it can be sold for 2x what was paid, or 99c if that's lower (two checks
+in a row must agree). Starts fresh at $400 so it can be compared with the main 3% (hold) account.
+The 3% and 6% accounts are unchanged. Undo: remove "-double" from CFG["accounts"].

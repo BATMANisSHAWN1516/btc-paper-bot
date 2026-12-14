@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -46,6 +46,9 @@ CFG = {
     "min_cushion": 25.0,
     "min_edge": 0.08,
     "stop_on_realized": True,
+    # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
+    # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
+    "fresh_accounts": ["-double"],
     "live_book": True,   # v2.8: trade on Kalshi's live order book, not its delayed price list (undo: False)
     # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
     # 25% below its highest balance, or its last 30 trades won less often than they cost.
@@ -309,6 +312,9 @@ def migrate(st):
             if acct in st["bankroll"]:
                 continue
             br = CFG["start_bankroll"]
+            if suf in CFG.get("fresh_accounts", []):
+                st["bankroll"][acct] = br
+                continue
             for r in [r for r in old if r["venue"] == v and r.get("book", v) == v and r["result"] in ("WIN", "LOSS")]:
                 price = float(r["price"]); n = int(br * pct // price)
                 if n < 1:
@@ -341,7 +347,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.8 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.9 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -576,6 +582,24 @@ def run(minutes):
                                 append_csv(TRADES, TRADE_COLS, t)
                                 st["pending"].remove(t)
                                 log(f"SOLD AT HALF {acct} {m['id']} {t['side']} @ {bid} (paid {t['price']}) pnl {pnl:+.2f}")
+                    # v2.9 "-double" accounts: sell once the contract is worth 2x what we paid (max 99c)
+                    for t in [t for t in st["pending"] if t.get("book") == v + "-double" and t["market"] == m["id"]]:
+                        other = m["down_ask"] if t["side"] == "up" else m["up_ask"]
+                        if other is None:
+                            continue
+                        bid = round(1 - other, 4)
+                        prev = float(t["last_bid"]) if t.get("last_bid") is not None else 0.0
+                        t["last_bid"] = bid
+                        if min(bid, prev) >= min(2 * float(t["price"]), 0.99):     # two checks in a row agree
+                            n = int(t["contracts"]); sf = fee(v, bid, n)
+                            pnl = n * bid - sf - float(t["cost"]) - float(t["fee"])
+                            acct = t["book"]
+                            st["bankroll"][acct] = round(st["bankroll"][acct] + pnl, 2)
+                            t.update(status=f"sold-at-double {bid*100:.0f}c", result="WIN" if pnl > 0 else "LOSS",
+                                     pnl=round(pnl, 2), bankroll_after=st["bankroll"][acct])
+                            append_csv(TRADES, TRADE_COLS, t)
+                            st["pending"].remove(t)
+                            log(f"SOLD AT DOUBLE {acct} {m['id']} {t['side']} @ {bid} (paid {t['price']}) pnl {pnl:+.2f}")
                     # pair idea: both sides cheap at once
                     ua, da = m["up_ask"], m["down_ask"]
                     if ua and da and ua < CFG["pair_each_under"] and da < CFG["pair_each_under"] and key not in st["pair_windows"]:
