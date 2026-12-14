@@ -1505,7 +1505,16 @@
     "kalshi-challenge": 58.21,
     "polymarket-challenge": 10.0
    },
-   "stopped": {}
+   "stopped": {},
+   "ended": "2026-12-14T00:32:39Z",
+   "end_bankroll": {
+    "kalshi": 510.95,
+    "polymarket": 404.25,
+    "kalshi-6pct": 653.23,
+    "polymarket-6pct": 408.77,
+    "kalshi-challenge": 58.21,
+    "polymarket-challenge": 13.45
+   }
   }
  ],
  "pending": []
