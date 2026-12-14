@@ -1,7 +1,7 @@
 venue,trades,wins,win_rate,avg_price,avg_fair,pnl,bankroll
 kalshi,33,29,0.8788,0.675,0.809,112.56,512.56
-polymarket,7,6,0.8571,0.669,0.802,21.01,421.01
+polymarket,8,6,0.75,0.649,0.783,8.35,408.35
 kalshi-6pct,33,29,0.8788,0.675,0.809,256.42,656.42
 kalshi-double,1,1,1.0,0.83,0.939,2.15,402.15
-polymarket-6pct,7,6,0.8571,0.669,0.802,42.44,442.44
-polymarket-double,4,3,0.75,0.667,0.823,3.75,403.75
+polymarket-6pct,8,6,0.75,0.649,0.783,15.01,415.01
+polymarket-double,5,3,0.6,0.636,0.788,-8.39,391.61
