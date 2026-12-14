@@ -64,23 +64,23 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 34 | 29 | 5 | $+137.40 |
 | kalshi | 9c | 30 | 25 | 5 | $+124.27 |
 | kalshi | 10c | 27 | 22 | 5 | $+112.35 |
-| polymarket | 0c | 54 | 49 | 5 | $+47.19 |
-| polymarket | 1c | 30 | 26 | 4 | $+33.94 |
-| polymarket | 2c | 23 | 19 | 4 | $+19.64 |
-| polymarket | 3c | 16 | 13 | 3 | $+20.50 |
-| polymarket | 4c | 12 | 10 | 2 | $+23.31 |
-| polymarket | 5c | 10 | 9 | 1 | $+34.00 |
-| polymarket | 6c | 8 | 8 | 0 | $+44.60 |
-| polymarket | 7c | 8 | 8 | 0 | $+44.60 |
-| polymarket | 8c | 7 | 7 | 0 | $+43.09 |
-| polymarket | 9c | 6 | 6 | 0 | $+38.24 |
-| polymarket | 10c | 5 | 5 | 0 | $+36.27 |
+| polymarket | 0c | 55 | 49 | 6 | $+35.05 |
+| polymarket | 1c | 31 | 26 | 5 | $+21.80 |
+| polymarket | 2c | 24 | 19 | 5 | $+7.50 |
+| polymarket | 3c | 17 | 13 | 4 | $+8.36 |
+| polymarket | 4c | 13 | 10 | 3 | $+11.17 |
+| polymarket | 5c | 11 | 9 | 2 | $+21.86 |
+| polymarket | 6c | 9 | 8 | 1 | $+32.46 |
+| polymarket | 7c | 9 | 8 | 1 | $+32.46 |
+| polymarket | 8c | 8 | 7 | 1 | $+30.95 |
+| polymarket | 9c | 7 | 6 | 1 | $+26.10 |
+| polymarket | 10c | 6 | 5 | 1 | $+24.13 |
 
 ## Does a bigger discount win more? ($12 per trade, one per window per bucket)
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 82 | 69 | 84% | 84c | $-12.26 |
+| kalshi | below fair (no discount) | 83 | 69 | 83% | 84c | $-24.05 |
 | kalshi | 0-2c | 67 | 60 | 90% | 88c | $+10.39 |
 | kalshi | 2-4c | 45 | 37 | 82% | 82c | $-0.71 |
 | kalshi | 4-6c | 33 | 29 | 88% | 79c | $+45.02 |
@@ -95,7 +95,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | polymarket | 6-8c | 3 | 3 | 100% | 79c | $+9.02 |
 | polymarket | 8-10c | 4 | 4 | 100% | 76c | $+14.33 |
 | polymarket | 10-15c | 3 | 3 | 100% | 71c | $+13.84 |
-| polymarket | 15c+ | 4 | 4 | 100% | 58c | $+36.50 |
+| polymarket | 15c+ | 5 | 4 | 80% | 57c | $+24.36 |
 
 ## Head-to-head since Dec 14, 12:55 AM ET: hold to the end vs sell if it doubles (both 3%)
 
