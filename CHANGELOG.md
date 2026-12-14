@@ -103,3 +103,12 @@ The 3% and 6% accounts pause themselves (keep logging, stop buying) if either:
 A paused account stays paused until Shawn and Claude review and turn it back on
 (delete it from "paused" in data/state.json). The README shows a PAUSED banner.
 Undo: set `"pause_drawdown": 0` in CFG.
+
+## v2.8 live order-book prices (2026-12-14) - important
+The order-book check (v2.6b) showed 0 contracts for sale at our price on every Kalshi trade. A probe
+comparing Kalshi's market list with its live order book every 20 s showed the market list running
+20-40 s behind (e.g. list said up 65c while the book was already at 72c). The bot was treating those
+delayed prices as discounts, so many past "trades" were at prices that no longer existed.
+Now Kalshi prices come from the live order book; the old list prices are still logged in snapshots
+(up_ask_api / down_ask_api) for comparison. Past results before v2.8 are likely too rosy.
+Undo: `"live_book": False`.

@@ -72,6 +72,7 @@ ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
           f"Finished days: {len(ch)}, hit the target: {sum(r['result'] == 'HIT' for r in ch)}, busted: {sum(r['result'] == 'BUST' for r in ch)}", ""]
+lines.insert(1, "> Note: Kalshi trades before v2.8 (Dec 14, 2026 ~12 AM ET) used Kalshi's price list, which runs 20-40 s behind the live order book, so those results are likely too rosy. From v2.8 on, prices come from the live order book.")
 for a, info in st.get("paused", {}).items():
     lines.insert(1, f"> **PAUSED: {a}** since {info['at']} ({info['why']}). Logging only, no new buys until turned back on.")
 for v, c in live.items():

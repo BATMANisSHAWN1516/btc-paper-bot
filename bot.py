@@ -46,6 +46,7 @@ CFG = {
     "min_cushion": 25.0,
     "min_edge": 0.08,
     "stop_on_realized": True,
+    "live_book": True,   # v2.8: trade on Kalshi's live order book, not its delayed price list (undo: False)
     # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
     # 25% below its highest balance, or its last 30 trades won less often than they cost.
     "pause_drawdown": 0.25, "pause_lookback": 30,
@@ -183,8 +184,22 @@ def kalshi_markets(btc):
         no_ask = fnum(m.get("no_ask_dollars"))
         if no_ask is None and m.get("no_ask") is not None:
             no_ask = float(m["no_ask"]) / 100
-        out.append({"venue": "kalshi", "id": m["ticker"], "open": opn, "close": close,
-                    "strike": strike, "up_ask": yes_ask, "down_ask": no_ask})
+        row = {"venue": "kalshi", "id": m["ticker"], "open": opn, "close": close,
+               "strike": strike, "up_ask": yes_ask, "down_ask": no_ask,
+               "up_ask_api": yes_ask, "down_ask_api": no_ask}
+        if CFG.get("live_book") and close > now():
+            # v2.8: Kalshi's market list can run 20-40 s behind its order book, which made
+            # stale prices look like discounts. Use the live order book's best asks instead.
+            # (Book lists bids only: best YES ask = 1 - best NO bid, and vice versa.)
+            ob = (get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{m['ticker']}/orderbook") or {})
+            ob = ob.get("orderbook_fp") or ob.get("orderbook") or {}
+            def best(key):
+                lv = ob.get(key + "_dollars") or [[float(p) / 100, q] for p, q in (ob.get(key) or [])]
+                return max([float(p) for p, q in lv if float(q) > 0] or [0.0])
+            nb, yb = best("no"), best("yes")
+            row["up_ask"] = round(1 - nb, 4) if nb > 0 else None
+            row["down_ask"] = round(1 - yb, 4) if yb > 0 else None
+        out.append(row)
     return out
 
 
@@ -326,19 +341,19 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.7 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.8 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
-             "btc_raw", "smooth_seconds", "max_edge"]
+             "btc_raw", "smooth_seconds", "max_edge", "up_ask_api", "down_ask_api", "price_source"]
 
 
 def snapshot(row):
     p = os.path.join(DATA, "snapshots", now().strftime("%Y-%m-%d") + ".csv")
     if os.path.exists(p):
         with open(p) as f:
-            if "btc_raw" not in f.readline():
-                p = p[:-4] + "-v2.csv"      # older file without the new columns: start a new one
+            if "price_source" not in f.readline():
+                p = p[:-4] + "-v3.csv"      # older file without the new columns: start a new one
     os.makedirs(os.path.dirname(p), exist_ok=True)
     append_csv(p, SNAP_COLS, row)
 
@@ -533,7 +548,9 @@ def run(minutes):
                       snapshot({"utc": iso(now()), "venue": v, "market": m["id"], "minutes_left": round(left, 2),
                               "btc": price, "strike": m["strike"], "sigma": round(sigma, 2),
                               "fair_up": round(fair_up, 4), "up_ask": m["up_ask"], "down_ask": m["down_ask"],
-                              "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"]})
+                              "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"],
+                              "up_ask_api": m.get("up_ask_api"), "down_ask_api": m.get("down_ask_api"),
+                              "price_source": "order-book" if (v == "kalshi" and CFG.get("live_book")) else "price-list"})
                     # challenge "sell at half" rule
                     if CFG["challenge"].get("sell_at_half"):
                         for t in [t for t in st["pending"] if t.get("book") == v + "-challenge" and t["market"] == m["id"]]:
