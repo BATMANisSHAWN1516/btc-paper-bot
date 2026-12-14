@@ -28,7 +28,8 @@ def main():
     for f in sorted(glob.glob(os.path.join(D, "snapshots", "*.csv"))):
         for r in csv.DictReader(open(f)):
             snaps.setdefault((r["venue"], r["market"]), []).append(r)
-    trades = [t for t in csv.DictReader(open(os.path.join(D, "trades.csv")))
+    tp = os.path.join(D, "trades.csv")
+    trades = [t for t in (csv.DictReader(open(tp)) if os.path.exists(tp) else [])
               if (t.get("book") or t["venue"]) == t["venue"] and t["result"] in ("WIN", "LOSS")]
     per, tot = [], {r: {"trades": 0, "wins": 0, "losses": 0, "pnl": 0.0, "early_exits": 0} for r in RULES}
     for t in trades:

@@ -297,7 +297,27 @@ def load_state():
     else:
         st = {"bankroll": {}, "pending": [], "done_windows": [], "pair_windows": [], "sessions": []}
     migrate(st)
+    apply_reset(st)
     return st
+
+
+def apply_reset(st):
+    """One-time money-count reset: if data/RESET exists, archive trades.csv and put every 3%/6%/double
+    account back to the starting bankroll (challenges untouched), then delete the RESET file."""
+    flag = os.path.join(DATA, "RESET")
+    if not os.path.exists(flag) or st["pending"]:
+        return
+    stamp = now().strftime("%Y-%m-%dT%H%M")
+    os.makedirs(os.path.join(DATA, "archive"), exist_ok=True)
+    if os.path.exists(TRADES):
+        os.replace(TRADES, os.path.join(DATA, "archive", f"trades-before-reset-{stamp}.csv"))
+    for acct in list(st["bankroll"]):
+        if not acct.endswith("-challenge"):
+            st["bankroll"][acct] = CFG["start_bankroll"]
+    st["peak"], st["paused"] = {}, {}
+    st["reset_at"] = iso(now())
+    os.remove(flag)
+    log(f"RESET: money count restarted at ${CFG['start_bankroll']:.0f} per account; old trades archived")
 
 
 def migrate(st):

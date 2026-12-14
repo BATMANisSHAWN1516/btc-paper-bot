@@ -124,3 +124,9 @@ Every Polymarket trade was being settled by the Coinbase estimate after 30 minut
 markets lookup hides closed markets. Now the bot reads the event's official final price vs price-to-beat.
 A probe of the 1:45 and 2:00 AM windows showed the Coinbase estimate had matched both, so no past
 results change. Undo: revert this commit.
+
+## Money-count reset (2026-12-14, Shawn asked)
+Because Kalshi results before v2.8 used delayed prices, every 3% / 6% / double account restarts at $400
+on the next run (one-time `data/RESET` flag; old trades moved to data/archive/). Challenges continue.
+The cutoff test now only counts Kalshi snapshots taken from the live order book.
+Undo: restore data/archive/trades-before-reset-*.csv to data/trades.csv and the old balances from git history.

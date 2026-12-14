@@ -43,10 +43,12 @@ def main():
     rows = []
     for f in sorted(glob.glob(os.path.join(D, "snapshots", "*.csv"))):
         with open(f) as fh:
-            rows += list(csv.DictReader(fh))
+            # Kalshi prices before v2.8 came from a delayed price list: only count live order-book rows
+            rows += [r for r in csv.DictReader(fh) if r.get("venue") != "kalshi" or r.get("price_source") == "order-book"]
     settled = {}
-    tp = os.path.join(D, "trades.csv")
-    if os.path.exists(tp):
+    for tp in [os.path.join(D, "trades.csv")] + sorted(glob.glob(os.path.join(D, "archive", "trades-*.csv"))):
+        if not os.path.exists(tp):
+            continue
         for t in csv.DictReader(open(tp)):
             if t.get("result") in ("WIN", "LOSS"):
                 settled[(t["venue"], t["market"])] = t["side"] if t["result"] == "WIN" else ("down" if t["side"] == "up" else "up")
