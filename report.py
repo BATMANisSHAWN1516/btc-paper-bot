@@ -68,6 +68,17 @@ for r in disc:
     wr = f"{float(r['win_rate'])*100:.0f}%" if r["win_rate"] else "-"
     ap = f"{float(r['avg_price'])*100:.0f}c" if r["avg_price"] else "-"
     lines.append(f"| {r['venue']} | {r['discount']} | {r['trades']} | {r['wins']} | {wr} | {ap} | ${float(r['pnl']):+.2f} |")
+# v2.9 head-to-head: hold-to-the-end (3%) vs sell-if-it-doubles (3%), same windows, since the double account started
+tr = rows("trades.csv")
+lines += ["", "## Head-to-head since Dec 14, 12:55 AM ET: hold to the end vs sell if it doubles (both 3%)", "",
+          "| Venue | Rule | Trades | Wins | Losses | Sold early | P&L |", "|---|---|---|---|---|---|---|"]
+for v in ("kalshi", "polymarket"):
+    dbl = [r for r in tr if r.get("book") == v + "-double"]
+    since = "2026-12-14T05:55:00Z"
+    hold = [r for r in tr if r.get("book") == v and r.get("entered_utc", "") >= since]
+    for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl)):
+        lines.append(f"| {v} | {name} | {len(rs)} | {sum(r['result'] == 'WIN' for r in rs)} | {sum(r['result'] == 'LOSS' for r in rs)} | "
+                     f"{sum('sold' in r['status'] for r in rs)} | ${sum(float(r['pnl']) for r in rs):+.2f} |")
 ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",
