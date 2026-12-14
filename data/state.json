@@ -1,13 +1,13 @@
 {
  "bankroll": {
   "kalshi": 498.66,
-  "polymarket": 516.27,
+  "polymarket": 525.84,
   "kalshi-6pct": 496.02,
-  "polymarket-6pct": 532.94,
+  "polymarket-6pct": 553.24,
   "kalshi-challenge": 0.23,
-  "polymarket-challenge": 4.07,
+  "polymarket-challenge": 6.36,
   "kalshi-double": 498.31,
-  "polymarket-double": 515.76
+  "polymarket-double": 525.06
  },
  "pending": [],
  "done_windows": [
@@ -58,7 +58,8 @@
   "kalshi|KXBTC15M-26DEC141000-00",
   "polymarket|btc-updown-15m-1797259500",
   "polymarket|btc-updown-15m-1797271200",
-  "kalshi|KXBTC15M-26DEC141315-15"
+  "kalshi|KXBTC15M-26DEC141315-15",
+  "polymarket|btc-updown-15m-1797279300"
  ],
  "pair_windows": [],
  "sessions": [
@@ -265,19 +266,19 @@
   "polymarket": {
    "day": "2026-12-14",
    "status": "active",
-   "trades": 7,
-   "wins": 4,
+   "trades": 8,
+   "wins": 5,
    "start": 10.0
   }
  },
  "paused": {},
  "peak": {
   "kalshi": 500,
-  "polymarket": 516.27,
+  "polymarket": 525.84,
   "kalshi-6pct": 500,
-  "polymarket-6pct": 532.94,
+  "polymarket-6pct": 553.24,
   "kalshi-double": 500,
-  "polymarket-double": 515.76
+  "polymarket-double": 525.06
  },
  "challenge_added": {
   "kalshi": 0.0,
