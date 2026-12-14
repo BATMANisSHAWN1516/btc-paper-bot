@@ -2793,6 +2793,20 @@
     "polymarket-double": 400.0
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-14T11:15:46Z",
+   "start_bankroll": {
+    "kalshi": 497.55,
+    "polymarket": 396.36,
+    "kalshi-6pct": 616.39,
+    "polymarket-6pct": 389.63,
+    "kalshi-challenge": 4.06,
+    "polymarket-challenge": 1.94,
+    "kalshi-double": 390.0,
+    "polymarket-double": 379.62
+   },
+   "stopped": {}
   }
  ],
  "pending": []
