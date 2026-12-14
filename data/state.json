@@ -1,13 +1,56 @@
 {
  "bankroll": {
-  "kalshi": 503.69,
+  "kalshi": 509.68,
   "polymarket": 412.11,
-  "kalshi-6pct": 633.66,
+  "kalshi-6pct": 649.06,
   "polymarket-6pct": 424.88,
-  "kalshi-challenge": 20.51,
-  "polymarket-challenge": 10.0
+  "kalshi-challenge": 8.75,
+  "polymarket-challenge": 5.04
  },
- "pending": [],
+ "pending": [
+  {
+   "venue": "polymarket",
+   "book": "polymarket",
+   "window_close_utc": "2026-12-14T05:45:00Z",
+   "market": "btc-updown-15m-1797226200",
+   "entered_utc": "2026-12-14T05:40:03Z",
+   "side": "up",
+   "minutes_left": 4.94,
+   "btc_price": 47337.68,
+   "strike": 47288.5267463842,
+   "cushion": 49.15,
+   "sigma": 27.45,
+   "fair": 0.7897,
+   "price": 0.7,
+   "edge": 0.0897,
+   "contracts": 17,
+   "cost": 11.9,
+   "fee": 0.25,
+   "status": "open",
+   "rules": "v2.8 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  },
+  {
+   "venue": "polymarket",
+   "book": "polymarket-6pct",
+   "window_close_utc": "2026-12-14T05:45:00Z",
+   "market": "btc-updown-15m-1797226200",
+   "entered_utc": "2026-12-14T05:40:03Z",
+   "side": "up",
+   "minutes_left": 4.94,
+   "btc_price": 47337.68,
+   "strike": 47288.5267463842,
+   "cushion": 49.15,
+   "sigma": 27.45,
+   "fair": 0.7897,
+   "price": 0.7,
+   "edge": 0.0897,
+   "contracts": 36,
+   "cost": 25.2,
+   "fee": 0.53,
+   "status": "open",
+   "rules": "v2.8 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  }
+ ],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
@@ -41,7 +84,9 @@
   "kalshi|KXBTC15M-26DEC132030-30",
   "kalshi|KXBTC15M-26DEC132115-15",
   "kalshi|KXBTC15M-26DEC132315-15",
-  "kalshi|KXBTC15M-26DEC132345-45"
+  "kalshi|KXBTC15M-26DEC132345-45",
+  "kalshi|KXBTC15M-26DEC140045-45",
+  "polymarket|btc-updown-15m-1797226200"
  ],
  "pair_windows": [],
  "sessions": [
@@ -160,14 +205,14 @@
   "kalshi": {
    "day": "2026-12-14",
    "status": "active",
-   "trades": 0,
+   "trades": 1,
    "wins": 0,
    "start": 20.51
   },
   "polymarket": {
    "day": "2026-12-14",
    "status": "active",
-   "trades": 0,
+   "trades": 1,
    "wins": 0,
    "start": 10.0
   }
