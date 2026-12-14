@@ -1,0 +1,21 @@
+name: probe-orderbook
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          python3 - > data/probe.txt 2>&1 <<'PY'
+          import bot, json
+          ms = bot.kalshi_markets(None)
+          m = ms[0]; print(m)
+          d = bot.get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{m['id']}/orderbook")
+          print(list(d.keys()), {k: (len(v), v[:2], v[-2:]) for k, v in (d.get('orderbook_fp') or {}).items()})
+          for side, ask in (("up", m["up_ask"]), ("down", m["down_ask"])):
+              print(side, ask, bot.kalshi_depth(m["id"], side, ask))
+          PY
+          git config user.name paper-bot; git config user.email paper-bot@users.noreply.github.com
+          git add data/probe.txt; git commit -m "orderbook probe"; for i in 1 2 3; do git pull --rebase -X ours && git push && break; sleep 5; done
