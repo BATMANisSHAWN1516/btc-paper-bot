@@ -4,8 +4,8 @@
   "polymarket": 412.11,
   "kalshi-6pct": 633.66,
   "polymarket-6pct": 424.88,
-  "kalshi-challenge": 58.21,
-  "polymarket-challenge": 5.93
+  "kalshi-challenge": 20.51,
+  "polymarket-challenge": 10.0
  },
  "pending": [],
  "done_windows": [
@@ -142,20 +142,34 @@
     "polymarket-challenge": 13.45
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-14T04:51:02Z",
+   "start_bankroll": {
+    "kalshi": 503.69,
+    "polymarket": 412.11,
+    "kalshi-6pct": 633.66,
+    "polymarket-6pct": 424.88,
+    "kalshi-challenge": 58.21,
+    "polymarket-challenge": 5.93
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
   "kalshi": {
-   "day": "2026-12-13",
-   "status": "HIT",
-   "trades": 5,
-   "wins": 5
+   "day": "2026-12-14",
+   "status": "active",
+   "trades": 0,
+   "wins": 0,
+   "start": 20.51
   },
   "polymarket": {
-   "day": "2026-12-13",
+   "day": "2026-12-14",
    "status": "active",
-   "trades": 2,
-   "wins": 1
+   "trades": 0,
+   "wins": 0,
+   "start": 10.0
   }
  },
  "paused": {},
@@ -164,5 +178,9 @@
   "polymarket": 412.11,
   "kalshi-6pct": 675.08,
   "polymarket-6pct": 424.88
+ },
+ "challenge_added": {
+  "kalshi": 0.0,
+  "polymarket": 4.07
  }
 }
