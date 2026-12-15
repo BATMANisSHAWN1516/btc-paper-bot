@@ -1718,6 +1718,24 @@
     "kalshi-careful": 500,
     "polymarket-careful": 502.23
    }
+  },
+  {
+   "started": "2026-12-15T11:09:34Z",
+   "start_bankroll": {
+    "kalshi": 541.6,
+    "polymarket": 545.9,
+    "kalshi-6pct": 584.95,
+    "polymarket-6pct": 597.0,
+    "kalshi-challenge": 25.08,
+    "polymarket-challenge": 11.44,
+    "kalshi-double": 532.5,
+    "polymarket-double": 544.21,
+    "kalshi-safe": 513.87,
+    "polymarket-safe": 513.67,
+    "kalshi-careful": 500,
+    "polymarket-careful": 502.23
+   },
+   "stopped": {}
   }
  ],
  "pending": []
