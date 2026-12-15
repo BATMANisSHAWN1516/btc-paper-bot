@@ -45,8 +45,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 70 | 57 | 13 | $-19.92 |
-| kalshi | 1c | 47 | 35 | 12 | $-48.79 |
+| kalshi | 0c | 71 | 58 | 13 | $-19.62 |
+| kalshi | 1c | 48 | 36 | 12 | $-48.61 |
 | kalshi | 2c | 35 | 25 | 10 | $-38.52 |
 | kalshi | 3c | 25 | 17 | 8 | $-23.49 |
 | kalshi | 4c | 19 | 14 | 5 | $+6.58 |
@@ -56,8 +56,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 8 | 6 | 2 | $+19.37 |
 | kalshi | 9c | 6 | 5 | 1 | $+27.60 |
 | kalshi | 10c | 5 | 4 | 1 | $+22.75 |
-| polymarket | 0c | 106 | 91 | 15 | $+40.08 |
-| polymarket | 1c | 69 | 56 | 13 | $+25.83 |
+| polymarket | 0c | 107 | 92 | 15 | $+40.30 |
+| polymarket | 1c | 70 | 57 | 13 | $+26.05 |
 | polymarket | 2c | 52 | 40 | 12 | $+6.43 |
 | polymarket | 3c | 38 | 28 | 10 | $+12.46 |
 | polymarket | 4c | 32 | 24 | 8 | $+22.48 |
@@ -73,7 +73,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | below fair (no discount) | 92 | 73 | 79% | 83c | $-55.58 |
-| kalshi | 0-2c | 64 | 54 | 84% | 86c | $-14.92 |
+| kalshi | 0-2c | 65 | 55 | 85% | 86c | $-14.61 |
 | kalshi | 2-4c | 29 | 20 | 69% | 82c | $-62.22 |
 | kalshi | 4-6c | 14 | 9 | 64% | 77c | $-26.64 |
 | kalshi | 6-8c | 5 | 4 | 80% | 78c | $+2.22 |
@@ -81,7 +81,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
 | polymarket | below fair (no discount) | 173 | 143 | 83% | 83c | $-23.02 |
-| polymarket | 0-2c | 90 | 79 | 88% | 88c | $+1.34 |
+| polymarket | 0-2c | 91 | 80 | 88% | 88c | $+1.56 |
 | polymarket | 2-4c | 38 | 29 | 76% | 82c | $-34.84 |
 | polymarket | 4-6c | 20 | 14 | 70% | 82c | $-37.15 |
 | polymarket | 6-8c | 10 | 8 | 80% | 76c | $+8.87 |
