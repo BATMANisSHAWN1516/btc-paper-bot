@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,7 +48,10 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double", "-safe"],
+    "fresh_accounts": ["-double", "-safe", "-careful"],
+    # v2.11: "-careful" = 3% hold account with all three choppy-day guards: 70%+ only, skip a window
+    # once BTC has crossed the start price 3+ times in it, and sit out 1 hour after 2 losses in a row.
+    "careful_max_crosses": 3, "careful_cooloff_min": 60,
     # v2.10: "-safe" = a 3% hold account that skips trades the formula gives under a 70% chance.
     "safe_min_fair": 0.70,
     "reset_id": "2026-12-14 live prices, $500",   # change this text to restart the money count again
@@ -377,7 +380,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.10 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.11 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -492,6 +495,13 @@ def settle(st, btc, force_proxy=False):
                  bankroll_after=st["bankroll"][b])
         append_csv(TRADES, TRADE_COLS, t)
         settled.append(t)
+        if b.endswith("-careful"):
+            streak = st.setdefault("loss_streak", {})
+            streak[b] = streak.get(b, 0) + 1 if not won else 0
+            if streak[b] >= 2:
+                st.setdefault("cooloff", {})[b] = iso(now() + timedelta(minutes=CFG.get("careful_cooloff_min", 60)))
+                streak[b] = 0
+                log(f"COOL-OFF {b}: 2 losses in a row, sitting out {CFG.get('careful_cooloff_min', 60)} min")
         if b.endswith("-challenge"):
             ch = st.get("challenge", {}).get(t["venue"])
             if ch:
@@ -552,6 +562,7 @@ def run(minutes):
     st = load_state()
     btc = Btc()
     ticks = []
+    crosses = {}      # v2.11: market key -> [last side, number of times BTC crossed the start price]
     last_snap = {}
     sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
     st["sessions"].append(sess)
@@ -647,6 +658,10 @@ def run(minutes):
                         continue
                     if not (CFG["min_left"] <= left <= CFG["max_left"]):
                         continue
+                    sd = 1 if price > m["strike"] else -1
+                    cr = crosses.setdefault(key, [sd, 0])
+                    if sd != cr[0]:
+                        cr[0], cr[1] = sd, cr[1] + 1
                     cushion = abs(price - m["strike"])
                     if cushion <= CFG["min_cushion"]:
                         continue
@@ -667,8 +682,15 @@ def run(minutes):
                         n = int(st["bankroll"][acct] * pct // ask)
                         if acct in sess["stopped"] or acct in st.get("paused", {}) or n < 1:
                             continue
-                        if suf == "-safe" and fair < CFG.get("safe_min_fair", 0):
+                        if suf in ("-safe", "-careful") and fair < CFG.get("safe_min_fair", 0):
                             continue
+                        if suf == "-careful":
+                            if cr[1] >= CFG.get("careful_max_crosses", 99):
+                                log(f"CAREFUL skip {m['id']}: BTC crossed the start price {cr[1]} times (choppy)")
+                                continue
+                            cool = st.get("cooloff", {}).get(acct)
+                            if cool and now() < parse_t(cool):
+                                continue
                         t = {"venue": v, "book": acct, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
                              "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],
                              "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,

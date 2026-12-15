@@ -135,3 +135,10 @@ Undo: restore data/archive/trades-before-reset-*.csv to data/trades.csv and the 
 New accounts kalshi-safe / polymarket-safe: same as the 3% hold account, but skip any trade where the
 formula's chance of winning is under 70% (Kalshi's losses clustered in those closer calls).
 Starts fresh at $500. Undo: remove "-safe" from CFG["accounts"].
+
+## v2.11 "careful" test account (2026-12-15 12:30 AM ET, Shawn said go ahead, keep it reversible)
+New accounts kalshi-careful / polymarket-careful (3%, hold to the end, start at $500) with all three
+choppy-day guards: (1) skip trades the formula gives under 70%, (2) skip a window once Bitcoin has
+crossed the start price 3+ times in it, (3) sit out 60 minutes after 2 losses in a row.
+The 3% / 6% / double / 70%+ accounts are unchanged.
+Undo: remove "-careful" from CFG["accounts"] (or revert this commit). Tune: careful_max_crosses, careful_cooloff_min.
