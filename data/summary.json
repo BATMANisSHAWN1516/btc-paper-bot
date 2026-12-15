@@ -24,6 +24,14 @@
    "avg_fair": 0.756,
    "bankroll": 584.95
   },
+  "kalshi-careful": {
+   "trades": 0,
+   "wins": 0,
+   "pnl": 0,
+   "avg_price": 0,
+   "avg_fair": 0,
+   "bankroll": 500
+  },
   "kalshi-double": {
    "trades": 7,
    "wins": 6,
@@ -47,6 +55,14 @@
    "avg_price": 0.672,
    "avg_fair": 0.782,
    "bankroll": 591.61
+  },
+  "polymarket-careful": {
+   "trades": 0,
+   "wins": 0,
+   "pnl": 0,
+   "avg_price": 0,
+   "avg_fair": 0,
+   "bankroll": 500
   },
   "polymarket-double": {
    "trades": 6,
@@ -1523,6 +1539,24 @@
     "polymarket-double": 530.21,
     "kalshi-safe": 500,
     "polymarket-safe": 500
+   },
+   "stopped": {}
+  },
+  {
+   "started": "2026-12-15T05:29:20Z",
+   "start_bankroll": {
+    "kalshi": 541.6,
+    "polymarket": 543.54,
+    "kalshi-6pct": 584.95,
+    "polymarket-6pct": 591.61,
+    "kalshi-challenge": 25.08,
+    "polymarket-challenge": 10.0,
+    "kalshi-double": 532.5,
+    "polymarket-double": 542.05,
+    "kalshi-safe": 513.87,
+    "polymarket-safe": 511.44,
+    "kalshi-careful": 500,
+    "polymarket-careful": 500
    },
    "stopped": {}
   }
