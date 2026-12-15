@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,7 +48,9 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double"],
+    "fresh_accounts": ["-double", "-safe"],
+    # v2.10: "-safe" = a 3% hold account that skips trades the formula gives under a 70% chance.
+    "safe_min_fair": 0.70,
     "reset_id": "2026-12-14 live prices, $500",   # change this text to restart the money count again
     "live_book": True,   # v2.8: trade on Kalshi's live order book, not its delayed price list (undo: False)
     # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
@@ -375,7 +377,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.9 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.10 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -664,6 +666,8 @@ def run(minutes):
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
                         if acct in sess["stopped"] or acct in st.get("paused", {}) or n < 1:
+                            continue
+                        if suf == "-safe" and fair < CFG.get("safe_min_fair", 0):
                             continue
                         t = {"venue": v, "book": acct, "window_close_utc": iso(m["close"]), "market": m["id"], "entered_utc": iso(now()),
                              "side": side, "minutes_left": round(left, 2), "btc_price": price, "strike": m["strike"],

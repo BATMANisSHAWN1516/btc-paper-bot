@@ -130,3 +130,8 @@ Because Kalshi results before v2.8 used delayed prices, every 3% / 6% / double a
 on the next run (CFG["reset_id"]; old trades moved to data/archive/). Challenges continue.
 The cutoff test now only counts Kalshi snapshots taken from the live order book.
 Undo: restore data/archive/trades-before-reset-*.csv to data/trades.csv and the old balances from git history.
+
+## v2.10 "70%+ only" test account (2026-12-14 7 PM ET, Shawn said yes)
+New accounts kalshi-safe / polymarket-safe: same as the 3% hold account, but skip any trade where the
+formula's chance of winning is under 70% (Kalshi's losses clustered in those closer calls).
+Starts fresh at $500. Undo: remove "-safe" from CFG["accounts"].

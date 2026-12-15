@@ -76,7 +76,8 @@ for v in ("kalshi", "polymarket"):
     dbl = [r for r in tr if r.get("book") == v + "-double"]
     since = "2026-12-14T05:55:00Z"
     hold = [r for r in tr if r.get("book") == v and r.get("entered_utc", "") >= since]
-    for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl)):
+    safe = [r for r in tr if r.get("book") == v + "-safe"]
+    for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl), ("70%+ only (from Dec 14 7 PM)", safe)):
         lines.append(f"| {v} | {name} | {len(rs)} | {sum(r['result'] == 'WIN' for r in rs)} | {sum(r['result'] == 'LOSS' for r in rs)} | "
                      f"{sum('sold' in r['status'] for r in rs)} | ${sum(float(r['pnl']) for r in rs):+.2f} |")
 ch = rows("challenge.csv")
