@@ -4,8 +4,8 @@
   "polymarket": 543.54,
   "kalshi-6pct": 534.26,
   "polymarket-6pct": 591.61,
-  "kalshi-challenge": 0.23,
-  "polymarket-challenge": 6.14,
+  "kalshi-challenge": 10.0,
+  "polymarket-challenge": 10.0,
   "kalshi-double": 516.81,
   "polymarket-double": 542.05,
   "kalshi-safe": 513.87,
@@ -306,17 +306,17 @@
  ],
  "challenge": {
   "kalshi": {
-   "day": "2026-12-14",
+   "day": "2026-12-15",
    "status": "active",
-   "trades": 4,
-   "wins": 1,
-   "start": 20.51
+   "trades": 0,
+   "wins": 0,
+   "start": 10.0
   },
   "polymarket": {
-   "day": "2026-12-14",
+   "day": "2026-12-15",
    "status": "active",
-   "trades": 11,
-   "wins": 7,
+   "trades": 0,
+   "wins": 0,
    "start": 10.0
   }
  },
@@ -332,8 +332,8 @@
   "polymarket-safe": 511.44
  },
  "challenge_added": {
-  "kalshi": 0.0,
-  "polymarket": 4.07
+  "kalshi": 9.77,
+  "polymarket": 7.93
  },
  "reset_at": "2026-12-14T11:25:27Z",
  "reset_id": "2026-12-14 live prices, $500"

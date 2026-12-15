@@ -69,7 +69,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 86 | 68 | 79% | 83c | $-55.11 |
+| kalshi | below fair (no discount) | 87 | 69 | 79% | 83c | $-51.33 |
 | kalshi | 0-2c | 61 | 51 | 84% | 86c | $-21.26 |
 | kalshi | 2-4c | 27 | 18 | 67% | 81c | $-65.71 |
 | kalshi | 4-6c | 14 | 9 | 64% | 77c | $-26.64 |
@@ -77,7 +77,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8-10c | 3 | 2 | 67% | 70c | $-3.38 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 2 | 2 | 100% | 66c | $+11.19 |
-| polymarket | below fair (no discount) | 167 | 138 | 83% | 83c | $-22.70 |
+| polymarket | below fair (no discount) | 168 | 139 | 83% | 83c | $-18.92 |
 | polymarket | 0-2c | 89 | 78 | 88% | 88c | $+1.12 |
 | polymarket | 2-4c | 37 | 28 | 76% | 82c | $-35.28 |
 | polymarket | 4-6c | 20 | 14 | 70% | 82c | $-37.15 |
@@ -99,7 +99,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
-Finished days: 2, hit the target: 1, busted: 0
+Finished days: 4, hit the target: 1, busted: 0
 
-- Today on kalshi: $0.23 after 4 trades (active); started with $20.51, you'd have added $0.00 so far
-- Today on polymarket: $6.14 after 11 trades (active); started with $10.00, you'd have added $4.07 so far
+- Today on kalshi: $10.00 after 0 trades (active); started with $10.00, you'd have added $9.77 so far
+- Today on polymarket: $10.00 after 0 trades (active); started with $10.00, you'd have added $7.93 so far
