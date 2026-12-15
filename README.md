@@ -42,8 +42,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 64 | 51 | 13 | $-52.04 |
-| kalshi | 1c | 43 | 31 | 12 | $-74.17 |
+| kalshi | 0c | 65 | 52 | 13 | $-51.89 |
+| kalshi | 1c | 44 | 32 | 12 | $-74.03 |
 | kalshi | 2c | 32 | 22 | 10 | $-60.71 |
 | kalshi | 3c | 24 | 16 | 8 | $-42.19 |
 | kalshi | 4c | 18 | 13 | 5 | $-12.12 |
@@ -53,8 +53,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 7 | 5 | 2 | $+0.67 |
 | kalshi | 9c | 5 | 4 | 1 | $+8.90 |
 | kalshi | 10c | 4 | 3 | 1 | $+4.05 |
-| polymarket | 0c | 103 | 88 | 15 | $+32.46 |
-| polymarket | 1c | 66 | 53 | 13 | $+18.19 |
+| polymarket | 0c | 104 | 89 | 15 | $+32.55 |
+| polymarket | 1c | 67 | 54 | 13 | $+18.30 |
 | polymarket | 2c | 51 | 39 | 12 | $+5.99 |
 | polymarket | 3c | 38 | 28 | 10 | $+12.46 |
 | polymarket | 4c | 32 | 24 | 8 | $+22.48 |
@@ -70,7 +70,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | below fair (no discount) | 84 | 66 | 79% | 83c | $-62.53 |
-| kalshi | 0-2c | 59 | 49 | 83% | 86c | $-28.12 |
+| kalshi | 0-2c | 60 | 50 | 83% | 86c | $-27.97 |
 | kalshi | 2-4c | 27 | 18 | 67% | 81c | $-65.71 |
 | kalshi | 4-6c | 14 | 9 | 64% | 77c | $-26.64 |
 | kalshi | 6-8c | 5 | 4 | 80% | 78c | $+2.22 |
@@ -78,7 +78,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 2 | 2 | 100% | 66c | $+11.19 |
 | polymarket | below fair (no discount) | 165 | 136 | 82% | 83c | $-29.44 |
-| polymarket | 0-2c | 87 | 76 | 87% | 88c | $-6.06 |
+| polymarket | 0-2c | 88 | 77 | 88% | 88c | $-5.97 |
 | polymarket | 2-4c | 37 | 28 | 76% | 82c | $-35.28 |
 | polymarket | 4-6c | 20 | 14 | 70% | 82c | $-37.15 |
 | polymarket | 6-8c | 10 | 8 | 80% | 76c | $+8.87 |
