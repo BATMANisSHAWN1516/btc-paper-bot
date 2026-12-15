@@ -7,7 +7,9 @@
   "kalshi-challenge": 0.23,
   "polymarket-challenge": 8.4,
   "kalshi-double": 503.19,
-  "polymarket-double": 530.21
+  "polymarket-double": 530.21,
+  "kalshi-safe": 500,
+  "polymarket-safe": 500
  },
  "pending": [],
  "done_windows": [
@@ -280,6 +282,22 @@
     "polymarket-double": 530.21
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-15T00:13:02Z",
+   "start_bankroll": {
+    "kalshi": 503.59,
+    "polymarket": 531.22,
+    "kalshi-6pct": 505.88,
+    "polymarket-6pct": 564.76,
+    "kalshi-challenge": 0.23,
+    "polymarket-challenge": 8.4,
+    "kalshi-double": 503.19,
+    "polymarket-double": 530.21,
+    "kalshi-safe": 500,
+    "polymarket-safe": 500
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
@@ -305,7 +323,9 @@
   "kalshi-6pct": 505.88,
   "polymarket-6pct": 564.76,
   "kalshi-double": 503.19,
-  "polymarket-double": 530.21
+  "polymarket-double": 530.21,
+  "kalshi-safe": 500,
+  "polymarket-safe": 500
  },
  "challenge_added": {
   "kalshi": 0.0,
