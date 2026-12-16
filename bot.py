@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,7 +48,9 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double", "-safe", "-careful"],
+    "fresh_accounts": ["-double", "-safe", "-careful", "-mix"],
+    # v2.12: "-mix" = 3% hold account with its own discount cutoff per venue (best mix in the replay).
+    "mix_min_edge": {"kalshi": 0.05, "polymarket": 0.07},
     # v2.11: "-careful" = 3% hold account with all three choppy-day guards: 70%+ only, skip a window
     # once BTC has crossed the start price 3+ times in it, and sit out 1 hour after 2 losses in a row.
     "careful_max_crosses": 3, "careful_cooloff_min": 60,
@@ -366,6 +368,7 @@ def migrate(st):
 def save_state(st):
     st["done_windows"] = st["done_windows"][-400:]
     st["pair_windows"] = st["pair_windows"][-400:]
+    st["done_acct"] = st.get("done_acct", [])[-400:]
     with open(STATE, "w") as f:
         json.dump(st, f, indent=1, default=str)
 
@@ -380,7 +383,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.11 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.12 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -671,15 +674,25 @@ def run(minutes):
                     if not ask or ask <= 0 or ask >= 1:
                         continue
                     edge = fair - ask
-                    if edge < CFG["min_edge"]:
+                    gate = CFG["min_edge"]
+                    if "-mix" in CFG["accounts"]:
+                        gate = min(gate, CFG.get("mix_min_edge", {}).get(v, gate))
+                    if edge < gate:
                         continue
+                    main_ok = edge >= CFG["min_edge"]   # v2.12: below this only the -mix account may buy
                     if CFG["max_edge"] is not None and edge > CFG["max_edge"]:
                         log(f"SKIP {v} {m['id']}: discount {edge*100:.0f}c is too big to trust (likely a price spike)")
                         continue
-                    bought = False
+                    bought = False; bought_mix = False
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
+                        if suf == "-mix":
+                            akey = acct + "|" + key
+                            if edge < CFG.get("mix_min_edge", {}).get(v, CFG["min_edge"]) or akey in st.setdefault("done_acct", []):
+                                continue
+                        elif not main_ok:
+                            continue
                         if acct in sess["stopped"] or acct in st.get("paused", {}) or n < 1:
                             continue
                         if suf in ("-safe", "-careful") and fair < CFG.get("safe_min_fair", 0):
@@ -696,9 +709,13 @@ def run(minutes):
                              "cushion": round(cushion, 2), "sigma": round(sigma, 2), "fair": round(fair, 4), "price": ask,
                              "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
                              "status": "open", "rules": RULES_TAG()}
-                        st["pending"].append(t); bought = True
+                        st["pending"].append(t)
+                        if suf == "-mix":
+                            st["done_acct"].append(acct + "|" + key); bought_mix = True
+                        else:
+                            bought = True
                         log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (fair {fair:.2f}, edge {edge:+.2f}, {left:.1f} min left, cushion ${cushion:.0f})")
-                    if ch_ok:
+                    if ch_ok and main_ok:
                         acct = v + "-challenge"; cash = st["bankroll"][acct]
                         n = int(cash // ask)
                         while n > 0 and n * ask + fee(v, ask, n) > cash:
@@ -713,6 +730,7 @@ def run(minutes):
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
                         st["done_windows"].append(key)
+                    if bought or bought_mix:
                         if v == "kalshi":
                             try:
                                 dep = kalshi_depth(m["id"], side, ask)

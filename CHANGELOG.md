@@ -142,3 +142,10 @@ choppy-day guards: (1) skip trades the formula gives under 70%, (2) skip a windo
 crossed the start price 3+ times in it, (3) sit out 60 minutes after 2 losses in a row.
 The 3% / 6% / double / 70%+ accounts are unchanged.
 Undo: remove "-careful" from CFG["accounts"] (or revert this commit). Tune: careful_max_crosses, careful_cooloff_min.
+
+## v2.12 "mix" test account (2026-12-15 8:30 PM ET, Shawn said yes)
+New accounts kalshi-mix / polymarket-mix (3%, hold to the end, start at $500) that use a different
+discount cutoff per site: 5c on Kalshi and 7c on Polymarket (the best pair in the replay of all saved
+prices: +$133.50 vs +$92.89 for 8c on both). Every other account still uses 8c, and a window where only
+the mix account buys stays open for the 8c accounts and the challenge.
+Undo: remove "-mix" from CFG["accounts"]. Tune: CFG["mix_min_edge"].

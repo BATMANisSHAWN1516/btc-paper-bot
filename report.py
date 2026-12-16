@@ -78,8 +78,10 @@ for v in ("kalshi", "polymarket"):
     hold = [r for r in tr if r.get("book") == v and r.get("entered_utc", "") >= since]
     safe = [r for r in tr if r.get("book") == v + "-safe"]
     careful = [r for r in tr if r.get("book") == v + "-careful"]
+    mix = [r for r in tr if r.get("book") == v + "-mix"]
     for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl), ("70%+ only (from Dec 14 7 PM)", safe),
-                     ("Careful: 70%+, skip choppy, cool-off (from Dec 15)", careful)):
+                     ("Careful: 70%+, skip choppy, cool-off (from Dec 15)", careful),
+                     ("Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM)", mix)):
         lines.append(f"| {v} | {name} | {len(rs)} | {sum(r['result'] == 'WIN' for r in rs)} | {sum(r['result'] == 'LOSS' for r in rs)} | "
                      f"{sum('sold' in r['status'] for r in rs)} | ${sum(float(r['pnl']) for r in rs):+.2f} |")
 ch = rows("challenge.csv")
