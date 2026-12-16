@@ -2719,5 +2719,27 @@
    "stopped": {}
   }
  ],
- "pending": []
+ "pending": [
+  {
+   "venue": "kalshi",
+   "book": "kalshi-mix",
+   "window_close_utc": "2026-12-16T22:45:00Z",
+   "market": "KXBTC15M-26DEC161745-45",
+   "entered_utc": "2026-12-16T22:39:20Z",
+   "side": "up",
+   "minutes_left": 5.65,
+   "btc_price": 44131.97,
+   "strike": 44032.11,
+   "cushion": 99.86,
+   "sigma": 31.41,
+   "fair": 0.9095,
+   "price": 0.85,
+   "edge": 0.0595,
+   "contracts": 17,
+   "cost": 14.45,
+   "fee": 0.16,
+   "status": "open",
+   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
+  }
+ ]
 }
