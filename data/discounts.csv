@@ -1,5 +1,5 @@
 venue,discount,order,trades,wins,losses,win_rate,avg_price,avg_fair,pnl
-kalshi,below fair (no discount),0,236,187,49,0.7924,0.8256,0.7839,-147.21
+kalshi,below fair (no discount),0,237,188,49,0.7932,0.825,0.7833,-142.36
 kalshi,0-2c,1,132,110,22,0.8333,0.8588,0.8666,-64.85
 kalshi,2-4c,2,46,32,14,0.6957,0.8044,0.8334,-89.06
 kalshi,4-6c,3,21,15,6,0.7143,0.7879,0.8366,-24.34

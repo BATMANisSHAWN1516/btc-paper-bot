@@ -80,7 +80,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 236 | 187 | 79% | 83c | $-147.21 |
+| kalshi | below fair (no discount) | 237 | 188 | 79% | 82c | $-142.36 |
 | kalshi | 0-2c | 132 | 110 | 83% | 86c | $-64.85 |
 | kalshi | 2-4c | 46 | 32 | 70% | 80c | $-89.06 |
 | kalshi | 4-6c | 21 | 15 | 71% | 79c | $-24.34 |
