@@ -14,7 +14,7 @@
    "pnl": 80.7,
    "avg_price": 0.671,
    "avg_fair": 0.794,
-   "bankroll": 576.94
+   "bankroll": 580.7
   },
   "kalshi-6pct": {
    "trades": 8,
@@ -62,7 +62,7 @@
    "pnl": 175.03,
    "avg_price": 0.671,
    "avg_fair": 0.794,
-   "bankroll": 666.25
+   "bankroll": 675.03
   },
   "polymarket-careful": {
    "trades": 3,
@@ -70,7 +70,7 @@
    "pnl": 20.1,
    "avg_price": 0.723,
    "avg_fair": 0.858,
-   "bankroll": 516.7
+   "bankroll": 520.1
   },
   "polymarket-double": {
    "trades": 10,
@@ -86,7 +86,7 @@
    "pnl": 3.39,
    "avg_price": 0.8,
    "avg_fair": 0.87,
-   "bankroll": 500
+   "bankroll": 503.39
   },
   "polymarket-safe": {
    "trades": 5,
@@ -94,7 +94,7 @@
    "pnl": 31.54,
    "avg_price": 0.718,
    "avg_fair": 0.843,
-   "bankroll": 528.14
+   "bankroll": 531.54
   }
  },
  "pairs": 0,
@@ -2490,134 +2490,5 @@
    "stopped": {}
   }
  ],
- "pending": [
-  {
-   "venue": "polymarket",
-   "book": "polymarket-mix",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:05Z",
-   "side": "up",
-   "minutes_left": 5.91,
-   "btc_price": 43491.99,
-   "strike": 43354.36082688,
-   "cushion": 137.63,
-   "sigma": 50.22,
-   "fair": 0.8702,
-   "price": 0.8,
-   "edge": 0.0702,
-   "contracts": 18,
-   "cost": 14.4,
-   "fee": 0.21,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
-  },
-  {
-   "venue": "polymarket",
-   "book": "polymarket",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:14Z",
-   "side": "up",
-   "minutes_left": 5.76,
-   "btc_price": 43502.35,
-   "strike": 43354.36082688,
-   "cushion": 147.99,
-   "sigma": 50.22,
-   "fair": 0.8903,
-   "price": 0.81,
-   "edge": 0.0803,
-   "contracts": 21,
-   "cost": 17.01,
-   "fee": 0.23,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
-  },
-  {
-   "venue": "polymarket",
-   "book": "polymarket-6pct",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:14Z",
-   "side": "up",
-   "minutes_left": 5.76,
-   "btc_price": 43502.35,
-   "strike": 43354.36082688,
-   "cushion": 147.99,
-   "sigma": 50.22,
-   "fair": 0.8903,
-   "price": 0.81,
-   "edge": 0.0803,
-   "contracts": 49,
-   "cost": 39.69,
-   "fee": 0.53,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
-  },
-  {
-   "venue": "polymarket",
-   "book": "polymarket-safe",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:14Z",
-   "side": "up",
-   "minutes_left": 5.76,
-   "btc_price": 43502.35,
-   "strike": 43354.36082688,
-   "cushion": 147.99,
-   "sigma": 50.22,
-   "fair": 0.8903,
-   "price": 0.81,
-   "edge": 0.0803,
-   "contracts": 19,
-   "cost": 15.39,
-   "fee": 0.21,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
-  },
-  {
-   "venue": "polymarket",
-   "book": "polymarket-careful",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:14Z",
-   "side": "up",
-   "minutes_left": 5.76,
-   "btc_price": 43502.35,
-   "strike": 43354.36082688,
-   "cushion": 147.99,
-   "sigma": 50.22,
-   "fair": 0.8903,
-   "price": 0.81,
-   "edge": 0.0803,
-   "contracts": 19,
-   "cost": 15.39,
-   "fee": 0.21,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)"
-  },
-  {
-   "venue": "polymarket",
-   "book": "polymarket-challenge",
-   "window_close_utc": "2026-12-16T14:45:00Z",
-   "market": "btc-updown-15m-1797431400",
-   "entered_utc": "2026-12-16T14:39:14Z",
-   "side": "up",
-   "minutes_left": 5.76,
-   "btc_price": 43502.35,
-   "strike": 43354.36082688,
-   "cushion": 147.99,
-   "sigma": 50.22,
-   "fair": 0.8903,
-   "price": 0.81,
-   "edge": 0.0803,
-   "contracts": 12,
-   "cost": 9.72,
-   "fee": 0.13,
-   "status": "open",
-   "rules": "v2.12 (avg 0s, cap 0.25, challenge sell-at-half-of-peak True)",
-   "last_bid": 0.999,
-   "peak_bid": 0.999
-  }
- ]
+ "pending": []
 }
