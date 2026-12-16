@@ -3,3 +3,5 @@ day,venue,start,end,result,trades,wins
 2026-12-13,polymarket,10.0,5.93,ENDED-UNDER,2,1
 2026-12-14,kalshi,20.51,0.23,ENDED-UNDER,4,1
 2026-12-14,polymarket,10.0,6.14,ENDED-UNDER,11,7
+2026-12-15,kalshi,10.0,25.08,ENDED-UNDER,1,1
+2026-12-15,polymarket,10.0,41.14,HIT,3,3
