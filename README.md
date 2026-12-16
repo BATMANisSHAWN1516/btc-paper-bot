@@ -63,11 +63,11 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 8 | 6 | 2 | $+19.37 |
 | kalshi | 9c | 6 | 5 | 1 | $+27.60 |
 | kalshi | 10c | 5 | 4 | 1 | $+22.75 |
-| polymarket | 0c | 173 | 151 | 22 | $+127.09 |
-| polymarket | 1c | 107 | 88 | 19 | $+88.03 |
-| polymarket | 2c | 79 | 62 | 17 | $+45.48 |
-| polymarket | 3c | 56 | 44 | 12 | $+57.99 |
-| polymarket | 4c | 42 | 33 | 9 | $+60.16 |
+| polymarket | 0c | 174 | 152 | 22 | $+136.82 |
+| polymarket | 1c | 108 | 89 | 19 | $+97.76 |
+| polymarket | 2c | 80 | 63 | 17 | $+55.21 |
+| polymarket | 3c | 57 | 45 | 12 | $+67.72 |
+| polymarket | 4c | 43 | 34 | 9 | $+69.89 |
 | polymarket | 5c | 33 | 26 | 7 | $+67.47 |
 | polymarket | 6c | 26 | 22 | 4 | $+95.94 |
 | polymarket | 7c | 25 | 22 | 3 | $+105.78 |
@@ -79,7 +79,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 229 | 184 | 80% | 83c | $-111.57 |
+| kalshi | below fair (no discount) | 230 | 185 | 80% | 83c | $-103.91 |
 | kalshi | 0-2c | 127 | 108 | 85% | 86c | $-34.08 |
 | kalshi | 2-4c | 44 | 32 | 73% | 81c | $-65.60 |
 | kalshi | 4-6c | 20 | 15 | 75% | 79c | $-12.28 |
@@ -87,10 +87,10 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8-10c | 3 | 2 | 67% | 70c | $-3.38 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
-| polymarket | below fair (no discount) | 308 | 252 | 82% | 83c | $-91.38 |
+| polymarket | below fair (no discount) | 309 | 253 | 82% | 83c | $-83.52 |
 | polymarket | 0-2c | 150 | 133 | 89% | 86c | $+56.53 |
 | polymarket | 2-4c | 61 | 48 | 79% | 79c | $-17.84 |
-| polymarket | 4-6c | 29 | 22 | 76% | 79c | $-11.46 |
+| polymarket | 4-6c | 30 | 23 | 77% | 78c | $-1.73 |
 | polymarket | 6-8c | 13 | 11 | 85% | 74c | $+26.31 |
 | polymarket | 8-10c | 6 | 6 | 100% | 74c | $+24.49 |
 | polymarket | 10-15c | 12 | 10 | 83% | 68c | $+28.44 |
