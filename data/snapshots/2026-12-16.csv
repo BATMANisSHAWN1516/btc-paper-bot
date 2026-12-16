@@ -1,0 +1,3 @@
+utc,venue,market,minutes_left,btc,strike,sigma,fair_up,up_ask,down_ask,btc_raw,smooth_seconds,max_edge,up_ask_api,down_ask_api,price_source
+2026-12-16T00:00:43Z,kalshi,KXBTC15M-26DEC151915-15,14.27,44222.36,44225.86,62.54,0.4941,0.46,0.55,44222.36,0,0.25,0.53,0.48,order-book
+2026-12-16T00:00:53Z,kalshi,KXBTC15M-26DEC151915-15,14.11,44219.07,44225.86,62.54,0.4885,0.48,0.53,44219.07,0,0.25,0.53,0.48,order-book
