@@ -69,10 +69,10 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 8 | 6 | 2 | $+19.37 |
 | kalshi | 9c | 6 | 5 | 1 | $+27.60 |
 | kalshi | 10c | 5 | 4 | 1 | $+22.75 |
-| polymarket | 0c | 198 | 171 | 27 | $+110.51 |
-| polymarket | 1c | 121 | 99 | 22 | $+82.85 |
-| polymarket | 2c | 88 | 69 | 19 | $+48.76 |
-| polymarket | 3c | 62 | 49 | 13 | $+70.93 |
+| polymarket | 0c | 199 | 172 | 27 | $+115.36 |
+| polymarket | 1c | 122 | 100 | 22 | $+86.63 |
+| polymarket | 2c | 89 | 70 | 19 | $+52.54 |
+| polymarket | 3c | 63 | 50 | 13 | $+75.33 |
 | polymarket | 4c | 46 | 36 | 10 | $+64.05 |
 | polymarket | 5c | 35 | 27 | 8 | $+57.66 |
 | polymarket | 6c | 28 | 23 | 5 | $+86.13 |
@@ -93,9 +93,9 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8-10c | 3 | 2 | 67% | 70c | $-3.38 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
-| polymarket | below fair (no discount) | 361 | 293 | 81% | 83c | $-149.24 |
-| polymarket | 0-2c | 173 | 151 | 87% | 86c | $+26.72 |
-| polymarket | 2-4c | 68 | 53 | 78% | 80c | $-28.63 |
+| polymarket | below fair (no discount) | 362 | 293 | 81% | 83c | $-161.06 |
+| polymarket | 0-2c | 174 | 152 | 87% | 86c | $+31.57 |
+| polymarket | 2-4c | 69 | 54 | 78% | 79c | $-24.85 |
 | polymarket | 4-6c | 32 | 25 | 78% | 78c | $+4.33 |
 | polymarket | 6-8c | 15 | 12 | 80% | 75c | $+16.50 |
 | polymarket | 8-10c | 7 | 7 | 100% | 73c | $+31.20 |
@@ -118,6 +118,13 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | polymarket | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 5 | 5 | 0 | 0 | $+35.81 |
 | polymarket | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 3 | 3 | 0 | 0 | $+18.43 |
 | polymarket | Calibrated formula, 8c (from Dec 17 3 AM) | 0 | 0 | 0 | 0 | $+0.00 |
+
+## Fill-delay check: would a slower order still get our price?
+
+| Venue | Buys checked | Still fills a few seconds later | Share |
+|---|---|---|---|
+| kalshi | 0 | 0 | - |
+| polymarket | 1 | 1 | 100% |
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
