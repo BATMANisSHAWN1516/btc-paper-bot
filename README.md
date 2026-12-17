@@ -93,7 +93,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8-10c | 3 | 2 | 67% | 70c | $-3.38 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
-| polymarket | below fair (no discount) | 358 | 290 | 81% | 83c | $-156.51 |
+| polymarket | below fair (no discount) | 359 | 291 | 81% | 83c | $-153.11 |
 | polymarket | 0-2c | 171 | 149 | 87% | 86c | $+22.46 |
 | polymarket | 2-4c | 68 | 53 | 78% | 80c | $-28.63 |
 | polymarket | 4-6c | 32 | 25 | 78% | 78c | $+4.33 |
