@@ -61,8 +61,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 194 | 164 | 30 | $-60.57 |
-| kalshi | 1c | 105 | 82 | 23 | $-67.75 |
+| kalshi | 0c | 195 | 165 | 30 | $-60.37 |
+| kalshi | 1c | 106 | 83 | 23 | $-67.55 |
 | kalshi | 2c | 67 | 49 | 18 | $-65.13 |
 | kalshi | 3c | 44 | 32 | 12 | $-21.98 |
 | kalshi | 4c | 32 | 25 | 7 | $+19.72 |
@@ -72,8 +72,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 10 | 8 | 2 | $+29.56 |
 | kalshi | 9c | 8 | 7 | 1 | $+37.79 |
 | kalshi | 10c | 6 | 5 | 1 | $+27.60 |
-| polymarket | 0c | 228 | 197 | 31 | $+95.90 |
-| polymarket | 1c | 136 | 111 | 25 | $+76.71 |
+| polymarket | 0c | 229 | 198 | 31 | $+96.12 |
+| polymarket | 1c | 137 | 112 | 25 | $+76.93 |
 | polymarket | 2c | 99 | 77 | 22 | $+36.96 |
 | polymarket | 3c | 68 | 53 | 15 | $+62.65 |
 | polymarket | 4c | 50 | 39 | 11 | $+66.39 |
@@ -89,7 +89,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | below fair (no discount) | 320 | 257 | 80% | 83c | $-159.38 |
-| kalshi | 0-2c | 182 | 158 | 87% | 88c | $-39.78 |
+| kalshi | 0-2c | 183 | 159 | 87% | 88c | $-39.59 |
 | kalshi | 2-4c | 57 | 41 | 72% | 80c | $-90.45 |
 | kalshi | 4-6c | 25 | 18 | 72% | 79c | $-29.18 |
 | kalshi | 6-8c | 10 | 8 | 80% | 74c | $+6.68 |
@@ -97,7 +97,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 10-15c | 4 | 3 | 75% | 67c | $+5.05 |
 | kalshi | 15c+ | 4 | 4 | 100% | 60c | $+34.74 |
 | polymarket | below fair (no discount) | 409 | 334 | 82% | 83c | $-134.62 |
-| polymarket | 0-2c | 200 | 177 | 88% | 87c | $+42.84 |
+| polymarket | 0-2c | 201 | 178 | 89% | 87c | $+43.06 |
 | polymarket | 2-4c | 79 | 61 | 77% | 79c | $-42.92 |
 | polymarket | 4-6c | 35 | 28 | 80% | 77c | $+19.48 |
 | polymarket | 6-8c | 17 | 13 | 76% | 74c | $+8.46 |
