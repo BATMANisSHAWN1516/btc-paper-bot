@@ -79,11 +79,22 @@ for v in ("kalshi", "polymarket"):
     safe = [r for r in tr if r.get("book") == v + "-safe"]
     careful = [r for r in tr if r.get("book") == v + "-careful"]
     mix = [r for r in tr if r.get("book") == v + "-mix"]
+    calib = [r for r in tr if r.get("book") == v + "-calib"]
     for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl), ("70%+ only (from Dec 14 7 PM)", safe),
                      ("Careful: 70%+, skip choppy, cool-off (from Dec 15)", careful),
-                     ("Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM)", mix)):
+                     ("Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM)", mix),
+                     ("Calibrated formula, 8c (from Dec 17 3 AM)", calib)):
         lines.append(f"| {v} | {name} | {len(rs)} | {sum(r['result'] == 'WIN' for r in rs)} | {sum(r['result'] == 'LOSS' for r in rs)} | "
                      f"{sum('sold' in r['status'] for r in rs)} | ${sum(float(r['pnl']) for r in rs):+.2f} |")
+# v2.14 fill-delay check
+dl = rows("delay.csv") if os.path.exists(os.path.join(D, "delay.csv")) else []
+if dl:
+    lines += ["", "## Fill-delay check: would a slower order still get our price?", "",
+              "| Venue | Buys checked | Still fills a few seconds later | Share |", "|---|---|---|---|"]
+    for v in ("kalshi", "polymarket"):
+        rs = [r for r in dl if r["venue"] == v]
+        ok = sum(r["still_fills"] == "yes" for r in rs)
+        lines.append(f"| {v} | {len(rs)} | {ok} | {ok / len(rs):.0%} |" if rs else f"| {v} | 0 | 0 | - |")
 ch = rows("challenge.csv")
 live = st.get("challenge", {})
 lines += ["", "## $10 to $37.70 daily challenge (all-in, pretend money)", "",

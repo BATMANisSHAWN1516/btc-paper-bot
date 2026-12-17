@@ -154,3 +154,14 @@ Undo: remove "-mix" from CFG["accounts"]. Tune: CFG["mix_min_edge"].
 On Dec 16 the challenge's sell-at-half-of-peak rule sold both trades (Kalshi 52c, Polymarket 63c) that
 then won; holding would have hit $37.70 on Kalshi. The exit replay also favors holding. The challenge now
 holds every trade to settlement, like the 3% account. Undo: set `"sell_at_half": True` in CFG["challenge"].
+
+## v2.14 three realism tests (2026-12-17 3 AM ET, Shawn said go ahead)
+1. Fill-delay check: a few seconds after each paper buy the bot re-reads the price and logs to
+   data/delay.csv whether a slower real order would still have filled at our price. Logging only.
+   Undo: `"delay_check_s": 0`.
+2. Polymarket order-book depth: after each Polymarket buy, contracts for sale at our price or better
+   are logged to data/depth.csv (Kalshi already had this). Logging only.
+3. "-calib" test accounts (3%, hold, start $500): add the 90-day calibration gap (+4.7c / 4.4c / 3.6c /
+   3.2c for 50-60 / 60-70 / 70-80 / 80-90% fair, 0 above 90%) to the formula's chance, then use the usual
+   8c rule. The trade row's "edge" column is the calibrated edge for this account.
+   Undo: remove "-calib" from CFG["accounts"].

@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03, "-calib": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,7 +48,13 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double", "-safe", "-careful", "-mix"],
+    "fresh_accounts": ["-double", "-safe", "-careful", "-mix", "-calib"],
+    # v2.14: "-calib" = 3% hold account that adds the 90-day calibration gap to the formula's chance
+    # before applying the usual 8c rule (the formula underrated the leader by 3-5c in the 50-90% range).
+    "calib_adj": [(0.6, 0.047), (0.7, 0.044), (0.8, 0.036), (0.9, 0.032), (1.01, 0.0)],
+    # v2.14: re-read the price this many seconds after each buy and log it (data/delay.csv), to see
+    # whether a slower real order would still have filled at our price. Logging only. 0 = off.
+    "delay_check_s": 4,
     # v2.12: "-mix" = 3% hold account with its own discount cutoff per venue (best mix in the replay).
     "mix_min_edge": {"kalshi": 0.05, "polymarket": 0.07},
     # v2.11: "-careful" = 3% hold account with all three choppy-day guards: 70%+ only, skip a window
@@ -223,6 +229,21 @@ def kalshi_result(mid):
     return None
 
 
+def calib_fair(fair):
+    for hi, adj in CFG.get("calib_adj", []):
+        if fair < hi:
+            return min(0.99, fair + adj)
+    return fair
+
+
+def poly_depth(token, ask):
+    """v2.14: contracts for sale on Polymarket at our price or better."""
+    d = get(f"https://clob.polymarket.com/book?token_id={token}")
+    if not d:
+        return None
+    return sum(fnum(x.get("size")) or 0 for x in d.get("asks", []) if (fnum(x.get("price")) or 9) <= ask + 1e-9)
+
+
 def best_ask(token):
     """Lowest sell offer on Polymarket's live order book (gamma's cached prices can lag)."""
     d = get(f"https://clob.polymarket.com/book?token_id={token}")
@@ -250,7 +271,8 @@ def poly_markets(btc):
             out.append({"venue": "polymarket", "id": m.get("slug") or ev.get("slug"),
                         "open": datetime.fromtimestamp(start, timezone.utc),
                         "close": datetime.fromtimestamp(start + 900, timezone.utc),
-                        "strike": strike, "up_ask": best_ask(tokens[0]), "down_ask": best_ask(tokens[1])})
+                        "strike": strike, "up_ask": best_ask(tokens[0]), "down_ask": best_ask(tokens[1]),
+                        "tokens": tokens[:2]})
     return out
 
 
@@ -369,6 +391,7 @@ def save_state(st):
     st["done_windows"] = st["done_windows"][-400:]
     st["pair_windows"] = st["pair_windows"][-400:]
     st["done_acct"] = st.get("done_acct", [])[-400:]
+    st["delay"] = [d for d in st.get("delay", []) if time.time() - d["due"] < 900]
     with open(STATE, "w") as f:
         json.dump(st, f, indent=1, default=str)
 
@@ -383,7 +406,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.13 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.14 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -601,6 +624,14 @@ def run(minutes):
                               "btc_raw": raw, "smooth_seconds": CFG["smooth_seconds"], "max_edge": CFG["max_edge"],
                               "up_ask_api": m.get("up_ask_api"), "down_ask_api": m.get("down_ask_api"),
                               "price_source": "order-book" if (v == "kalshi" and CFG.get("live_book")) else "price-list"})
+                    # v2.14 fill-delay check: price a few seconds after our buy (logging only)
+                    for dl in [d_ for d_ in st.get("delay", []) if d_["market"] == m["id"] and d_["venue"] == v and time.time() >= d_["due"]]:
+                        later = m["up_ask"] if dl["side"] == "up" else m["down_ask"]
+                        append_csv(os.path.join(DATA, "delay.csv"), ["utc", "venue", "market", "side", "price", "fair", "secs_later", "price_later", "still_fills"],
+                                   {"utc": dl["utc"], "venue": v, "market": m["id"], "side": dl["side"], "price": dl["price"], "fair": dl["fair"],
+                                    "secs_later": round(time.time() - parse_t(dl["utc"]).timestamp(), 1), "price_later": later,
+                                    "still_fills": "yes" if later is not None and later <= dl["price"] + 1e-9 else "no"})
+                        st["delay"].remove(dl)
                     # challenge "sell at half" rule
                     if CFG["challenge"].get("sell_at_half"):
                         for t in [t for t in st["pending"] if t.get("book") == v + "-challenge" and t["market"] == m["id"]]:
@@ -674,12 +705,15 @@ def run(minutes):
                     if not ask or ask <= 0 or ask >= 1:
                         continue
                     edge = fair - ask
+                    cal_edge = calib_fair(fair) - ask if "-calib" in CFG["accounts"] else -1
                     gate = CFG["min_edge"]
                     if "-mix" in CFG["accounts"]:
                         gate = min(gate, CFG.get("mix_min_edge", {}).get(v, gate))
-                    if edge < gate:
+                    if edge < gate and cal_edge < CFG["min_edge"]:
                         continue
                     main_ok = edge >= CFG["min_edge"]   # v2.12: below this only the -mix account may buy
+                    if edge < gate:
+                        main_ok = False   # only -calib can buy here
                     if CFG["max_edge"] is not None and edge > CFG["max_edge"]:
                         log(f"SKIP {v} {m['id']}: discount {edge*100:.0f}c is too big to trust (likely a price spike)")
                         continue
@@ -687,7 +721,11 @@ def run(minutes):
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
-                        if suf == "-mix":
+                        if suf == "-calib":
+                            akey = acct + "|" + key
+                            if not (CFG["min_edge"] <= cal_edge <= (CFG["max_edge"] or 9)) or akey in st.setdefault("done_acct", []):
+                                continue
+                        elif suf == "-mix":
                             akey = acct + "|" + key
                             if edge < CFG.get("mix_min_edge", {}).get(v, CFG["min_edge"]) or akey in st.setdefault("done_acct", []):
                                 continue
@@ -710,7 +748,7 @@ def run(minutes):
                              "edge": round(edge, 4), "contracts": n, "cost": round(n * ask, 2), "fee": fee(v, ask, n),
                              "status": "open", "rules": RULES_TAG()}
                         st["pending"].append(t)
-                        if suf == "-mix":
+                        if suf in ("-mix", "-calib"):
                             st["done_acct"].append(acct + "|" + key); bought_mix = True
                         else:
                             bought = True
@@ -730,6 +768,18 @@ def run(minutes):
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
                         st["done_windows"].append(key)
+                    if (bought or bought_mix) and CFG.get("delay_check_s"):
+                        st.setdefault("delay", []).append({"venue": v, "market": m["id"], "side": side, "price": ask,
+                            "fair": round(fair, 4), "utc": iso(now()), "due": time.time() + CFG["delay_check_s"]})
+                    if (bought or bought_mix) and v == "polymarket" and m.get("tokens"):
+                        try:
+                            dep = poly_depth(m["tokens"][0 if side == "up" else 1], ask)
+                            want = max([int(t["contracts"]) for t in st["pending"] if t["market"] == m["id"]] or [0])
+                            append_csv(os.path.join(DATA, "depth.csv"), ["utc", "market", "side", "price", "contracts_for_sale", "biggest_order"],
+                                       {"utc": iso(now()), "market": m["id"], "side": side, "price": ask,
+                                        "contracts_for_sale": dep, "biggest_order": want})
+                        except Exception as e:
+                            log(f"poly depth check failed: {e}")
                     if bought or bought_mix:
                         if v == "kalshi":
                             try:
