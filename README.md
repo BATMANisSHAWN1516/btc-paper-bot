@@ -54,7 +54,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 158 | 130 | 28 | $-70.26 |
+| kalshi | 0c | 159 | 131 | 28 | $-70.19 |
 | kalshi | 1c | 88 | 67 | 21 | $-75.33 |
 | kalshi | 2c | 57 | 41 | 16 | $-70.31 |
 | kalshi | 3c | 38 | 27 | 11 | $-30.09 |
@@ -81,15 +81,15 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 265 | 212 | 80% | 83c | $-145.06 |
-| kalshi | 0-2c | 149 | 125 | 84% | 86c | $-66.46 |
+| kalshi | below fair (no discount) | 266 | 213 | 80% | 83c | $-142.82 |
+| kalshi | 0-2c | 150 | 126 | 84% | 86c | $-66.38 |
 | kalshi | 2-4c | 50 | 35 | 70% | 81c | $-98.68 |
 | kalshi | 4-6c | 22 | 16 | 73% | 79c | $-22.37 |
 | kalshi | 6-8c | 7 | 6 | 86% | 78c | $+9.74 |
 | kalshi | 8-10c | 3 | 2 | 67% | 70c | $-3.38 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
-| polymarket | below fair (no discount) | 345 | 282 | 82% | 83c | $-112.95 |
+| polymarket | below fair (no discount) | 346 | 283 | 82% | 83c | $-110.45 |
 | polymarket | 0-2c | 167 | 145 | 87% | 86c | $+14.92 |
 | polymarket | 2-4c | 66 | 51 | 77% | 80c | $-37.72 |
 | polymarket | 4-6c | 31 | 24 | 77% | 78c | $-0.52 |
@@ -115,7 +115,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
-Finished days: 6, hit the target: 2, busted: 0
+Finished days: 8, hit the target: 2, busted: 0
 
-- Today on kalshi: $12.50 after 2 trades (active); started with $25.08, you'd have added $9.77 so far
-- Today on polymarket: $4.94 after 2 trades (active); started with $10.00, you'd have added $14.49 so far
+- Today on kalshi: $12.50 after 0 trades (active); started with $12.50, you'd have added $9.77 so far
+- Today on polymarket: $10.00 after 0 trades (active); started with $10.00, you'd have added $19.55 so far
