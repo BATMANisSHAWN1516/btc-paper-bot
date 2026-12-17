@@ -73,12 +73,12 @@
    "bankroll": 717.16
   },
   "polymarket-calib": {
-   "trades": 0,
+   "trades": 1,
    "wins": 0,
-   "pnl": 0,
-   "avg_price": 0,
-   "avg_fair": 0,
-   "bankroll": 500
+   "pnl": -14.93,
+   "avg_price": 0.58,
+   "avg_fair": 0.619,
+   "bankroll": 485.07
   },
   "polymarket-careful": {
    "trades": 5,
@@ -2754,6 +2754,30 @@
    "bankroll_after": "14.4",
    "book": "polymarket-challenge",
    "rules": "v2.13 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  },
+  {
+   "venue": "polymarket",
+   "window_close_utc": "2026-12-17T09:30:00Z",
+   "market": "btc-updown-15m-1797498900",
+   "entered_utc": "2026-12-17T09:24:27Z",
+   "side": "down",
+   "minutes_left": "5.54",
+   "btc_price": "44766.0",
+   "strike": "44791.19910103862",
+   "cushion": "25.2",
+   "sigma": "35.45",
+   "fair": "0.6187",
+   "price": "0.58",
+   "edge": "0.0387",
+   "contracts": "25",
+   "cost": "14.5",
+   "fee": "0.43",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-14.93",
+   "bankroll_after": "485.07",
+   "book": "polymarket-calib",
+   "rules": "v2.14 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
   }
  ],
  "pair_rows": [],
@@ -3318,27 +3342,5 @@
    "stopped": {}
   }
  ],
- "pending": [
-  {
-   "venue": "polymarket",
-   "book": "polymarket-calib",
-   "window_close_utc": "2026-12-17T09:30:00Z",
-   "market": "btc-updown-15m-1797498900",
-   "entered_utc": "2026-12-17T09:24:27Z",
-   "side": "down",
-   "minutes_left": 5.54,
-   "btc_price": 44766.0,
-   "strike": 44791.19910103862,
-   "cushion": 25.2,
-   "sigma": 35.45,
-   "fair": 0.6187,
-   "price": 0.58,
-   "edge": 0.0387,
-   "contracts": 25,
-   "cost": 14.5,
-   "fee": 0.43,
-   "status": "open",
-   "rules": "v2.14 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
-  }
- ]
+ "pending": []
 }

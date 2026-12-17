@@ -15,31 +15,9 @@
   "kalshi-mix": 495.04,
   "polymarket-mix": 518.43,
   "kalshi-calib": 500,
-  "polymarket-calib": 500
+  "polymarket-calib": 485.07
  },
- "pending": [
-  {
-   "venue": "polymarket",
-   "book": "polymarket-calib",
-   "window_close_utc": "2026-12-17T09:30:00Z",
-   "market": "btc-updown-15m-1797498900",
-   "entered_utc": "2026-12-17T09:24:27Z",
-   "side": "down",
-   "minutes_left": 5.54,
-   "btc_price": 44766.0,
-   "strike": 44791.19910103862,
-   "cushion": 25.2,
-   "sigma": 35.45,
-   "fair": 0.6187,
-   "price": 0.58,
-   "edge": 0.0387,
-   "contracts": 25,
-   "cost": 14.5,
-   "fee": 0.43,
-   "status": "open",
-   "rules": "v2.14 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
-  }
- ],
+ "pending": [],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
