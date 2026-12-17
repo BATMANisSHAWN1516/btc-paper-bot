@@ -149,3 +149,8 @@ discount cutoff per site: 5c on Kalshi and 7c on Polymarket (the best pair in th
 prices: +$133.50 vs +$92.89 for 8c on both). Every other account still uses 8c, and a window where only
 the mix account buys stays open for the 8c accounts and the challenge.
 Undo: remove "-mix" from CFG["accounts"]. Tune: CFG["mix_min_edge"].
+
+## v2.13 challenge holds to the end (2026-12-17 12:30 AM ET, Shawn said switch it)
+On Dec 16 the challenge's sell-at-half-of-peak rule sold both trades (Kalshi 52c, Polymarket 63c) that
+then won; holding would have hit $37.70 on Kalshi. The exit replay also favors holding. The challenge now
+holds every trade to settlement, like the 3% account. Undo: set `"sell_at_half": True` in CFG["challenge"].
