@@ -60,7 +60,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 174 | 145 | 29 | $-62.51 |
+| kalshi | 0c | 175 | 146 | 29 | $-62.09 |
 | kalshi | 1c | 98 | 76 | 22 | $-68.70 |
 | kalshi | 2c | 63 | 46 | 17 | $-62.96 |
 | kalshi | 3c | 43 | 31 | 12 | $-26.83 |
@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 9 | 7 | 2 | $+24.71 |
 | kalshi | 9c | 7 | 6 | 1 | $+32.94 |
 | kalshi | 10c | 5 | 4 | 1 | $+22.75 |
-| polymarket | 0c | 208 | 179 | 29 | $+100.13 |
+| polymarket | 0c | 209 | 180 | 29 | $+100.57 |
 | polymarket | 1c | 128 | 104 | 24 | $+70.54 |
 | polymarket | 2c | 94 | 73 | 21 | $+35.42 |
 | polymarket | 3c | 67 | 52 | 15 | $+57.80 |
@@ -87,16 +87,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 293 | 234 | 80% | 83c | $-165.20 |
-| kalshi | 0-2c | 163 | 139 | 85% | 87c | $-50.97 |
+| kalshi | below fair (no discount) | 294 | 235 | 80% | 83c | $-164.79 |
+| kalshi | 0-2c | 164 | 140 | 85% | 87c | $-50.55 |
 | kalshi | 2-4c | 53 | 38 | 72% | 81c | $-88.28 |
 | kalshi | 4-6c | 24 | 17 | 71% | 78c | $-30.76 |
 | kalshi | 6-8c | 9 | 7 | 78% | 74c | $+2.74 |
 | kalshi | 8-10c | 4 | 3 | 75% | 69c | $+1.96 |
 | kalshi | 10-15c | 3 | 2 | 67% | 68c | $-0.96 |
 | kalshi | 15c+ | 3 | 3 | 100% | 57c | $+29.89 |
-| polymarket | below fair (no discount) | 381 | 310 | 81% | 83c | $-138.30 |
-| polymarket | 0-2c | 181 | 159 | 88% | 86c | $+38.58 |
+| polymarket | below fair (no discount) | 382 | 311 | 81% | 83c | $-138.17 |
+| polymarket | 0-2c | 182 | 160 | 88% | 87c | $+39.02 |
 | polymarket | 2-4c | 74 | 57 | 77% | 79c | $-41.98 |
 | polymarket | 4-6c | 34 | 27 | 79% | 78c | $+13.65 |
 | polymarket | 6-8c | 16 | 12 | 75% | 74c | $+4.68 |
