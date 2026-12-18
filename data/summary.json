@@ -5528,5 +5528,27 @@
    "stopped": {}
   }
  ],
- "pending": []
+ "pending": [
+  {
+   "venue": "polymarket",
+   "book": "polymarket-calib",
+   "window_close_utc": "2026-12-18T20:00:00Z",
+   "market": "btc-updown-15m-1797623100",
+   "entered_utc": "2026-12-18T19:56:47Z",
+   "side": "down",
+   "minutes_left": 3.21,
+   "btc_price": 45626.67,
+   "strike": 45659.63697012261,
+   "cushion": 32.97,
+   "sigma": 28.68,
+   "fair": 0.7393,
+   "price": 0.685,
+   "edge": 0.0543,
+   "contracts": 20,
+   "cost": 13.7,
+   "fee": 0.31,
+   "status": "open",
+   "rules": "v2.15 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  }
+ ]
 }
