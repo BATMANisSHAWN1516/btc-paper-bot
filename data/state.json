@@ -802,18 +802,18 @@
  ],
  "challenge": {
   "kalshi": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "status": "active",
-   "trades": 3,
-   "wins": 3,
-   "start": 12.5
+   "trades": 0,
+   "wins": 0,
+   "start": 36.6
   },
   "polymarket": {
-   "day": "2026-12-17",
+   "day": "2026-12-18",
    "status": "active",
-   "trades": 3,
-   "wins": 3,
-   "start": 10.0
+   "trades": 0,
+   "wins": 0,
+   "start": 28.47
   }
  },
  "paused": {},
