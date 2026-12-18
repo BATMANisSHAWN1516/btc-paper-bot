@@ -21,6 +21,7 @@ def rows(name):
     return list(csv.DictReader(open(p))) if os.path.exists(p) else []
 
 subprocess.run([sys.executable, os.path.join(ROOT, "cutoffs.py")], check=False)
+subprocess.run([sys.executable, os.path.join(ROOT, "exits.py")], check=False)  # Dec 18: keep the exit replay fresh. Undo: delete this line
 trades, pairs = rows("trades.csv"), rows("pairs.csv")
 st = json.load(open(os.path.join(D, "state.json"))) if os.path.exists(os.path.join(D, "state.json")) else {}
 summ = {"venues": {}, "pairs": len(pairs), "trades": trades[-200:], "pair_rows": pairs[-100:],

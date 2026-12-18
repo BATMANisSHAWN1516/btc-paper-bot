@@ -165,3 +165,6 @@ holds every trade to settlement, like the 3% account. Undo: set `"sell_at_half":
    3.2c for 50-60 / 60-70 / 70-80 / 80-90% fair, 0 above 90%) to the formula's chance, then use the usual
    8c rule. The trade row's "edge" column is the calibrated edge for this account.
    Undo: remove "-calib" from CFG["accounts"].
+
+## Dec 18 — report also refreshes the exit replay
+report.py now runs exits.py as well as cutoffs.py, so data/exits.csv (and the results page) stays current. Before this it only refreshed when run by hand. No trading change. Undo: delete the exits.py line in report.py.
