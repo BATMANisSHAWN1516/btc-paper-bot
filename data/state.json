@@ -14,8 +14,8 @@
   "polymarket-careful": 532.71,
   "kalshi-mix": 477.18,
   "polymarket-mix": 515.36,
-  "kalshi-calib": 482.43,
-  "polymarket-calib": 472.18,
+  "kalshi-calib": 467.99,
+  "polymarket-calib": 457.76,
   "kalshi-real": 500,
   "polymarket-real": 500
  },
@@ -918,7 +918,9 @@
   "kalshi-real|kalshi|KXBTC15M-26DEC180245-45",
   "polymarket-mix|polymarket|btc-updown-15m-1797579000",
   "polymarket-calib|polymarket|btc-updown-15m-1797579000",
-  "polymarket-real|polymarket|btc-updown-15m-1797579000"
+  "polymarket-real|polymarket|btc-updown-15m-1797579000",
+  "kalshi-calib|kalshi|KXBTC15M-26DEC180615-15",
+  "polymarket-calib|polymarket|btc-updown-15m-1797591600"
  ],
  "delay": [],
  "real_wait": []

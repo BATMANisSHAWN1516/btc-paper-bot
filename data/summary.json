@@ -25,12 +25,12 @@
    "bankroll": 634.33
   },
   "kalshi-calib": {
-   "trades": 4,
+   "trades": 5,
    "wins": 2,
-   "pnl": -17.57,
-   "avg_price": 0.645,
-   "avg_fair": 0.741,
-   "bankroll": 482.43
+   "pnl": -32.01,
+   "avg_price": 0.644,
+   "avg_fair": 0.728,
+   "bankroll": 467.99
   },
   "kalshi-careful": {
    "trades": 6,
@@ -81,12 +81,12 @@
    "bankroll": 708.06
   },
   "polymarket-calib": {
-   "trades": 6,
+   "trades": 7,
    "wins": 3,
-   "pnl": -27.82,
-   "avg_price": 0.654,
-   "avg_fair": 0.728,
-   "bankroll": 472.18
+   "pnl": -42.24,
+   "avg_price": 0.648,
+   "avg_fair": 0.72,
+   "bankroll": 457.76
   },
   "polymarket-careful": {
    "trades": 8,
@@ -4041,6 +4041,54 @@
    "pnl": "-28.38",
    "bankroll_after": "0.09",
    "book": "polymarket-challenge",
+   "rules": "v2.15 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  },
+  {
+   "venue": "kalshi",
+   "window_close_utc": "2026-12-18T11:15:00Z",
+   "market": "KXBTC15M-26DEC180615-15",
+   "entered_utc": "2026-12-18T11:09:33Z",
+   "side": "up",
+   "minutes_left": "5.44",
+   "btc_price": "44617.27",
+   "strike": "44579.79",
+   "cushion": "37.48",
+   "sigma": "34.68",
+   "fair": "0.6784",
+   "price": "0.64",
+   "edge": "0.0384",
+   "contracts": "22",
+   "cost": "14.08",
+   "fee": "0.36",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-14.44",
+   "bankroll_after": "467.99",
+   "book": "kalshi-calib",
+   "rules": "v2.15 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  },
+  {
+   "venue": "polymarket",
+   "window_close_utc": "2026-12-18T11:15:00Z",
+   "market": "btc-updown-15m-1797591600",
+   "entered_utc": "2026-12-18T11:09:33Z",
+   "side": "up",
+   "minutes_left": "5.43",
+   "btc_price": "44617.27",
+   "strike": "44581.97787573429",
+   "cushion": "35.29",
+   "sigma": "34.68",
+   "fair": "0.6688",
+   "price": "0.61",
+   "edge": "0.0588",
+   "contracts": "23",
+   "cost": "14.03",
+   "fee": "0.39",
+   "status": "settled-venue",
+   "result": "LOSS",
+   "pnl": "-14.42",
+   "bankroll_after": "457.76",
+   "book": "polymarket-calib",
    "rules": "v2.15 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
   }
  ],
