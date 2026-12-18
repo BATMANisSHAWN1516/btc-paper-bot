@@ -29,3 +29,5 @@ utc,venue,market,side,price,fair,secs_later,price_later,still_fills
 2026-12-18T21:11:33Z,kalshi,KXBTC15M-26DEC181615-15,down,0.82,0.908,6.1,0.83,no
 2026-12-18T21:11:33Z,polymarket,btc-updown-15m-1797627600,down,0.831,0.9036,6.3,0.825,yes
 2026-12-18T21:11:39Z,polymarket,btc-updown-15m-1797627600,down,0.825,0.8822,6.4,0.862,no
+2026-12-18T21:24:01Z,kalshi,KXBTC15M-26DEC181630-30,up,0.62,0.745,7.0,0.71,no
+2026-12-18T21:24:02Z,polymarket,btc-updown-15m-1797628500,up,0.69,0.7588,6.2,0.71,no
