@@ -15,7 +15,9 @@
   "kalshi-mix": 492.22,
   "polymarket-mix": 531.4,
   "kalshi-calib": 497.47,
-  "polymarket-calib": 486.99
+  "polymarket-calib": 486.99,
+  "kalshi-real": 500,
+  "polymarket-real": 500
  },
  "pending": [],
  "done_windows": [
@@ -772,6 +774,30 @@
     "polymarket-calib": 486.99
    },
    "stopped": {}
+  },
+  {
+   "started": "2026-12-18T01:59:52Z",
+   "start_bankroll": {
+    "kalshi": 582.26,
+    "polymarket": 613.46,
+    "kalshi-6pct": 675.69,
+    "polymarket-6pct": 754.33,
+    "kalshi-challenge": 36.6,
+    "polymarket-challenge": 28.47,
+    "kalshi-double": 571.23,
+    "polymarket-double": 610.42,
+    "kalshi-safe": 552.19,
+    "polymarket-safe": 561.79,
+    "kalshi-careful": 537.53,
+    "polymarket-careful": 549.37,
+    "kalshi-mix": 492.22,
+    "polymarket-mix": 531.4,
+    "kalshi-calib": 497.47,
+    "polymarket-calib": 486.99,
+    "kalshi-real": 500,
+    "polymarket-real": 500
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
@@ -805,7 +831,9 @@
   "kalshi-mix": 503.22,
   "polymarket-mix": 531.4,
   "kalshi-calib": 506.91,
-  "polymarket-calib": 500
+  "polymarket-calib": 500,
+  "kalshi-real": 500,
+  "polymarket-real": 500
  },
  "challenge_added": {
   "kalshi": 9.77,
@@ -839,5 +867,6 @@
   "polymarket-mix|polymarket|btc-updown-15m-1797517800",
   "polymarket-calib|polymarket|btc-updown-15m-1797517800"
  ],
- "delay": []
+ "delay": [],
+ "real_wait": []
 }
