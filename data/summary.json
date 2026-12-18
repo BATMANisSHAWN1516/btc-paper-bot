@@ -4719,20 +4719,6 @@
  "pair_rows": [],
  "sessions": [
   {
-   "started": "2026-12-13T09:03:20Z",
-   "start_bankroll": {
-    "kalshi": 427.89,
-    "polymarket": 400.0,
-    "kalshi-6pct": 458.18,
-    "polymarket-6pct": 400.0,
-    "kalshi-challenge": 24.86,
-    "polymarket-challenge": 10.0
-   },
-   "stopped": {
-    "kalshi-6pct": "2026-12-13T12:25:01Z"
-   }
-  },
-  {
    "started": "2026-12-13T12:41:22Z",
    "start_bankroll": {
     "kalshi": 428.96,
@@ -5516,6 +5502,30 @@
     "kalshi-real": 500,
     "polymarket-real": 500
    }
+  },
+  {
+   "started": "2026-12-18T19:12:06Z",
+   "start_bankroll": {
+    "kalshi": 572.57,
+    "polymarket": 612.22,
+    "kalshi-6pct": 651.94,
+    "polymarket-6pct": 750.45,
+    "kalshi-challenge": 0.25,
+    "polymarket-challenge": 0.09,
+    "kalshi-double": 561.01,
+    "polymarket-double": 608.66,
+    "kalshi-safe": 542.5,
+    "polymarket-safe": 560.48,
+    "kalshi-careful": 528.46,
+    "polymarket-careful": 548.33,
+    "kalshi-mix": 478.16,
+    "polymarket-mix": 529.3,
+    "kalshi-calib": 469.22,
+    "polymarket-calib": 457.1,
+    "kalshi-real": 500,
+    "polymarket-real": 500
+   },
+   "stopped": {}
   }
  ],
  "pending": []
