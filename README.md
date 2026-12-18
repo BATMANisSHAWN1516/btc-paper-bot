@@ -10,7 +10,7 @@
 | kalshi-6pct | 15 | 13 | 87% | 64¢ (fair said 76¢) | $+182.65 | $682.65 |
 | kalshi-calib | 9 | 5 | 56% | 63¢ (fair said 71¢) | $-19.97 | $480.03 |
 | kalshi-careful | 7 | 6 | 86% | 66¢ (fair said 78¢) | $+28.46 | $528.46 |
-| kalshi-double | 15 | 13 | 87% | 64¢ (fair said 76¢) | $+73.86 | $573.86 |
+| kalshi-double | 16 | 14 | 88% | 65¢ (fair said 77¢) | $+77.03 | $573.86 |
 | kalshi-mix | 12 | 8 | 67% | 68¢ (fair said 76¢) | $-10.60 | $489.40 |
 | kalshi-real | 0 | 0 | 0% | 0¢ (fair said 0¢) | $+0.00 | $500.00 |
 | kalshi-safe | 9 | 8 | 89% | 66¢ (fair said 78¢) | $+42.50 | $542.50 |
@@ -63,19 +63,19 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 235 | 199 | 36 | $-46.27 |
-| kalshi | 1c | 124 | 96 | 28 | $-58.96 |
-| kalshi | 2c | 82 | 59 | 23 | $-73.19 |
-| kalshi | 3c | 55 | 38 | 17 | $-54.83 |
-| kalshi | 4c | 37 | 28 | 9 | $+10.37 |
-| kalshi | 5c | 28 | 22 | 6 | $+30.79 |
+| kalshi | 0c | 237 | 201 | 36 | $-42.44 |
+| kalshi | 1c | 126 | 98 | 28 | $-57.32 |
+| kalshi | 2c | 83 | 60 | 23 | $-72.76 |
+| kalshi | 3c | 56 | 39 | 17 | $-54.21 |
+| kalshi | 4c | 38 | 29 | 9 | $+11.71 |
+| kalshi | 5c | 29 | 23 | 6 | $+32.50 |
 | kalshi | 6c | 17 | 13 | 4 | $+24.83 |
 | kalshi | 7c | 13 | 10 | 3 | $+21.64 |
 | kalshi | 8c | 12 | 9 | 3 | $+22.99 |
 | kalshi | 9c | 10 | 8 | 2 | $+31.22 |
 | kalshi | 10c | 7 | 6 | 1 | $+33.61 |
-| polymarket | 0c | 266 | 228 | 38 | $+68.36 |
-| polymarket | 1c | 156 | 124 | 32 | $+32.98 |
+| polymarket | 0c | 267 | 229 | 38 | $+73.54 |
+| polymarket | 1c | 157 | 125 | 32 | $+34.19 |
 | polymarket | 2c | 113 | 85 | 28 | $+0.04 |
 | polymarket | 3c | 81 | 61 | 20 | $+37.69 |
 | polymarket | 4c | 59 | 43 | 16 | $+24.34 |
@@ -90,16 +90,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 400 | 323 | 81% | 83c | $-178.84 |
-| kalshi | 0-2c | 218 | 190 | 87% | 88c | $-28.33 |
-| kalshi | 2-4c | 70 | 51 | 73% | 78c | $-78.76 |
-| kalshi | 4-6c | 29 | 21 | 72% | 78c | $-29.27 |
+| kalshi | below fair (no discount) | 401 | 324 | 81% | 83c | $-173.83 |
+| kalshi | 0-2c | 220 | 192 | 87% | 88c | $-24.71 |
+| kalshi | 2-4c | 71 | 52 | 73% | 79c | $-78.33 |
+| kalshi | 4-6c | 30 | 22 | 73% | 78c | $-27.93 |
 | kalshi | 6-8c | 11 | 9 | 82% | 73c | $+14.34 |
 | kalshi | 8-10c | 7 | 5 | 71% | 69c | $-0.83 |
 | kalshi | 10-15c | 5 | 4 | 80% | 67c | $+11.06 |
 | kalshi | 15c+ | 4 | 4 | 100% | 60c | $+34.74 |
-| polymarket | below fair (no discount) | 492 | 401 | 82% | 83c | $-176.85 |
-| polymarket | 0-2c | 233 | 206 | 88% | 87c | $+32.23 |
+| polymarket | below fair (no discount) | 493 | 402 | 82% | 83c | $-171.51 |
+| polymarket | 0-2c | 234 | 207 | 88% | 87c | $+37.41 |
 | polymarket | 2-4c | 87 | 68 | 78% | 78c | $-19.91 |
 | polymarket | 4-6c | 43 | 32 | 74% | 76c | $-13.82 |
 | polymarket | 6-8c | 19 | 15 | 79% | 74c | $+17.55 |
@@ -112,7 +112,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Rule | Trades | Wins | Losses | Sold early | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | Hold to the end | 15 | 13 | 2 | 0 | $+85.98 |
-| kalshi | Sell if it doubles | 15 | 13 | 2 | 13 | $+73.86 |
+| kalshi | Sell if it doubles | 16 | 14 | 2 | 14 | $+77.03 |
 | kalshi | 70%+ only (from Dec 14 7 PM) | 9 | 8 | 1 | 0 | $+42.50 |
 | kalshi | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 7 | 6 | 1 | 0 | $+28.46 |
 | kalshi | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 12 | 8 | 4 | 0 | $-10.60 |
@@ -130,8 +130,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Buys checked | Still fills a few seconds later | Share |
 |---|---|---|---|
-| kalshi | 11 | 8 | 73% |
-| polymarket | 15 | 9 | 60% |
+| kalshi | 13 | 9 | 69% |
+| polymarket | 17 | 10 | 59% |
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
