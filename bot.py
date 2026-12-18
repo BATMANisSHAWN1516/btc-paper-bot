@@ -28,7 +28,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03, "-calib": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03, "-calib": 0.03, "-real": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,7 +48,11 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double", "-safe", "-careful", "-mix", "-calib"],
+    "fresh_accounts": ["-double", "-safe", "-careful", "-mix", "-calib", "-real"],
+    # v2.15: "-real" = 3% hold account that copies the main 8c signal but only "fills" if, on the next
+    # price check a few seconds later, the price is still within real_room of our price, the discount is
+    # still at least real_min_edge, and only as many contracts as are really for sale. Undo: remove "-real".
+    "real_delay_s": 1, "real_room": 0.02, "real_min_edge": 0.06,
     # v2.14: "-calib" = 3% hold account that adds the 90-day calibration gap to the formula's chance
     # before applying the usual 8c rule (the formula underrated the leader by 3-5c in the 50-90% range).
     "calib_adj": [(0.6, 0.047), (0.7, 0.044), (0.8, 0.036), (0.9, 0.032), (1.01, 0.0)],
@@ -392,6 +396,7 @@ def save_state(st):
     st["pair_windows"] = st["pair_windows"][-400:]
     st["done_acct"] = st.get("done_acct", [])[-400:]
     st["delay"] = [d for d in st.get("delay", []) if time.time() - d["due"] < 900]
+    st["real_wait"] = [d for d in st.get("real_wait", []) if time.time() - d["due"] < 900]
     with open(STATE, "w") as f:
         json.dump(st, f, indent=1, default=str)
 
@@ -406,7 +411,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.14 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.15 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -632,6 +637,50 @@ def run(minutes):
                                     "secs_later": round(time.time() - parse_t(dl["utc"]).timestamp(), 1), "price_later": later,
                                     "still_fills": "yes" if later is not None and later <= dl["price"] + 1e-9 else "no"})
                         st["delay"].remove(dl)
+                    # v2.15 "-real": decide the delayed, depth-capped fill
+                    for rw in [r_ for r_ in st.get("real_wait", []) if r_["market"] == m["id"] and r_["venue"] == v and time.time() >= r_["due"]]:
+                        st["real_wait"].remove(rw)
+                        acct = v + "-real"
+                        later = m["up_ask"] if rw["side"] == "up" else m["down_ask"]
+                        fnow = fair_up if rw["side"] == "up" else 1 - fair_up
+                        why = ""
+                        if later is None or not (0 < later < 1):
+                            why = "no price"
+                        elif later > rw["price"] + CFG["real_room"] + 1e-9:
+                            why = f"price moved to {later}"
+                        elif abs(price - m["strike"]) <= CFG["min_cushion"] or left < CFG["min_left"] - 0.1:
+                            why = "cushion or time gone"
+                        elif fnow - later < CFG["real_min_edge"]:
+                            why = f"discount shrank to {(fnow - later)*100:.1f}c"
+                        n = int(st["bankroll"][acct] * CFG["accounts"]["-real"] // later) if not why else 0
+                        dep = None
+                        if not why:
+                            try:
+                                dep = kalshi_depth(m["id"], rw["side"], later) if v == "kalshi" else \
+                                      poly_depth(m["tokens"][0 if rw["side"] == "up" else 1], later)
+                            except Exception as e:
+                                log(f"real depth check failed: {e}")
+                            if dep is not None:
+                                n = min(n, int(dep))
+                            if n < 1:
+                                why = "nothing for sale"
+                        if acct in sess["stopped"] or acct in st.get("paused", {}):
+                            why = why or "account stopped"
+                        append_csv(os.path.join(DATA, "real_fills.csv"), ["utc", "venue", "market", "side", "signal_price", "secs_later",
+                                   "price_later", "fair_later", "for_sale", "contracts", "filled", "why_not"],
+                                   {"utc": rw["utc"], "venue": v, "market": m["id"], "side": rw["side"], "signal_price": rw["price"],
+                                    "secs_later": round(time.time() - parse_t(rw["utc"]).timestamp(), 1), "price_later": later,
+                                    "fair_later": round(fnow, 4), "for_sale": dep, "contracts": n if not why else 0,
+                                    "filled": "no" if why else "yes", "why_not": why})
+                        if why:
+                            log(f"REAL skip {m['id']}: {why}")
+                            continue
+                        st["pending"].append({"venue": v, "book": acct, "window_close_utc": rw["close"], "market": m["id"],
+                            "entered_utc": iso(now()), "side": rw["side"], "minutes_left": round(left, 2), "btc_price": price,
+                            "strike": m["strike"], "cushion": round(abs(price - m["strike"]), 2), "sigma": round(sigma, 2),
+                            "fair": round(fnow, 4), "price": later, "edge": round(fnow - later, 4), "contracts": n,
+                            "cost": round(n * later, 2), "fee": fee(v, later, n), "status": "open", "rules": RULES_TAG()})
+                        log(f"PAPER BUY {acct} {m['id']} {rw['side']} x{n} @ {later} (signal {rw['price']}, {dep} for sale)")
                     # challenge "sell at half" rule
                     if CFG["challenge"].get("sell_at_half"):
                         for t in [t for t in st["pending"] if t.get("book") == v + "-challenge" and t["market"] == m["id"]]:
@@ -721,6 +770,8 @@ def run(minutes):
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
+                        if suf == "-real":
+                            continue   # v2.15: decided a few seconds later, see real_wait
                         if suf == "-calib":
                             akey = acct + "|" + key
                             if not (CFG["min_edge"] <= cal_edge <= (CFG["max_edge"] or 9)) or akey in st.setdefault("done_acct", []):
@@ -768,6 +819,11 @@ def run(minutes):
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
                         st["done_windows"].append(key)
+                    if main_ok and "-real" in CFG["accounts"] and (v + "-real") in st["bankroll"] \
+                            and f"{v}-real|{key}" not in st.setdefault("done_acct", []):
+                        st["done_acct"].append(f"{v}-real|{key}")
+                        st.setdefault("real_wait", []).append({"venue": v, "market": m["id"], "side": side, "price": ask,
+                            "close": iso(m["close"]), "utc": iso(now()), "due": time.time() + CFG.get("real_delay_s", 1)})
                     if (bought or bought_mix) and CFG.get("delay_check_s"):
                         st.setdefault("delay", []).append({"venue": v, "market": m["id"], "side": side, "price": ask,
                             "fair": round(fair, 4), "utc": iso(now()), "due": time.time() + CFG["delay_check_s"]})

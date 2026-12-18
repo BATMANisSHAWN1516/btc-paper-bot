@@ -168,3 +168,11 @@ holds every trade to settlement, like the 3% account. Undo: set `"sell_at_half":
 
 ## Dec 18 — report also refreshes the exit replay
 report.py now runs exits.py as well as cutoffs.py, so data/exits.csv (and the results page) stays current. Before this it only refreshed when run by hand. No trading change. Undo: delete the exits.py line in report.py.
+
+## v2.15 (Dec 17, 9 PM ET) — "realistic fills" test account (-real)
+New $500, 3% hold account. It copies the main 8c signal but only counts a buy if, at the next price check
+(a few seconds later, slower than a real bot would be), (1) the price is no more than 2c worse than the
+signal price, (2) the discount is still at least 6c with the fresh fair value, (3) the cushion and time
+rules still hold, and (4) it buys no more contracts than are really for sale. Each decision, filled or
+not, is logged to data/real_fills.csv. Main accounts and the challenge are unchanged.
+Undo: remove "-real" from CFG["accounts"] (or set real_room / real_min_edge as wanted).
