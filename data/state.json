@@ -1,20 +1,20 @@
 {
  "bankroll": {
-  "kalshi": 616.24,
+  "kalshi": 625.86,
   "polymarket": 625.4,
-  "kalshi-6pct": 754.64,
+  "kalshi-6pct": 778.71,
   "polymarket-6pct": 782.57,
-  "kalshi-challenge": 10.0,
+  "kalshi-challenge": 15.15,
   "polymarket-challenge": 10.0,
-  "kalshi-double": 602.75,
+  "kalshi-double": 612.07,
   "polymarket-double": 621.29,
-  "kalshi-safe": 555.17,
+  "kalshi-safe": 564.11,
   "polymarket-safe": 572.42,
-  "kalshi-careful": 540.76,
+  "kalshi-careful": 549.35,
   "polymarket-careful": 548.33,
-  "kalshi-mix": 516.29,
+  "kalshi-mix": 523.97,
   "polymarket-mix": 543.43,
-  "kalshi-calib": 500.23,
+  "kalshi-calib": 507.91,
   "polymarket-calib": 461.7,
   "kalshi-real": 500,
   "polymarket-real": 500
@@ -99,7 +99,8 @@
   "polymarket|btc-updown-15m-1797623100",
   "kalshi|KXBTC15M-26DEC181615-15",
   "kalshi|KXBTC15M-26DEC181630-30",
-  "kalshi|KXBTC15M-26DEC182015-15"
+  "kalshi|KXBTC15M-26DEC182015-15",
+  "kalshi|KXBTC15M-26DEC190130-30"
  ],
  "pair_windows": [],
  "sessions": [
@@ -987,15 +988,36 @@
     "kalshi-real": 500,
     "polymarket-real": 500
    },
-   "stopped": {}
+   "stopped": {},
+   "ended": "2026-12-19T06:32:32Z",
+   "end_bankroll": {
+    "kalshi": 625.86,
+    "polymarket": 625.4,
+    "kalshi-6pct": 778.71,
+    "polymarket-6pct": 782.57,
+    "kalshi-challenge": 15.15,
+    "polymarket-challenge": 10.0,
+    "kalshi-double": 612.07,
+    "polymarket-double": 621.29,
+    "kalshi-safe": 564.11,
+    "polymarket-safe": 572.42,
+    "kalshi-careful": 549.35,
+    "polymarket-careful": 548.33,
+    "kalshi-mix": 523.97,
+    "polymarket-mix": 543.43,
+    "kalshi-calib": 507.91,
+    "polymarket-calib": 461.7,
+    "kalshi-real": 500,
+    "polymarket-real": 500
+   }
   }
  ],
  "challenge": {
   "kalshi": {
    "day": "2026-12-19",
    "status": "active",
-   "trades": 0,
-   "wins": 0,
+   "trades": 1,
+   "wins": 1,
    "start": 10.0
   },
   "polymarket": {
@@ -1008,19 +1030,19 @@
  },
  "paused": {},
  "peak": {
-  "kalshi": 616.24,
+  "kalshi": 625.86,
   "polymarket": 625.4,
-  "kalshi-6pct": 754.64,
+  "kalshi-6pct": 778.71,
   "polymarket-6pct": 782.57,
-  "kalshi-double": 602.75,
+  "kalshi-double": 612.07,
   "polymarket-double": 621.29,
-  "kalshi-safe": 555.17,
+  "kalshi-safe": 564.11,
   "polymarket-safe": 572.42,
-  "kalshi-careful": 540.76,
+  "kalshi-careful": 549.35,
   "polymarket-careful": 549.37,
-  "kalshi-mix": 516.29,
+  "kalshi-mix": 523.97,
   "polymarket-mix": 543.43,
-  "kalshi-calib": 506.91,
+  "kalshi-calib": 507.91,
   "polymarket-calib": 500,
   "kalshi-real": 500,
   "polymarket-real": 500
@@ -1098,7 +1120,10 @@
   "kalshi-calib|kalshi|KXBTC15M-26DEC182015-15",
   "kalshi-mix|kalshi|KXBTC15M-26DEC182015-15",
   "kalshi-real|kalshi|KXBTC15M-26DEC182015-15",
-  "polymarket-calib|polymarket|btc-updown-15m-1797642000"
+  "polymarket-calib|polymarket|btc-updown-15m-1797642000",
+  "kalshi-mix|kalshi|KXBTC15M-26DEC190130-30",
+  "kalshi-calib|kalshi|KXBTC15M-26DEC190130-30",
+  "kalshi-real|kalshi|KXBTC15M-26DEC190130-30"
  ],
  "delay": [],
  "real_wait": []
