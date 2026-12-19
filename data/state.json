@@ -1,21 +1,21 @@
 {
  "bankroll": {
-  "kalshi": 599.71,
+  "kalshi": 616.24,
   "polymarket": 625.4,
-  "kalshi-6pct": 714.95,
+  "kalshi-6pct": 754.64,
   "polymarket-6pct": 782.57,
   "kalshi-challenge": 0.25,
   "polymarket-challenge": 0.09,
-  "kalshi-double": 586.8,
+  "kalshi-double": 602.75,
   "polymarket-double": 621.29,
   "kalshi-safe": 555.17,
   "polymarket-safe": 572.42,
   "kalshi-careful": 540.76,
   "polymarket-careful": 548.33,
-  "kalshi-mix": 504.61,
+  "kalshi-mix": 516.29,
   "polymarket-mix": 543.43,
-  "kalshi-calib": 491.27,
-  "polymarket-calib": 451.32,
+  "kalshi-calib": 500.23,
+  "polymarket-calib": 461.7,
   "kalshi-real": 500,
   "polymarket-real": 500
  },
@@ -98,7 +98,8 @@
   "kalshi|KXBTC15M-26DEC181500-00",
   "polymarket|btc-updown-15m-1797623100",
   "kalshi|KXBTC15M-26DEC181615-15",
-  "kalshi|KXBTC15M-26DEC181630-30"
+  "kalshi|KXBTC15M-26DEC181630-30",
+  "kalshi|KXBTC15M-26DEC182015-15"
  ],
  "pair_windows": [],
  "sessions": [
@@ -1007,17 +1008,17 @@
  },
  "paused": {},
  "peak": {
-  "kalshi": 599.71,
+  "kalshi": 616.24,
   "polymarket": 625.4,
-  "kalshi-6pct": 714.95,
+  "kalshi-6pct": 754.64,
   "polymarket-6pct": 782.57,
-  "kalshi-double": 586.8,
+  "kalshi-double": 602.75,
   "polymarket-double": 621.29,
   "kalshi-safe": 555.17,
   "polymarket-safe": 572.42,
   "kalshi-careful": 540.76,
   "polymarket-careful": 549.37,
-  "kalshi-mix": 504.61,
+  "kalshi-mix": 516.29,
   "polymarket-mix": 543.43,
   "kalshi-calib": 506.91,
   "polymarket-calib": 500,
@@ -1093,7 +1094,11 @@
   "kalshi-real|kalshi|KXBTC15M-26DEC181630-30",
   "polymarket-calib|polymarket|btc-updown-15m-1797628500",
   "kalshi-mix|kalshi|KXBTC15M-26DEC181915-15",
-  "kalshi-mix|kalshi|KXBTC15M-26DEC181930-30"
+  "kalshi-mix|kalshi|KXBTC15M-26DEC181930-30",
+  "kalshi-calib|kalshi|KXBTC15M-26DEC182015-15",
+  "kalshi-mix|kalshi|KXBTC15M-26DEC182015-15",
+  "kalshi-real|kalshi|KXBTC15M-26DEC182015-15",
+  "polymarket-calib|polymarket|btc-updown-15m-1797642000"
  ],
  "delay": [],
  "real_wait": []
