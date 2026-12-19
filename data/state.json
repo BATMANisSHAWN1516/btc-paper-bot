@@ -1138,7 +1138,28 @@
     "kalshi-real": 497.0,
     "polymarket-real": 504.56
    },
-   "stopped": {}
+   "stopped": {},
+   "ended": "2026-12-19T23:33:51Z",
+   "end_bankroll": {
+    "kalshi": 622.63,
+    "polymarket": 615.12,
+    "kalshi-6pct": 768.2,
+    "polymarket-6pct": 754.9,
+    "kalshi-challenge": 0.4,
+    "polymarket-challenge": 0.15,
+    "kalshi-double": 608.4,
+    "polymarket-double": 609.36,
+    "kalshi-safe": 561.09,
+    "polymarket-safe": 562.94,
+    "kalshi-careful": 546.82,
+    "polymarket-careful": 539.31,
+    "kalshi-mix": 516.18,
+    "polymarket-mix": 534.3,
+    "kalshi-calib": 506.41,
+    "polymarket-calib": 459.46,
+    "kalshi-real": 482.39,
+    "polymarket-real": 504.56
+   }
   }
  ],
  "challenge": {
