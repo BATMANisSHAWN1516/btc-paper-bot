@@ -1,22 +1,22 @@
 {
  "bankroll": {
-  "kalshi": 634.08,
-  "polymarket": 625.4,
-  "kalshi-6pct": 799.43,
-  "polymarket-6pct": 782.57,
-  "kalshi-challenge": 21.55,
-  "polymarket-challenge": 10.0,
-  "kalshi-double": 620.08,
-  "polymarket-double": 621.29,
-  "kalshi-safe": 571.42,
-  "polymarket-safe": 572.42,
-  "kalshi-careful": 556.66,
-  "polymarket-careful": 548.33,
-  "kalshi-mix": 530.97,
-  "polymarket-mix": 543.43,
-  "kalshi-calib": 514.61,
-  "polymarket-calib": 466.93,
-  "kalshi-real": 500,
+  "kalshi": 615.04,
+  "polymarket": 606.37,
+  "kalshi-6pct": 750.78,
+  "polymarket-6pct": 734.67,
+  "kalshi-challenge": 0.4,
+  "polymarket-challenge": 0.15,
+  "kalshi-double": 601.75,
+  "polymarket-double": 602.26,
+  "kalshi-safe": 554.5,
+  "polymarket-safe": 555.36,
+  "kalshi-careful": 539.74,
+  "polymarket-careful": 531.92,
+  "kalshi-mix": 514.75,
+  "polymarket-mix": 527.02,
+  "kalshi-calib": 499.06,
+  "polymarket-calib": 453.15,
+  "kalshi-real": 484.7,
   "polymarket-real": 500
  },
  "pending": [],
@@ -101,7 +101,9 @@
   "kalshi|KXBTC15M-26DEC181630-30",
   "kalshi|KXBTC15M-26DEC182015-15",
   "kalshi|KXBTC15M-26DEC190130-30",
-  "kalshi|KXBTC15M-26DEC190230-30"
+  "kalshi|KXBTC15M-26DEC190230-30",
+  "polymarket|btc-updown-15m-1797665400",
+  "kalshi|KXBTC15M-26DEC190245-45"
  ],
  "pair_windows": [],
  "sessions": [
@@ -1041,14 +1043,14 @@
   "kalshi": {
    "day": "2026-12-19",
    "status": "active",
-   "trades": 2,
+   "trades": 3,
    "wins": 2,
    "start": 10.0
   },
   "polymarket": {
    "day": "2026-12-19",
    "status": "active",
-   "trades": 0,
+   "trades": 1,
    "wins": 0,
    "start": 10.0
   }
@@ -1079,8 +1081,8 @@
  "reset_at": "2026-12-14T11:25:27Z",
  "reset_id": "2026-12-14 live prices, $500",
  "loss_streak": {
-  "polymarket-careful": 0,
-  "kalshi-careful": 0
+  "polymarket-careful": 1,
+  "kalshi-careful": 1
  },
  "done_acct": [
   "kalshi-mix|kalshi|KXBTC15M-26DEC160945-45",
@@ -1152,7 +1154,13 @@
   "kalshi-mix|kalshi|KXBTC15M-26DEC190230-30",
   "kalshi-calib|kalshi|KXBTC15M-26DEC190230-30",
   "kalshi-real|kalshi|KXBTC15M-26DEC190230-30",
-  "polymarket-calib|polymarket|btc-updown-15m-1797664500"
+  "polymarket-calib|polymarket|btc-updown-15m-1797664500",
+  "kalshi-mix|kalshi|KXBTC15M-26DEC190245-45",
+  "kalshi-calib|kalshi|KXBTC15M-26DEC190245-45",
+  "polymarket-mix|polymarket|btc-updown-15m-1797665400",
+  "polymarket-calib|polymarket|btc-updown-15m-1797665400",
+  "polymarket-real|polymarket|btc-updown-15m-1797665400",
+  "kalshi-real|kalshi|KXBTC15M-26DEC190245-45"
  ],
  "delay": [],
  "real_wait": []
