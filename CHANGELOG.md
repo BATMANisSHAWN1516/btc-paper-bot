@@ -176,3 +176,9 @@ signal price, (2) the discount is still at least 6c with the fresh fair value, (
 rules still hold, and (4) it buys no more contracts than are really for sale. Each decision, filled or
 not, is logged to data/real_fills.csv. Main accounts and the challenge are unchanged.
 Undo: remove "-real" from CFG["accounts"] (or set real_room / real_min_edge as wanted).
+
+## v2.16 (Dec 20, 3 AM ET) — speed test: 1-second checks in the buy window
+While any market has 2-6 minutes left, the bot now checks prices every second (was every 10 s,
+or 3 s with a trade open). Signals are fresher for every account, and Real's fill re-check comes
+about 1-2 s after the signal instead of ~3.5 s. Buy rules are unchanged.
+Undo: set "poll_seconds_window" to 0.

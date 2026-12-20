@@ -77,6 +77,9 @@ CFG = {
     # v2.3: check every 3 seconds while any trade is open (prices are still only
     # written to the snapshot log every ~10 seconds to keep files small).
     "poll_seconds_open": 3,
+    # v2.16 speed test: check every second while any market is in the 2-6 min buy window,
+    # so signals are fresher and Real's re-check comes ~1 s later instead of ~3.5 s. Undo: 0.
+    "poll_seconds_window": 1,
     # Fee models (dollars per contract).  Kalshi: 0.07*P*(1-P), rounded up per order.
     # Polymarket 15-min crypto markets charge a taker fee; modelled the same way so
     # results are not flattered.  Change if their fee schedule differs.
@@ -411,7 +414,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.15 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.16 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -605,6 +608,7 @@ def run(minutes):
     log(f"Paper bot started for {minutes} min. Bankrolls: {st['bankroll']}")
     while time.time() < end:
         loop_t = time.time()
+        in_window = False
         raw = btc.price()
         price = raw
         if raw is not None:
@@ -617,6 +621,8 @@ def run(minutes):
             for v in CFG["venues"]:
                 for m in VENUES[v][0](btc):
                     left = (m["close"] - now()).total_seconds() / 60
+                    if CFG["min_left"] - 0.2 <= left <= CFG["max_left"] + 0.2:
+                        in_window = True
                     if left <= 0 or left > 15 or m["strike"] is None:
                         continue
                     key = f"{v}|{m['id']}"
@@ -863,6 +869,8 @@ def run(minutes):
         if time.time() - last_commit > 900:
             checkpoint("results update"); last_commit = time.time()
         gap = CFG["poll_seconds_open"] if st["pending"] else CFG["poll_seconds"]
+        if in_window and CFG.get("poll_seconds_window"):
+            gap = min(gap, CFG["poll_seconds_window"])
         time.sleep(max(0.5, gap - (time.time() - loop_t)))
     # let the last windows finish and settle
     deadline = time.time() + 10 * 60
