@@ -13,5 +13,5 @@ day,venue,start,end,result,trades,wins,today,kept_as_pay,tomorrow_starts_with,yo
 2026-12-18,polymarket,28.47,0.09,ENDED-UNDER,1,0,no,0.0,10.0,9.91
 2026-12-19,kalshi,10.0,0.4,ENDED-UNDER,3,2,no,0.0,10.0,9.6
 2026-12-19,polymarket,10.0,0.15,ENDED-UNDER,1,0,no,0.0,10.0,9.85
-2026-12-20,kalshi,10.0,16.59,active,3,2,yes,0.0,16.59,0.0
+2026-12-20,kalshi,10.0,23.15,active,3,3,yes,0.0,23.15,0.0
 2026-12-20,polymarket,10.0,31.05,active,3,3,yes,0.0,31.05,0.0
