@@ -66,13 +66,13 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 328 | 278 | 50 | $-32.00 |
-| kalshi | 1c | 191 | 152 | 39 | $-28.09 |
-| kalshi | 2c | 130 | 97 | 33 | $-50.19 |
-| kalshi | 3c | 91 | 66 | 25 | $-27.63 |
-| kalshi | 4c | 65 | 48 | 17 | $+24.86 |
-| kalshi | 5c | 51 | 37 | 14 | $+28.38 |
-| kalshi | 6c | 36 | 24 | 12 | $+6.61 |
+| kalshi | 0c | 329 | 278 | 51 | $-43.66 |
+| kalshi | 1c | 192 | 152 | 40 | $-39.75 |
+| kalshi | 2c | 131 | 97 | 34 | $-61.85 |
+| kalshi | 3c | 92 | 66 | 26 | $-39.29 |
+| kalshi | 4c | 66 | 48 | 18 | $+13.20 |
+| kalshi | 5c | 52 | 37 | 15 | $+16.72 |
+| kalshi | 6c | 37 | 24 | 13 | $-5.05 |
 | kalshi | 7c | 31 | 22 | 9 | $+29.52 |
 | kalshi | 8c | 26 | 18 | 8 | $+35.54 |
 | kalshi | 9c | 20 | 13 | 7 | $+24.76 |
@@ -97,7 +97,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 0-2c | 302 | 266 | 88% | 88c | $+0.32 |
 | kalshi | 2-4c | 107 | 83 | 78% | 79c | $-60.35 |
 | kalshi | 4-6c | 48 | 36 | 75% | 77c | $-23.72 |
-| kalshi | 6-8c | 22 | 16 | 73% | 74c | $-10.02 |
+| kalshi | 6-8c | 23 | 16 | 70% | 74c | $-21.68 |
 | kalshi | 8-10c | 15 | 11 | 73% | 71c | $+4.38 |
 | kalshi | 10-15c | 9 | 7 | 78% | 68c | $+13.41 |
 | kalshi | 15c+ | 9 | 5 | 56% | 41c | $+21.68 |
