@@ -1,19 +1,19 @@
 {
  "bankroll": {
   "kalshi": 596.61,
-  "polymarket": 568.3,
+  "polymarket": 577.24,
   "kalshi-6pct": 669.65,
   "polymarket-6pct": 612.37,
   "kalshi-challenge": 10.0,
-  "polymarket-challenge": 10.0,
+  "polymarket-challenge": 15.15,
   "kalshi-double": 582.35,
-  "polymarket-double": 561.93,
+  "polymarket-double": 570.59,
   "kalshi-safe": 525.01,
-  "polymarket-safe": 536.71,
+  "polymarket-safe": 545.3,
   "kalshi-careful": 524.69,
-  "polymarket-careful": 529.74,
+  "polymarket-careful": 537.99,
   "kalshi-mix": 490.55,
-  "polymarket-mix": 500.86,
+  "polymarket-mix": 508.99,
   "kalshi-calib": 493.56,
   "polymarket-calib": 475.44,
   "kalshi-real": 475.9,
@@ -137,7 +137,8 @@
   "kalshi|KXBTC15M-26DEC202030-30",
   "polymarket|btc-updown-15m-1797815700",
   "polymarket|btc-updown-15m-1797818400",
-  "kalshi|KXBTC15M-26DEC202115-15"
+  "kalshi|KXBTC15M-26DEC202115-15",
+  "polymarket|btc-updown-15m-1797829200"
  ],
  "pair_windows": [],
  "sessions": [
@@ -1428,8 +1429,8 @@
   "polymarket": {
    "day": "2026-12-21",
    "status": "active",
-   "trades": 0,
-   "wins": 0,
+   "trades": 1,
+   "wins": 1,
    "start": 10.0
   }
  },
@@ -1475,7 +1476,7 @@
  "reset_at": "2026-12-14T11:25:27Z",
  "reset_id": "2026-12-14 live prices, $500",
  "loss_streak": {
-  "polymarket-careful": 1,
+  "polymarket-careful": 0,
   "kalshi-careful": 1
  },
  "done_acct": [
@@ -1647,7 +1648,9 @@
   "polymarket-real|polymarket|btc-updown-15m-1797815700",
   "polymarket-mix|polymarket|btc-updown-15m-1797818400",
   "polymarket-real|polymarket|btc-updown-15m-1797818400",
-  "kalshi-real|kalshi|KXBTC15M-26DEC202115-15"
+  "kalshi-real|kalshi|KXBTC15M-26DEC202115-15",
+  "polymarket-mix|polymarket|btc-updown-15m-1797829200",
+  "polymarket-real|polymarket|btc-updown-15m-1797829200"
  ],
  "delay": [],
  "real_wait": []
