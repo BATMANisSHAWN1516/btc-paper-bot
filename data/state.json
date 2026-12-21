@@ -1829,7 +1829,9 @@
   "kalshi-real|kalshi|KXBTC15M-26DEC210930-30",
   "polymarket-real|polymarket|btc-updown-15m-1797862500",
   "polymarket-real|polymarket|btc-updown-15m-1797863400",
-  "kalshi-real|kalshi|KXBTC15M-26DEC210945-45"
+  "kalshi-real|kalshi|KXBTC15M-26DEC210945-45",
+  "kalshi-real|kalshi|KXBTC15M-26DEC211200-00",
+  "polymarket-real|polymarket|btc-updown-15m-1797871500"
  ],
  "delay": [],
  "real_wait": []

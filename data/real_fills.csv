@@ -65,3 +65,5 @@ utc,venue,market,side,signal_price,secs_later,price_later,fair_later,for_sale,co
 2026-12-21T14:24:39Z,polymarket,btc-updown-15m-1797862500,up,0.68,2.0,0.58,0.6163,,0,no,discount shrank to 3.6c
 2026-12-21T14:39:05Z,polymarket,btc-updown-15m-1797863400,down,0.83,2.1,0.83,0.8916,4874.950361,18,yes,
 2026-12-21T14:39:18Z,kalshi,KXBTC15M-26DEC210945-45,down,0.82,1.8,0.84,0.879,,0,no,discount shrank to 3.9c
+2026-12-21T16:54:04Z,kalshi,KXBTC15M-26DEC211200-00,down,0.67,1.7,0.69,0.7415,,0,no,discount shrank to 5.1c
+2026-12-21T16:54:04Z,polymarket,btc-updown-15m-1797871500,down,0.675,1.9,0.692,0.7402,,0,no,discount shrank to 4.8c
