@@ -1,4 +1,5 @@
 # BTC 15-minute paper-trading bot
+> **PAUSED: polymarket-careful** since 2026-12-21T14:30:33Z (last 30 trades won 70%, needed 72% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: polymarket-safe** since 2026-12-21T11:35:01Z (last 30 trades won 70%, needed 71% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: kalshi-careful** since 2026-12-21T11:30:21Z (last 30 trades won 73%, needed 74% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: kalshi-double** since 2026-12-21T11:30:21Z (last 30 trades won 70%, needed 73% to break even). Logging only, no new buys until turned back on.
@@ -29,7 +30,7 @@
 | kalshi-safe | 32 | 24 | 75% | 72¢ (fair said 82¢) | $+16.84 | $516.84 |
 | polymarket-6pct | 36 | 27 | 75% | 68¢ (fair said 79¢) | $+98.14 | $598.14 |
 | polymarket-calib | 30 | 21 | 70% | 71¢ (fair said 78¢) | $-24.56 | $475.44 |
-| polymarket-careful | 34 | 26 | 76% | 70¢ (fair said 81¢) | $+43.05 | $543.05 |
+| polymarket-careful | 35 | 26 | 74% | 70¢ (fair said 81¢) | $+27.05 | $527.05 |
 | polymarket-double | 42 | 33 | 79% | 68¢ (fair said 79¢) | $+83.45 | $583.45 |
 | polymarket-mix | 34 | 25 | 74% | 70¢ (fair said 79¢) | $+10.49 | $510.49 |
 | polymarket-real | 5 | 4 | 80% | 75¢ (fair said 85¢) | $+1.65 | $501.65 |
@@ -76,48 +77,48 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 371 | 311 | 60 | $-82.68 |
-| kalshi | 1c | 222 | 173 | 49 | $-83.97 |
-| kalshi | 2c | 156 | 114 | 42 | $-106.07 |
-| kalshi | 3c | 115 | 82 | 33 | $-82.02 |
-| kalshi | 4c | 84 | 59 | 25 | $-34.87 |
-| kalshi | 5c | 65 | 44 | 21 | $-33.24 |
-| kalshi | 6c | 44 | 27 | 17 | $-42.43 |
-| kalshi | 7c | 36 | 23 | 13 | $-15.66 |
+| kalshi | 0c | 372 | 312 | 60 | $-75.02 |
+| kalshi | 1c | 223 | 174 | 49 | $-76.31 |
+| kalshi | 2c | 157 | 115 | 42 | $-98.41 |
+| kalshi | 3c | 116 | 83 | 33 | $-73.15 |
+| kalshi | 4c | 85 | 60 | 25 | $-26.00 |
+| kalshi | 5c | 66 | 45 | 21 | $-24.37 |
+| kalshi | 6c | 45 | 28 | 17 | $-33.56 |
+| kalshi | 7c | 37 | 24 | 13 | $-6.79 |
 | kalshi | 8c | 29 | 18 | 11 | $-0.35 |
 | kalshi | 9c | 23 | 13 | 10 | $-11.20 |
 | kalshi | 10c | 18 | 10 | 8 | $-1.10 |
-| polymarket | 0c | 398 | 339 | 59 | $+56.82 |
-| polymarket | 1c | 249 | 198 | 51 | $+24.07 |
-| polymarket | 2c | 188 | 142 | 46 | $-17.40 |
-| polymarket | 3c | 139 | 104 | 35 | $+33.90 |
-| polymarket | 4c | 101 | 73 | 28 | $+25.50 |
-| polymarket | 5c | 76 | 54 | 22 | $+42.32 |
-| polymarket | 6c | 59 | 45 | 14 | $+124.44 |
-| polymarket | 7c | 51 | 40 | 11 | $+129.58 |
-| polymarket | 8c | 46 | 35 | 11 | $+111.26 |
-| polymarket | 9c | 40 | 29 | 11 | $+76.28 |
-| polymarket | 10c | 36 | 25 | 11 | $+63.17 |
+| polymarket | 0c | 399 | 339 | 60 | $+44.87 |
+| polymarket | 1c | 250 | 198 | 52 | $+12.12 |
+| polymarket | 2c | 189 | 142 | 47 | $-29.35 |
+| polymarket | 3c | 140 | 104 | 36 | $+21.95 |
+| polymarket | 4c | 102 | 74 | 28 | $+36.13 |
+| polymarket | 5c | 77 | 55 | 22 | $+52.95 |
+| polymarket | 6c | 60 | 46 | 14 | $+135.07 |
+| polymarket | 7c | 52 | 41 | 11 | $+140.21 |
+| polymarket | 8c | 47 | 36 | 11 | $+121.89 |
+| polymarket | 9c | 41 | 30 | 11 | $+86.91 |
+| polymarket | 10c | 37 | 26 | 11 | $+73.80 |
 
 ## Does a bigger discount win more? ($12 per trade, one per window per bucket)
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 621 | 505 | 81% | 83c | $-244.62 |
-| kalshi | 0-2c | 338 | 298 | 88% | 88c | $+1.21 |
-| kalshi | 2-4c | 127 | 98 | 77% | 80c | $-80.78 |
+| kalshi | below fair (no discount) | 622 | 505 | 81% | 83c | $-256.52 |
+| kalshi | 0-2c | 339 | 299 | 88% | 88c | $+5.61 |
+| kalshi | 2-4c | 128 | 99 | 77% | 80c | $-73.12 |
 | kalshi | 4-6c | 65 | 47 | 72% | 77c | $-60.33 |
-| kalshi | 6-8c | 29 | 19 | 66% | 74c | $-47.10 |
+| kalshi | 6-8c | 30 | 20 | 67% | 73c | $-38.23 |
 | kalshi | 8-10c | 18 | 11 | 61% | 71c | $-31.51 |
 | kalshi | 10-15c | 10 | 7 | 70% | 68c | $+1.07 |
 | kalshi | 15c+ | 10 | 5 | 50% | 44c | $+10.02 |
-| polymarket | below fair (no discount) | 721 | 590 | 82% | 83c | $-233.93 |
-| polymarket | 0-2c | 346 | 308 | 89% | 88c | $+52.57 |
-| polymarket | 2-4c | 150 | 116 | 77% | 79c | $-79.43 |
+| polymarket | below fair (no discount) | 722 | 590 | 82% | 83c | $-245.69 |
+| polymarket | 0-2c | 347 | 309 | 89% | 88c | $+57.42 |
+| polymarket | 2-4c | 151 | 116 | 77% | 79c | $-91.38 |
 | polymarket | 4-6c | 73 | 54 | 74% | 78c | $-49.02 |
 | polymarket | 6-8c | 33 | 26 | 79% | 73c | $+34.30 |
 | polymarket | 8-10c | 18 | 17 | 94% | 72c | $+64.48 |
-| polymarket | 10-15c | 25 | 18 | 72% | 68c | $+9.56 |
+| polymarket | 10-15c | 26 | 19 | 73% | 68c | $+20.19 |
 | polymarket | 15c+ | 16 | 11 | 69% | 45c | $+77.49 |
 
 ## Head-to-head since Dec 14, 12:55 AM ET: hold to the end vs sell if it doubles (both 3%)
@@ -134,7 +135,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | polymarket | Hold to the end | 42 | 33 | 9 | 0 | $+90.86 |
 | polymarket | Sell if it doubles | 42 | 33 | 9 | 31 | $+83.45 |
 | polymarket | 70%+ only (from Dec 14 7 PM) | 37 | 28 | 9 | 0 | $+42.36 |
-| polymarket | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 34 | 26 | 8 | 0 | $+43.05 |
+| polymarket | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 35 | 26 | 9 | 0 | $+27.05 |
 | polymarket | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 34 | 25 | 9 | 0 | $+10.49 |
 | polymarket | Calibrated formula, 8c (from Dec 17 3 AM) | 30 | 21 | 9 | 0 | $-24.56 |
 | polymarket | Realistic fills: delayed, room 2c, depth-capped (from Dec 17 night) | 5 | 4 | 1 | 0 | $+1.65 |
@@ -144,7 +145,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Buys checked | Still fills a few seconds later | Share |
 |---|---|---|---|
 | kalshi | 58 | 29 | 50% |
-| polymarket | 61 | 32 | 52% |
+| polymarket | 62 | 33 | 53% |
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
