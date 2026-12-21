@@ -1,6 +1,6 @@
 rule,label,trades,wins,losses,early_exits,pnl
-hold,Hold to the end (current),83,65,18,0,182.72
-double,Sell if it doubles,83,65,18,62,160.25
-half,Sell if it halves,83,57,26,24,113.85
-both,Sell if it doubles or halves,83,57,26,79,93.24
-trail,Sell at half of its highest price,83,55,28,26,86.55
+hold,Hold to the end (current),84,65,19,0,165.5
+double,Sell if it doubles,84,65,19,62,143.03
+half,Sell if it halves,84,57,27,25,104.66
+both,Sell if it doubles or halves,84,57,27,80,84.05
+trail,Sell at half of its highest price,84,55,29,27,77.36
