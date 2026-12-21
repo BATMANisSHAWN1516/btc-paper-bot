@@ -9,7 +9,7 @@
 | Venue | Trades | Wins | Win rate | Avg price paid | P&L | Bankroll |
 |---|---|---|---|---|---|---|
 | kalshi | 35 | 28 | 80% | 69¢ (fair said 80¢) | $+97.92 | $597.92 |
-| polymarket | 32 | 26 | 81% | 68¢ (fair said 79¢) | $+91.31 | $591.31 |
+| polymarket | 33 | 27 | 82% | 69¢ (fair said 80¢) | $+95.67 | $595.67 |
 | kalshi-6pct | 35 | 28 | 80% | 69¢ (fair said 80¢) | $+205.32 | $705.32 |
 | kalshi-calib | 30 | 21 | 70% | 70¢ (fair said 77¢) | $-6.44 | $493.56 |
 | kalshi-careful | 25 | 20 | 80% | 72¢ (fair said 82¢) | $+41.15 | $541.15 |
@@ -19,11 +19,11 @@
 | kalshi-safe | 28 | 22 | 79% | 72¢ (fair said 82¢) | $+38.59 | $538.59 |
 | polymarket-6pct | 32 | 26 | 81% | 68¢ (fair said 79¢) | $+194.93 | $694.93 |
 | polymarket-calib | 30 | 21 | 70% | 71¢ (fair said 78¢) | $-24.56 | $475.44 |
-| polymarket-careful | 23 | 18 | 78% | 70¢ (fair said 81¢) | $+34.46 | $534.46 |
-| polymarket-double | 32 | 26 | 81% | 68¢ (fair said 79¢) | $+85.10 | $585.10 |
-| polymarket-mix | 26 | 20 | 77% | 70¢ (fair said 80¢) | $+24.51 | $524.51 |
+| polymarket-careful | 24 | 19 | 79% | 70¢ (fair said 81¢) | $+38.42 | $538.42 |
+| polymarket-double | 33 | 27 | 82% | 69¢ (fair said 80¢) | $+89.22 | $589.22 |
+| polymarket-mix | 27 | 21 | 78% | 71¢ (fair said 81¢) | $+28.27 | $528.27 |
 | polymarket-real | 4 | 3 | 75% | 79¢ (fair said 89¢) | $-7.54 | $492.46 |
-| polymarket-safe | 27 | 21 | 78% | 69¢ (fair said 80¢) | $+41.43 | $541.43 |
+| polymarket-safe | 28 | 22 | 79% | 70¢ (fair said 81¢) | $+45.39 | $545.39 |
 
 Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
@@ -33,6 +33,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Window ends (UTC) | Venue | Side | Min left | Paid | Fair | Result | P&L |
 |---|---|---|---|---|---|---|---|
+| 12-21T00:45 | polymarket | down | 5.93 | 79¢ | 88¢ | WIN | $+4.36 |
 | 12-21T00:30 | polymarket | down | 3.0 | 64¢ | 72¢ | LOSS | $-18.38 |
 | 12-21T00:30 | kalshi | down | 3.54 | 79¢ | 88¢ | LOSS | $-18.44 |
 | 12-20T20:15 | kalshi | up | 5.68 | 76¢ | 84¢ | WIN | $+5.45 |
@@ -57,7 +58,6 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | 12-19T15:30 | polymarket | up | 5.13 | 68¢ | 77¢ | WIN | $+8.22 |
 | 12-19T15:30 | kalshi | up | 5.13 | 68¢ | 80¢ | WIN | $+8.22 |
 | 12-19T15:15 | polymarket | up | 3.76 | 74¢ | 84¢ | WIN | $+5.91 |
-| 12-19T15:15 | kalshi | up | 4.97 | 79¢ | 88¢ | WIN | $+4.56 |
 
 ## Pair idea (both sides under 45¢): seen 0 times
 
@@ -66,10 +66,10 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 339 | 286 | 53 | $-55.87 |
-| kalshi | 1c | 199 | 157 | 42 | $-52.81 |
-| kalshi | 2c | 138 | 102 | 36 | $-79.74 |
-| kalshi | 3c | 99 | 71 | 28 | $-57.35 |
+| kalshi | 0c | 340 | 287 | 53 | $-53.63 |
+| kalshi | 1c | 200 | 158 | 42 | $-50.57 |
+| kalshi | 2c | 139 | 103 | 36 | $-77.50 |
+| kalshi | 3c | 100 | 72 | 28 | $-55.77 |
 | kalshi | 4c | 71 | 51 | 20 | $-6.24 |
 | kalshi | 5c | 55 | 38 | 17 | $-4.47 |
 | kalshi | 6c | 40 | 25 | 15 | $-26.37 |
@@ -77,12 +77,12 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 27 | 18 | 9 | $+23.51 |
 | kalshi | 9c | 21 | 13 | 8 | $+12.66 |
 | kalshi | 10c | 17 | 10 | 7 | $+10.56 |
-| polymarket | 0c | 368 | 315 | 53 | $+69.66 |
-| polymarket | 1c | 226 | 181 | 45 | $+37.64 |
-| polymarket | 2c | 166 | 126 | 40 | $-0.97 |
-| polymarket | 3c | 122 | 93 | 29 | $+67.39 |
-| polymarket | 4c | 89 | 65 | 24 | $+39.86 |
-| polymarket | 5c | 67 | 48 | 19 | $+48.96 |
+| polymarket | 0c | 369 | 316 | 53 | $+72.30 |
+| polymarket | 1c | 227 | 182 | 45 | $+40.28 |
+| polymarket | 2c | 167 | 127 | 40 | $+1.67 |
+| polymarket | 3c | 123 | 94 | 29 | $+70.03 |
+| polymarket | 4c | 90 | 66 | 24 | $+42.50 |
+| polymarket | 5c | 68 | 49 | 19 | $+51.60 |
 | polymarket | 6c | 54 | 41 | 13 | $+112.17 |
 | polymarket | 7c | 48 | 38 | 10 | $+130.31 |
 | polymarket | 8c | 44 | 34 | 10 | $+116.32 |
@@ -94,17 +94,17 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | below fair (no discount) | 574 | 469 | 82% | 83c | $-199.27 |
-| kalshi | 0-2c | 309 | 273 | 88% | 88c | $+8.53 |
-| kalshi | 2-4c | 113 | 88 | 78% | 80c | $-66.28 |
+| kalshi | 0-2c | 310 | 274 | 88% | 88c | $+10.63 |
+| kalshi | 2-4c | 114 | 89 | 78% | 80c | $-64.04 |
 | kalshi | 4-6c | 53 | 39 | 74% | 77c | $-43.65 |
 | kalshi | 6-8c | 26 | 17 | 65% | 73c | $-43.14 |
 | kalshi | 8-10c | 16 | 11 | 69% | 71c | $-7.65 |
 | kalshi | 10-15c | 10 | 7 | 70% | 68c | $+1.07 |
 | kalshi | 15c+ | 9 | 5 | 56% | 41c | $+21.68 |
 | polymarket | below fair (no discount) | 673 | 553 | 82% | 83c | $-187.95 |
-| polymarket | 0-2c | 321 | 287 | 89% | 88c | $+67.48 |
-| polymarket | 2-4c | 131 | 103 | 79% | 79c | $-45.05 |
-| polymarket | 4-6c | 64 | 49 | 77% | 78c | $-18.02 |
+| polymarket | 0-2c | 322 | 288 | 89% | 88c | $+69.06 |
+| polymarket | 2-4c | 132 | 104 | 79% | 79c | $-42.95 |
+| polymarket | 4-6c | 65 | 50 | 77% | 78c | $-15.38 |
 | polymarket | 6-8c | 29 | 23 | 79% | 73c | $+29.12 |
 | polymarket | 8-10c | 18 | 17 | 94% | 72c | $+64.48 |
 | polymarket | 10-15c | 23 | 17 | 74% | 69c | $+14.62 |
@@ -121,11 +121,11 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 31 | 22 | 9 | 0 | $-9.45 |
 | kalshi | Calibrated formula, 8c (from Dec 17 3 AM) | 30 | 21 | 9 | 0 | $-6.44 |
 | kalshi | Realistic fills: delayed, room 2c, depth-capped (from Dec 17 night) | 7 | 4 | 3 | 0 | $-27.84 |
-| polymarket | Hold to the end | 32 | 26 | 6 | 0 | $+91.31 |
-| polymarket | Sell if it doubles | 32 | 26 | 6 | 24 | $+85.10 |
-| polymarket | 70%+ only (from Dec 14 7 PM) | 27 | 21 | 6 | 0 | $+41.43 |
-| polymarket | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 23 | 18 | 5 | 0 | $+34.46 |
-| polymarket | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 26 | 20 | 6 | 0 | $+24.51 |
+| polymarket | Hold to the end | 33 | 27 | 6 | 0 | $+95.67 |
+| polymarket | Sell if it doubles | 33 | 27 | 6 | 25 | $+89.22 |
+| polymarket | 70%+ only (from Dec 14 7 PM) | 28 | 22 | 6 | 0 | $+45.39 |
+| polymarket | Careful: 70%+, skip choppy, cool-off (from Dec 15) | 24 | 19 | 5 | 0 | $+38.42 |
+| polymarket | Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM) | 27 | 21 | 6 | 0 | $+28.27 |
 | polymarket | Calibrated formula, 8c (from Dec 17 3 AM) | 30 | 21 | 9 | 0 | $-24.56 |
 | polymarket | Realistic fills: delayed, room 2c, depth-capped (from Dec 17 night) | 4 | 3 | 1 | 0 | $-7.54 |
 
@@ -134,7 +134,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Buys checked | Still fills a few seconds later | Share |
 |---|---|---|---|
 | kalshi | 51 | 25 | 49% |
-| polymarket | 45 | 24 | 53% |
+| polymarket | 46 | 25 | 54% |
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
