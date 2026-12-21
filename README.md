@@ -77,7 +77,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 384 | 319 | 65 | $-112.58 |
+| kalshi | 0c | 385 | 320 | 65 | $-112.38 |
 | kalshi | 1c | 232 | 180 | 52 | $-90.25 |
 | kalshi | 2c | 163 | 118 | 45 | $-127.27 |
 | kalshi | 3c | 121 | 85 | 36 | $-103.95 |
@@ -88,7 +88,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 30 | 18 | 12 | $-11.95 |
 | kalshi | 9c | 24 | 13 | 11 | $-22.80 |
 | kalshi | 10c | 19 | 10 | 9 | $-13.13 |
-| polymarket | 0c | 411 | 347 | 64 | $+19.99 |
+| polymarket | 0c | 412 | 348 | 64 | $+20.02 |
 | polymarket | 1c | 260 | 205 | 55 | $-0.55 |
 | polymarket | 2c | 196 | 147 | 49 | $-35.14 |
 | polymarket | 3c | 147 | 109 | 38 | $+16.17 |
@@ -104,16 +104,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 647 | 525 | 81% | 83c | $-243.49 |
-| kalshi | 0-2c | 350 | 306 | 87% | 88c | $-21.82 |
+| kalshi | below fair (no discount) | 648 | 526 | 81% | 83c | $-243.38 |
+| kalshi | 0-2c | 351 | 307 | 87% | 88c | $-21.61 |
 | kalshi | 2-4c | 134 | 102 | 76% | 80c | $-100.81 |
 | kalshi | 4-6c | 68 | 48 | 71% | 77c | $-81.92 |
 | kalshi | 6-8c | 32 | 21 | 66% | 73c | $-48.43 |
 | kalshi | 8-10c | 19 | 11 | 58% | 71c | $-43.11 |
 | kalshi | 10-15c | 11 | 7 | 64% | 69c | $-10.96 |
 | kalshi | 15c+ | 10 | 5 | 50% | 44c | $+10.02 |
-| polymarket | below fair (no discount) | 746 | 609 | 82% | 83c | $-236.89 |
-| polymarket | 0-2c | 358 | 316 | 88% | 87c | $+24.99 |
+| polymarket | below fair (no discount) | 747 | 610 | 82% | 83c | $-236.73 |
+| polymarket | 0-2c | 359 | 317 | 88% | 87c | $+25.03 |
 | polymarket | 2-4c | 156 | 120 | 77% | 79c | $-93.04 |
 | polymarket | 4-6c | 80 | 59 | 74% | 78c | $-54.79 |
 | polymarket | 6-8c | 35 | 27 | 77% | 73c | $+24.15 |
