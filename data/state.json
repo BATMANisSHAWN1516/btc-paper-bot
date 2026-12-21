@@ -17,7 +17,7 @@
   "kalshi-calib": 493.56,
   "polymarket-calib": 475.44,
   "kalshi-real": 475.9,
-  "polymarket-real": 501.65
+  "polymarket-real": 504.53
  },
  "pending": [],
  "done_windows": [
@@ -1828,18 +1828,9 @@
   "polymarket-real|polymarket|btc-updown-15m-1797861600",
   "kalshi-real|kalshi|KXBTC15M-26DEC210930-30",
   "polymarket-real|polymarket|btc-updown-15m-1797862500",
-  "polymarket-real|polymarket|btc-updown-15m-1797863400"
+  "polymarket-real|polymarket|btc-updown-15m-1797863400",
+  "kalshi-real|kalshi|KXBTC15M-26DEC210945-45"
  ],
  "delay": [],
- "real_wait": [
-  {
-   "venue": "polymarket",
-   "market": "btc-updown-15m-1797863400",
-   "side": "down",
-   "price": 0.83,
-   "close": "2026-12-21T14:45:00Z",
-   "utc": "2026-12-21T14:39:05Z",
-   "due": 1797863946.0834546
-  }
- ]
+ "real_wait": []
 }
