@@ -77,48 +77,48 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 376 | 315 | 61 | $-77.19 |
-| kalshi | 1c | 226 | 176 | 50 | $-78.50 |
-| kalshi | 2c | 159 | 116 | 43 | $-108.26 |
-| kalshi | 3c | 118 | 84 | 34 | $-83.00 |
-| kalshi | 4c | 86 | 61 | 25 | $-24.03 |
-| kalshi | 5c | 67 | 46 | 21 | $-22.40 |
-| kalshi | 6c | 46 | 29 | 17 | $-31.59 |
-| kalshi | 7c | 37 | 24 | 13 | $-6.79 |
-| kalshi | 8c | 29 | 18 | 11 | $-0.35 |
-| kalshi | 9c | 23 | 13 | 10 | $-11.20 |
-| kalshi | 10c | 18 | 10 | 8 | $-1.10 |
-| polymarket | 0c | 403 | 342 | 61 | $+41.75 |
-| polymarket | 1c | 252 | 200 | 52 | $+20.99 |
-| polymarket | 2c | 191 | 144 | 47 | $-20.48 |
-| polymarket | 3c | 142 | 106 | 36 | $+30.82 |
-| polymarket | 4c | 104 | 76 | 28 | $+45.00 |
-| polymarket | 5c | 78 | 56 | 22 | $+54.92 |
-| polymarket | 6c | 61 | 47 | 14 | $+137.04 |
-| polymarket | 7c | 52 | 41 | 11 | $+140.21 |
-| polymarket | 8c | 47 | 36 | 11 | $+121.89 |
-| polymarket | 9c | 41 | 30 | 11 | $+86.91 |
-| polymarket | 10c | 37 | 26 | 11 | $+73.80 |
+| kalshi | 0c | 377 | 315 | 62 | $-89.36 |
+| kalshi | 1c | 227 | 176 | 51 | $-90.67 |
+| kalshi | 2c | 160 | 116 | 44 | $-120.43 |
+| kalshi | 3c | 119 | 84 | 35 | $-95.17 |
+| kalshi | 4c | 87 | 61 | 26 | $-36.20 |
+| kalshi | 5c | 68 | 46 | 22 | $-34.57 |
+| kalshi | 6c | 47 | 29 | 18 | $-43.76 |
+| kalshi | 7c | 38 | 24 | 14 | $-18.39 |
+| kalshi | 8c | 30 | 18 | 12 | $-11.95 |
+| kalshi | 9c | 24 | 13 | 11 | $-22.80 |
+| kalshi | 10c | 19 | 10 | 9 | $-13.13 |
+| polymarket | 0c | 404 | 342 | 62 | $+29.64 |
+| polymarket | 1c | 253 | 200 | 53 | $+8.88 |
+| polymarket | 2c | 192 | 144 | 48 | $-32.60 |
+| polymarket | 3c | 143 | 106 | 37 | $+18.71 |
+| polymarket | 4c | 105 | 76 | 29 | $+32.88 |
+| polymarket | 5c | 79 | 56 | 23 | $+42.80 |
+| polymarket | 6c | 62 | 47 | 15 | $+124.92 |
+| polymarket | 7c | 53 | 41 | 12 | $+128.47 |
+| polymarket | 8c | 48 | 36 | 12 | $+110.15 |
+| polymarket | 9c | 42 | 30 | 12 | $+75.14 |
+| polymarket | 10c | 38 | 26 | 12 | $+62.03 |
 
 ## Does a bigger discount win more? ($12 per trade, one per window per bucket)
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 630 | 512 | 81% | 83c | $-238.99 |
-| kalshi | 0-2c | 342 | 302 | 88% | 88c | $+13.42 |
-| kalshi | 2-4c | 130 | 100 | 77% | 80c | $-82.44 |
-| kalshi | 4-6c | 66 | 48 | 73% | 77c | $-58.75 |
-| kalshi | 6-8c | 31 | 21 | 68% | 74c | $-36.26 |
-| kalshi | 8-10c | 18 | 11 | 61% | 71c | $-31.51 |
-| kalshi | 10-15c | 10 | 7 | 70% | 68c | $+1.07 |
+| kalshi | below fair (no discount) | 631 | 512 | 81% | 83c | $-250.85 |
+| kalshi | 0-2c | 343 | 302 | 88% | 88c | $+1.64 |
+| kalshi | 2-4c | 131 | 100 | 76% | 80c | $-93.97 |
+| kalshi | 4-6c | 67 | 48 | 72% | 77c | $-70.17 |
+| kalshi | 6-8c | 32 | 21 | 66% | 73c | $-48.43 |
+| kalshi | 8-10c | 19 | 11 | 58% | 71c | $-43.11 |
+| kalshi | 10-15c | 11 | 7 | 64% | 69c | $-10.96 |
 | kalshi | 15c+ | 10 | 5 | 50% | 44c | $+10.02 |
-| polymarket | below fair (no discount) | 730 | 597 | 82% | 83c | $-229.48 |
-| polymarket | 0-2c | 350 | 311 | 89% | 88c | $+45.54 |
-| polymarket | 2-4c | 152 | 117 | 77% | 79c | $-90.94 |
-| polymarket | 4-6c | 75 | 56 | 75% | 78c | $-40.79 |
-| polymarket | 6-8c | 34 | 27 | 79% | 73c | $+36.27 |
-| polymarket | 8-10c | 18 | 17 | 94% | 72c | $+64.48 |
-| polymarket | 10-15c | 26 | 19 | 73% | 68c | $+20.19 |
+| polymarket | below fair (no discount) | 731 | 597 | 82% | 83c | $-241.45 |
+| polymarket | 0-2c | 351 | 311 | 89% | 88c | $+33.76 |
+| polymarket | 2-4c | 153 | 117 | 76% | 79c | $-102.38 |
+| polymarket | 4-6c | 76 | 56 | 74% | 78c | $-52.34 |
+| polymarket | 6-8c | 35 | 27 | 77% | 73c | $+24.15 |
+| polymarket | 8-10c | 19 | 17 | 89% | 72c | $+52.74 |
+| polymarket | 10-15c | 27 | 19 | 70% | 68c | $+8.42 |
 | polymarket | 15c+ | 16 | 11 | 69% | 45c | $+77.49 |
 
 ## Head-to-head since Dec 14, 12:55 AM ET: hold to the end vs sell if it doubles (both 3%)
