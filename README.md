@@ -77,7 +77,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 406 | 338 | 68 | $-120.17 |
+| kalshi | 0c | 407 | 339 | 68 | $-120.12 |
 | kalshi | 1c | 247 | 192 | 55 | $-105.40 |
 | kalshi | 2c | 171 | 124 | 47 | $-131.58 |
 | kalshi | 3c | 127 | 89 | 38 | $-113.38 |
@@ -88,7 +88,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 31 | 18 | 13 | $-23.69 |
 | kalshi | 9c | 25 | 13 | 12 | $-34.54 |
 | kalshi | 10c | 20 | 10 | 10 | $-25.35 |
-| polymarket | 0c | 428 | 362 | 66 | $+14.69 |
+| polymarket | 0c | 429 | 363 | 66 | $+14.70 |
 | polymarket | 1c | 269 | 213 | 56 | $+4.19 |
 | polymarket | 2c | 202 | 152 | 50 | $-30.86 |
 | polymarket | 3c | 152 | 113 | 39 | $+18.43 |
@@ -104,16 +104,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 680 | 554 | 81% | 83c | $-232.67 |
-| kalshi | 0-2c | 371 | 325 | 88% | 88c | $-19.00 |
+| kalshi | below fair (no discount) | 681 | 555 | 82% | 83c | $-232.02 |
+| kalshi | 0-2c | 372 | 326 | 88% | 88c | $-18.95 |
 | kalshi | 2-4c | 141 | 107 | 76% | 80c | $-111.12 |
 | kalshi | 4-6c | 71 | 51 | 72% | 77c | $-74.12 |
 | kalshi | 6-8c | 35 | 23 | 66% | 74c | $-52.29 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 12 | 7 | 58% | 69c | $-23.18 |
 | kalshi | 15c+ | 11 | 5 | 45% | 46c | $-1.73 |
-| polymarket | below fair (no discount) | 780 | 639 | 82% | 83c | $-220.60 |
-| polymarket | 0-2c | 373 | 330 | 88% | 88c | $+27.78 |
+| polymarket | below fair (no discount) | 781 | 640 | 82% | 83c | $-219.97 |
+| polymarket | 0-2c | 374 | 331 | 88% | 88c | $+27.80 |
 | polymarket | 2-4c | 162 | 125 | 77% | 80c | $-90.63 |
 | polymarket | 4-6c | 82 | 61 | 74% | 78c | $-52.52 |
 | polymarket | 6-8c | 38 | 29 | 76% | 73c | $+22.23 |
