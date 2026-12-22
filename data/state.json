@@ -19,7 +19,50 @@
   "kalshi-real": 475.9,
   "polymarket-real": 504.53
  },
- "pending": [],
+ "pending": [
+  {
+   "venue": "polymarket",
+   "book": "polymarket-real",
+   "window_close_utc": "2026-12-22T00:45:00Z",
+   "market": "btc-updown-15m-1797899400",
+   "entered_utc": "2026-12-22T00:39:01Z",
+   "side": "down",
+   "minutes_left": 5.98,
+   "btc_price": 44954.3,
+   "strike": 45023.76575575674,
+   "cushion": 69.47,
+   "sigma": 23.45,
+   "fair": 0.8871,
+   "price": 0.79,
+   "edge": 0.0971,
+   "contracts": 19,
+   "cost": 15.01,
+   "fee": 0.23,
+   "status": "open",
+   "rules": "v2.16 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  },
+  {
+   "venue": "kalshi",
+   "book": "kalshi-real",
+   "window_close_utc": "2026-12-22T00:45:00Z",
+   "market": "KXBTC15M-26DEC211945-45",
+   "entered_utc": "2026-12-22T00:39:02Z",
+   "side": "down",
+   "minutes_left": 5.97,
+   "btc_price": 44954.31,
+   "strike": 45017.71,
+   "cushion": 63.4,
+   "sigma": 23.45,
+   "fair": 0.8658,
+   "price": 0.77,
+   "edge": 0.0958,
+   "contracts": 18,
+   "cost": 13.86,
+   "fee": 0.23,
+   "status": "open",
+   "rules": "v2.16 (avg 0s, cap 0.25, challenge sell-at-half-of-peak False)"
+  }
+ ],
  "done_windows": [
   "kalshi|KXBTC15M-26DEC130000-00",
   "kalshi|KXBTC15M-26DEC130115-15",
@@ -1927,7 +1970,9 @@
   "kalshi-real|kalshi|KXBTC15M-26DEC211545-45",
   "polymarket-real|polymarket|btc-updown-15m-1797885000",
   "kalshi-real|kalshi|KXBTC15M-26DEC211800-00",
-  "polymarket-real|polymarket|btc-updown-15m-1797893100"
+  "polymarket-real|polymarket|btc-updown-15m-1797893100",
+  "polymarket-real|polymarket|btc-updown-15m-1797899400",
+  "kalshi-real|kalshi|KXBTC15M-26DEC211945-45"
  ],
  "delay": [],
  "real_wait": []
