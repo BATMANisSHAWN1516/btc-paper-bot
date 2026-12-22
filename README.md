@@ -1,15 +1,7 @@
 # BTC 15-minute paper-trading bot
 > **PAUSED: polymarket-careful** since 2026-12-21T14:30:33Z (last 30 trades won 70%, needed 72% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: polymarket-safe** since 2026-12-21T11:35:01Z (last 30 trades won 70%, needed 71% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: kalshi-careful** since 2026-12-21T11:30:21Z (last 30 trades won 73%, needed 74% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: kalshi-double** since 2026-12-21T11:30:21Z (last 30 trades won 70%, needed 73% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: kalshi-6pct** since 2026-12-21T11:30:21Z (last 30 trades won 70%, needed 74% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: kalshi** since 2026-12-21T11:30:21Z (last 30 trades won 70%, needed 73% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: polymarket** since 2026-12-21T08:46:38Z (last 30 trades won 70%, needed 70% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: polymarket-double** since 2026-12-21T08:42:37Z (last 30 trades won 70%, needed 70% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: polymarket-mix** since 2026-12-21T07:46:07Z (last 30 trades won 70%, needed 71% to break even). Logging only, no new buys until turned back on.
-> **PAUSED: polymarket-6pct** since 2026-12-21T07:46:07Z (down 26% from its high of $803.33). Logging only, no new buys until turned back on.
-> **PAUSED: kalshi-safe** since 2026-12-21T07:45:23Z (last 30 trades won 73%, needed 73% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: polymarket-calib** since 2026-12-20T11:17:32Z (last 30 trades won 70%, needed 72% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: kalshi-calib** since 2026-12-20T10:15:22Z (last 30 trades won 70%, needed 71% to break even). Logging only, no new buys until turned back on.
 > **PAUSED: kalshi-mix** since 2026-12-20T05:00:22Z (last 30 trades won 70%, needed 72% to break even). Logging only, no new buys until turned back on.
@@ -77,7 +69,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 412 | 344 | 68 | $-113.73 |
+| kalshi | 0c | 413 | 345 | 68 | $-113.69 |
 | kalshi | 1c | 251 | 196 | 55 | $-99.11 |
 | kalshi | 2c | 174 | 127 | 47 | $-129.66 |
 | kalshi | 3c | 128 | 90 | 38 | $-112.67 |
@@ -88,7 +80,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 31 | 18 | 13 | $-23.69 |
 | kalshi | 9c | 25 | 13 | 12 | $-34.54 |
 | kalshi | 10c | 20 | 10 | 10 | $-25.35 |
-| polymarket | 0c | 434 | 367 | 67 | $+4.97 |
+| polymarket | 0c | 435 | 368 | 67 | $+5.00 |
 | polymarket | 1c | 273 | 217 | 56 | $+9.94 |
 | polymarket | 2c | 206 | 156 | 50 | $-27.17 |
 | polymarket | 3c | 154 | 115 | 39 | $+20.19 |
@@ -104,16 +96,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 691 | 564 | 82% | 83c | $-224.18 |
-| kalshi | 0-2c | 377 | 331 | 88% | 88c | $-12.56 |
+| kalshi | below fair (no discount) | 692 | 565 | 82% | 83c | $-224.15 |
+| kalshi | 0-2c | 378 | 332 | 88% | 88c | $-12.52 |
 | kalshi | 2-4c | 144 | 110 | 76% | 80c | $-109.19 |
 | kalshi | 4-6c | 72 | 52 | 72% | 78c | $-73.08 |
 | kalshi | 6-8c | 36 | 24 | 67% | 74c | $-50.83 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 12 | 7 | 58% | 69c | $-23.18 |
 | kalshi | 15c+ | 11 | 5 | 45% | 46c | $-1.73 |
-| polymarket | below fair (no discount) | 791 | 649 | 82% | 83c | $-209.66 |
-| polymarket | 0-2c | 379 | 335 | 88% | 88c | $+17.61 |
+| polymarket | below fair (no discount) | 792 | 650 | 82% | 83c | $-209.65 |
+| polymarket | 0-2c | 380 | 336 | 88% | 88c | $+17.65 |
 | polymarket | 2-4c | 166 | 129 | 78% | 80c | $-86.94 |
 | polymarket | 4-6c | 83 | 62 | 75% | 78c | $-51.31 |
 | polymarket | 6-8c | 38 | 29 | 76% | 73c | $+22.23 |
