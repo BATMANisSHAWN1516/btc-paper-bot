@@ -95,3 +95,5 @@ kalshi,KXBTC15M-26DEC221015-15,2026-12-22T15:15:00Z,up,0.7,WIN,0.998,0.076,held,
 kalshi,KXBTC15M-26DEC221030-30,2026-12-22T15:30:00Z,down,0.75,WIN,0.999,0.77,held,5.21,sold 99c,5.07,held,5.21,sold 99c,5.07,held,5.21
 polymarket,btc-updown-15m-1797952500,2026-12-22T15:30:00Z,down,0.77,WIN,0.999,0.78,held,5.0,sold 100c,4.92,held,5.0,sold 100c,4.92,held,5.0
 polymarket,btc-updown-15m-1797954300,2026-12-22T16:00:00Z,down,0.674,LOSS,0.976,0.001,held,-17.92,held,-17.92,sold 20c,-13.05,sold 20c,-13.05,sold 34c,-9.4
+kalshi,KXBTC15M-26DEC221300-00,2026-12-22T18:00:00Z,down,0.62,WIN,0.999,0.48,held,9.81,sold 100c,9.69,held,9.81,sold 100c,9.69,held,9.81
+polymarket,btc-updown-15m-1797961500,2026-12-22T18:00:00Z,down,0.61,WIN,0.999,0.42,held,10.45,sold 99c,10.15,held,10.45,sold 99c,10.15,held,10.45
