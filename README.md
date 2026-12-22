@@ -69,7 +69,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 434 | 362 | 72 | $-124.71 |
+| kalshi | 0c | 435 | 363 | 72 | $-124.66 |
 | kalshi | 1c | 267 | 208 | 59 | $-115.42 |
 | kalshi | 2c | 185 | 135 | 50 | $-144.12 |
 | kalshi | 3c | 135 | 95 | 40 | $-119.69 |
@@ -80,7 +80,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 33 | 19 | 14 | $-30.75 |
 | kalshi | 9c | 27 | 14 | 13 | $-41.60 |
 | kalshi | 10c | 22 | 11 | 11 | $-32.41 |
-| polymarket | 0c | 456 | 384 | 72 | $-11.56 |
+| polymarket | 0c | 457 | 385 | 72 | $-11.55 |
 | polymarket | 1c | 288 | 229 | 59 | $+4.45 |
 | polymarket | 2c | 215 | 163 | 52 | $-28.43 |
 | polymarket | 3c | 159 | 119 | 40 | $+27.78 |
@@ -96,16 +96,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 723 | 592 | 82% | 83c | $-191.72 |
-| kalshi | 0-2c | 395 | 348 | 88% | 88c | $+6.48 |
+| kalshi | below fair (no discount) | 724 | 593 | 82% | 83c | $-190.59 |
+| kalshi | 0-2c | 396 | 349 | 88% | 88c | $+6.53 |
 | kalshi | 2-4c | 154 | 117 | 76% | 80c | $-129.04 |
 | kalshi | 4-6c | 76 | 55 | 72% | 77c | $-75.60 |
 | kalshi | 6-8c | 37 | 24 | 65% | 74c | $-62.86 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 11 | 5 | 45% | 46c | $-1.73 |
-| polymarket | below fair (no discount) | 823 | 675 | 82% | 83c | $-212.54 |
-| polymarket | 0-2c | 398 | 351 | 88% | 87c | $+18.44 |
+| polymarket | below fair (no discount) | 824 | 676 | 82% | 83c | $-211.57 |
+| polymarket | 0-2c | 399 | 352 | 88% | 87c | $+18.45 |
 | polymarket | 2-4c | 172 | 134 | 78% | 80c | $-85.49 |
 | polymarket | 4-6c | 87 | 65 | 75% | 78c | $-51.38 |
 | polymarket | 6-8c | 39 | 29 | 74% | 73c | $+10.20 |
