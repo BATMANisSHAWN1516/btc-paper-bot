@@ -4,6 +4,20 @@ Every rule change is listed here with how to undo it. Each trade in
 `data/trades.csv` has a `rules` column saying which version made it, so
 results before and after a change can be compared.
 
+## v2.17 - 2026-12-22, 4:45 AM ET - main accounts keep trading on paper
+
+**Why:** Shawn chose "Main accounts back on" on Dec 22. The safety rule had
+paused every account, which stopped the main test from collecting data.
+
+**What changed:** new `pause_exempt` list: 3% (`kalshi`, `polymarket`), 6%,
+70%+ (`-safe`) and Double. These are removed from "paused" at startup and are
+never paused again. When the rule would fire, the bot logs a WARNING and saves
+it in `pause_warn` in state.json instead. Careful, Mix and Calib stay paused.
+Real and the challenges are unchanged. The rule stays fully on for real money.
+
+**How to undo:** set `"pause_exempt": []` and restart. The rule will pause the
+accounts again on its next check if they still fail it.
+
 ## v2.4 - 2026-12-13, 8:00 AM ET - challenge sells at half of its HIGHEST price
 
 **Why:** the 7:15 AM trade was bought at 15c, rose to 85c, then slid to 4c.

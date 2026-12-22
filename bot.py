@@ -71,6 +71,8 @@ CFG = {
     # v2.7 safety switch: pause an account (until Shawn + Claude turn it back on) if it falls
     # 25% below its highest balance, or its last 30 trades won less often than they cost.
     "pause_drawdown": 0.25, "pause_lookback": 30,
+    # v2.17: on paper these keep trading even when the safety rule fires; the rule still logs a warning for them.
+    "pause_exempt": ["kalshi", "polymarket", "kalshi-6pct", "polymarket-6pct", "kalshi-safe", "polymarket-safe", "kalshi-double", "polymarket-double"],
     "session_stop": -0.10,
     "pair_each_under": 0.45,
     "poll_seconds": 10,
@@ -414,7 +416,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.16 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.17 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -561,7 +563,10 @@ def guard(st):
         mine = [r for r in rows if r.get("book") == acct and r.get("result") in ("WIN", "LOSS")]
         hist = [float(r["bankroll_after"]) for r in mine if r.get("bankroll_after")]
         peak[acct] = round(max([peak.get(acct, CFG["start_bankroll"]), bal] + hist), 2)
-        if acct in paused:
+        exempt = acct in CFG.get("pause_exempt", [])
+        if exempt:
+            paused.pop(acct, None)
+        elif acct in paused:
             continue
         why = None
         if bal < peak[acct] * (1 - CFG["pause_drawdown"]):
@@ -572,7 +577,14 @@ def guard(st):
             be = sum(float(r["price"]) + float(r["fee"]) / max(1, int(r["contracts"])) for r in last) / len(last)
             if wr < be:
                 why = f"last {len(last)} trades won {wr*100:.0f}%, needed {be*100:.0f}% to break even"
-        if why:
+        if why and exempt:
+            warn = st.setdefault("pause_warn", {})
+            if warn.get(acct, {}).get("why") != why:
+                log(f"WARNING {acct}: {why}. Exempt from pausing on paper (v2.17), still buying.")
+            warn[acct] = {"at": iso(now()), "why": why, "bankroll": bal}
+        elif exempt:
+            st.setdefault("pause_warn", {}).pop(acct, None)
+        elif why:
             paused[acct] = {"at": iso(now()), "why": why, "bankroll": bal}
             log(f"PAUSED {acct}: {why}. No new buys until turned back on.")
 
