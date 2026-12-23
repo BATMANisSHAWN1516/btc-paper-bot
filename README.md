@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 478 | 402 | 76 | $-113.05 |
+| kalshi | 0c | 479 | 403 | 76 | $-113.00 |
 | kalshi | 1c | 294 | 232 | 62 | $-102.50 |
 | kalshi | 2c | 201 | 150 | 51 | $-112.41 |
 | kalshi | 3c | 146 | 105 | 41 | $-95.02 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 34 | 20 | 14 | $-24.92 |
 | kalshi | 9c | 28 | 15 | 13 | $-35.77 |
 | kalshi | 10c | 23 | 12 | 11 | $-26.58 |
-| polymarket | 0c | 502 | 426 | 76 | $+14.17 |
+| polymarket | 0c | 503 | 427 | 76 | $+14.22 |
 | polymarket | 1c | 317 | 254 | 63 | $+12.52 |
 | polymarket | 2c | 233 | 178 | 55 | $-25.22 |
 | polymarket | 3c | 171 | 130 | 41 | $+48.52 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 788 | 650 | 82% | 83c | $-158.58 |
-| kalshi | 0-2c | 437 | 386 | 88% | 88c | $+3.48 |
+| kalshi | below fair (no discount) | 789 | 651 | 83% | 83c | $-156.21 |
+| kalshi | 0-2c | 438 | 387 | 88% | 88c | $+3.53 |
 | kalshi | 2-4c | 166 | 129 | 78% | 80c | $-106.89 |
 | kalshi | 4-6c | 81 | 59 | 73% | 77c | $-68.61 |
 | kalshi | 6-8c | 40 | 27 | 68% | 75c | $-56.39 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 12 | 6 | 50% | 48c | $+4.10 |
-| polymarket | below fair (no discount) | 890 | 736 | 83% | 83c | $-160.96 |
-| polymarket | 0-2c | 440 | 389 | 88% | 88c | $+24.63 |
+| polymarket | below fair (no discount) | 891 | 737 | 83% | 83c | $-158.46 |
+| polymarket | 0-2c | 441 | 390 | 88% | 88c | $+24.68 |
 | polymarket | 2-4c | 185 | 145 | 78% | 80c | $-88.99 |
 | polymarket | 4-6c | 93 | 71 | 76% | 78c | $-29.68 |
 | polymarket | 6-8c | 41 | 30 | 73% | 73c | $+3.55 |
