@@ -71,20 +71,20 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 499 | 420 | 79 | $-124.78 |
-| kalshi | 1c | 307 | 242 | 65 | $-117.62 |
-| kalshi | 2c | 213 | 159 | 54 | $-128.00 |
-| kalshi | 3c | 153 | 110 | 43 | $-106.29 |
-| kalshi | 4c | 112 | 80 | 32 | $-35.11 |
+| kalshi | 0c | 500 | 420 | 80 | $-136.38 |
+| kalshi | 1c | 308 | 242 | 66 | $-129.22 |
+| kalshi | 2c | 214 | 159 | 55 | $-139.60 |
+| kalshi | 3c | 154 | 110 | 44 | $-117.89 |
+| kalshi | 4c | 113 | 80 | 33 | $-46.71 |
 | kalshi | 5c | 84 | 58 | 26 | $-33.05 |
 | kalshi | 6c | 59 | 38 | 21 | $-47.11 |
 | kalshi | 7c | 46 | 29 | 17 | $-33.64 |
 | kalshi | 8c | 36 | 21 | 15 | $-30.91 |
 | kalshi | 9c | 30 | 16 | 14 | $-41.76 |
 | kalshi | 10c | 25 | 13 | 12 | $-32.57 |
-| polymarket | 0c | 526 | 447 | 79 | $+25.22 |
-| polymarket | 1c | 331 | 267 | 64 | $+32.63 |
-| polymarket | 2c | 244 | 188 | 56 | $-7.37 |
+| polymarket | 0c | 527 | 447 | 80 | $+13.47 |
+| polymarket | 1c | 332 | 267 | 65 | $+20.88 |
+| polymarket | 2c | 245 | 188 | 57 | $-19.12 |
 | polymarket | 3c | 181 | 139 | 42 | $+63.63 |
 | polymarket | 4c | 134 | 100 | 34 | $+63.46 |
 | polymarket | 5c | 96 | 69 | 27 | $+45.18 |
@@ -98,17 +98,17 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 820 | 674 | 82% | 83c | $-196.20 |
-| kalshi | 0-2c | 454 | 402 | 89% | 88c | $+5.82 |
-| kalshi | 2-4c | 176 | 137 | 78% | 81c | $-116.73 |
-| kalshi | 4-6c | 85 | 61 | 72% | 77c | $-85.00 |
+| kalshi | below fair (no discount) | 821 | 674 | 82% | 83c | $-208.02 |
+| kalshi | 0-2c | 455 | 402 | 88% | 88c | $-5.78 |
+| kalshi | 2-4c | 177 | 137 | 77% | 80c | $-128.72 |
+| kalshi | 4-6c | 86 | 61 | 71% | 77c | $-96.60 |
 | kalshi | 6-8c | 41 | 27 | 66% | 75c | $-68.45 |
 | kalshi | 8-10c | 21 | 11 | 52% | 71c | $-67.14 |
 | kalshi | 10-15c | 15 | 8 | 53% | 69c | $-42.06 |
 | kalshi | 15c+ | 13 | 7 | 54% | 49c | $+9.93 |
-| polymarket | below fair (no discount) | 923 | 762 | 83% | 83c | $-176.78 |
-| polymarket | 0-2c | 462 | 409 | 89% | 88c | $+38.42 |
-| polymarket | 2-4c | 192 | 151 | 79% | 80c | $-91.84 |
+| polymarket | below fair (no discount) | 924 | 762 | 82% | 83c | $-188.52 |
+| polymarket | 0-2c | 463 | 409 | 88% | 87c | $+26.36 |
+| polymarket | 2-4c | 193 | 151 | 78% | 80c | $-103.59 |
 | polymarket | 4-6c | 98 | 75 | 77% | 78c | $-24.18 |
 | polymarket | 6-8c | 44 | 32 | 73% | 73c | $-0.85 |
 | polymarket | 8-10c | 21 | 17 | 81% | 72c | $+29.39 |
