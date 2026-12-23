@@ -61,6 +61,12 @@ CFG = {
     # v2.18: fetch BTC, Kalshi and Polymarket at the same time instead of one after another, and only
     # read order books for markets closing within 15 min, so each price check is fresher. Undo: False.
     "parallel_fetch": True, "list_cache_s": 20,
+    # v2.18b: one-time repair. The 8:16 AM Dec 23 run started from a 2-hour-old copy of the results (a queued
+    # backup run), so the 2:25 AM win was dropped from every balance that took it. Added back once at startup.
+    "adjust_once": {"id": "2026-12-23 stale-start fix", "add": {
+        "kalshi": 4.36, "kalshi-6pct": 8.73, "kalshi-safe": 4.15, "kalshi-double": 4.17, "kalshi-fast": 4.13,
+        "kalshi-challenge": 2.49, "polymarket": 4.99, "polymarket-6pct": 9.54, "polymarket-safe": 4.77,
+        "polymarket-double": 4.54, "polymarket-fast": 4.31, "polymarket-challenge": 2.72}},
     # v2.14: "-calib" = 3% hold account that adds the 90-day calibration gap to the formula's chance
     # before applying the usual 8c rule (the formula underrated the leader by 3-5c in the 50-90% range).
     "calib_adj": [(0.6, 0.047), (0.7, 0.044), (0.8, 0.036), (0.9, 0.032), (1.01, 0.0)],
@@ -723,6 +729,13 @@ def run(minutes):
     ticks = []
     crosses = {}      # v2.11: market key -> [last side, number of times BTC crossed the start price]
     last_snap = {}
+    adj = CFG.get("adjust_once") or {}
+    if adj.get("id") and st.get("adjust_done") != adj["id"]:
+        for a, amt in adj.get("add", {}).items():
+            if a in st["bankroll"]:
+                st["bankroll"][a] = round(st["bankroll"][a] + amt, 2)
+        st["adjust_done"] = adj["id"]
+        log(f"ADJUST once ({adj['id']}): {adj.get('add')}")
     sess = {"started": iso(now()), "start_bankroll": dict(st["bankroll"]), "stopped": {}}
     st["sessions"].append(sess)
     end = time.time() + minutes * 60

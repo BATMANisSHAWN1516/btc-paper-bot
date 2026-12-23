@@ -20,6 +20,10 @@ jobs:
     timeout-minutes: 358
     steps:
       - uses: actions/checkout@v4
+      # A queued run checks out the code and results from when it was queued, which can be hours old.
+      # Always start from the latest saved results instead (Dec 23 fix).
+      - name: Use the latest results
+        run: git fetch -q origin main && git reset -q --hard origin/main && git log -1 --format='%h %ci %s'
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"

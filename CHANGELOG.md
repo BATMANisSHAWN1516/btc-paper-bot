@@ -222,3 +222,18 @@ price ran away went 42-18, and the ones it did fill went 10-7.
 **How to undo:** remove `"-fast"` from `accounts` to drop the account. Set
 `"parallel_fetch": False` to go back to one-at-a-time reads.
 
+## v2.18b - 2026-12-23, 6:10 AM ET - fix stale start after a queued run
+
+**Why:** the backup schedule run was queued at 1:17 AM and only started at
+3:16 AM, after the previous run ended. GitHub gave it the 1:17 AM copy of the
+results, so the 2:25 AM win (both venues) was dropped from the balances.
+trades.csv still has the trade.
+
+**What changed:** the workflow now always resets to the latest saved results
+before starting. A one-time `adjust_once` adds the dropped win back to each
+account that took it (3%, 6%, 70%+, Double, Fast and the challenges). It is
+applied once at startup and recorded in state.json as `adjust_done`.
+
+**How to undo:** remove the "Use the latest results" step. `adjust_once` only
+ever applies once.
+
