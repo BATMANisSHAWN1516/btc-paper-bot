@@ -4951,47 +4951,6 @@
  "pair_rows": [],
  "sessions": [
   {
-   "started": "2026-12-17T08:12:57Z",
-   "start_bankroll": {
-    "kalshi": 567.56,
-    "polymarket": 598.41,
-    "kalshi-6pct": 641.8,
-    "polymarket-6pct": 717.16,
-    "kalshi-challenge": 18.16,
-    "polymarket-challenge": 14.4,
-    "kalshi-double": 557.09,
-    "polymarket-double": 595.92,
-    "kalshi-safe": 538.09,
-    "polymarket-safe": 547.92,
-    "kalshi-careful": 524.03,
-    "polymarket-careful": 535.81,
-    "kalshi-mix": 495.04,
-    "polymarket-mix": 518.43,
-    "kalshi-calib": 500,
-    "polymarket-calib": 500
-   },
-   "stopped": {},
-   "ended": "2026-12-17T13:53:03Z",
-   "end_bankroll": {
-    "kalshi": 575.42,
-    "polymarket": 606.33,
-    "kalshi-6pct": 659.72,
-    "polymarket-6pct": 736.36,
-    "kalshi-challenge": 26.33,
-    "polymarket-challenge": 20.49,
-    "kalshi-double": 564.47,
-    "polymarket-double": 603.56,
-    "kalshi-safe": 545.63,
-    "polymarket-safe": 555.23,
-    "kalshi-careful": 531.26,
-    "polymarket-careful": 542.81,
-    "kalshi-mix": 486.52,
-    "polymarket-mix": 525.13,
-    "kalshi-calib": 491.48,
-    "polymarket-calib": 481.29
-   }
-  },
-  {
    "started": "2026-12-17T13:53:16Z",
    "start_bankroll": {
     "kalshi": 575.42,
@@ -6180,6 +6139,32 @@
     "kalshi-fast": 499.9,
     "polymarket-fast": 507.22
    }
+  },
+  {
+   "started": "2026-12-23T22:23:43Z",
+   "start_bankroll": {
+    "kalshi": 585.31,
+    "polymarket": 571.99,
+    "kalshi-6pct": 598.5,
+    "polymarket-6pct": 556.42,
+    "kalshi-challenge": 0.52,
+    "polymarket-challenge": 0.08,
+    "kalshi-double": 569.68,
+    "polymarket-double": 562.0,
+    "kalshi-safe": 560.46,
+    "polymarket-safe": 541.25,
+    "kalshi-careful": 504.87,
+    "polymarket-careful": 527.05,
+    "kalshi-mix": 490.55,
+    "polymarket-mix": 510.49,
+    "kalshi-calib": 493.56,
+    "polymarket-calib": 475.44,
+    "kalshi-real": 435.21,
+    "polymarket-real": 461.5,
+    "kalshi-fast": 499.9,
+    "polymarket-fast": 507.22
+   },
+   "stopped": {}
   }
  ],
  "pending": []
