@@ -1,0 +1,2 @@
+utc,venue,market,side,signal_price,secs_since_data,btc_later,price_later,fair_later,for_sale,contracts,filled,why_not
+2026-12-23T04:39:04Z,polymarket,btc-updown-15m-1798000200,up,0.861,0.22,47215.67,0.861,0.8816,12.397119,0,no,discount shrank to 2.1c
