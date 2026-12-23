@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 494 | 415 | 79 | $-129.25 |
+| kalshi | 0c | 495 | 416 | 79 | $-127.79 |
 | kalshi | 1c | 304 | 239 | 65 | $-119.52 |
 | kalshi | 2c | 211 | 157 | 54 | $-128.81 |
 | kalshi | 3c | 152 | 109 | 43 | $-106.64 |
@@ -82,8 +82,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 36 | 21 | 15 | $-30.91 |
 | kalshi | 9c | 30 | 16 | 14 | $-41.76 |
 | kalshi | 10c | 25 | 13 | 12 | $-32.57 |
-| polymarket | 0c | 521 | 442 | 79 | $+20.34 |
-| polymarket | 1c | 327 | 263 | 64 | $+28.87 |
+| polymarket | 0c | 522 | 443 | 79 | $+22.05 |
+| polymarket | 1c | 328 | 264 | 64 | $+30.58 |
 | polymarket | 2c | 242 | 186 | 56 | $-8.94 |
 | polymarket | 3c | 179 | 137 | 42 | $+61.90 |
 | polymarket | 4c | 134 | 100 | 34 | $+63.46 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 817 | 671 | 82% | 83c | $-200.81 |
-| kalshi | 0-2c | 449 | 397 | 88% | 88c | $+1.35 |
+| kalshi | below fair (no discount) | 818 | 672 | 82% | 83c | $-199.47 |
+| kalshi | 0-2c | 450 | 398 | 88% | 88c | $+2.81 |
 | kalshi | 2-4c | 174 | 135 | 78% | 80c | $-117.53 |
 | kalshi | 4-6c | 85 | 61 | 72% | 77c | $-85.00 |
 | kalshi | 6-8c | 41 | 27 | 66% | 75c | $-68.45 |
 | kalshi | 8-10c | 21 | 11 | 52% | 71c | $-67.14 |
 | kalshi | 10-15c | 15 | 8 | 53% | 69c | $-42.06 |
 | kalshi | 15c+ | 13 | 7 | 54% | 49c | $+9.93 |
-| polymarket | below fair (no discount) | 920 | 759 | 82% | 83c | $-182.65 |
-| polymarket | 0-2c | 457 | 404 | 88% | 87c | $+33.83 |
+| polymarket | below fair (no discount) | 921 | 760 | 83% | 83c | $-180.28 |
+| polymarket | 0-2c | 458 | 405 | 88% | 87c | $+35.54 |
 | polymarket | 2-4c | 190 | 149 | 78% | 80c | $-93.41 |
 | polymarket | 4-6c | 98 | 75 | 77% | 78c | $-24.18 |
 | polymarket | 6-8c | 44 | 32 | 73% | 73c | $-0.85 |
