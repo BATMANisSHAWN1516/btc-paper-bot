@@ -6,7 +6,7 @@
    "pnl": 75.99,
    "avg_price": 0.695,
    "avg_fair": 0.801,
-   "bankroll": 571.63
+   "bankroll": 575.99
   },
   "polymarket": {
    "trades": 54,
@@ -14,7 +14,7 @@
    "pnl": 67.69,
    "avg_price": 0.691,
    "avg_fair": 0.798,
-   "bankroll": 562.7
+   "bankroll": 567.69
   },
   "kalshi-6pct": {
    "trades": 49,
@@ -22,7 +22,7 @@
    "pnl": 79.21,
    "avg_price": 0.697,
    "avg_fair": 0.803,
-   "bankroll": 570.48
+   "bankroll": 579.21
   },
   "kalshi-calib": {
    "trades": 30,
@@ -46,7 +46,7 @@
    "pnl": 60.53,
    "avg_price": 0.695,
    "avg_fair": 0.801,
-   "bankroll": 556.36
+   "bankroll": 560.53
   },
   "kalshi-fast": {
    "trades": 1,
@@ -54,7 +54,7 @@
    "pnl": 4.13,
    "avg_price": 0.77,
    "avg_fair": 0.889,
-   "bankroll": 500
+   "bankroll": 504.13
   },
   "kalshi-mix": {
    "trades": 31,
@@ -78,7 +78,7 @@
    "pnl": 51.58,
    "avg_price": 0.714,
    "avg_fair": 0.821,
-   "bankroll": 547.43
+   "bankroll": 551.58
   },
   "polymarket-6pct": {
    "trades": 48,
@@ -86,7 +86,7 @@
    "pnl": 48.88,
    "avg_price": 0.689,
    "avg_fair": 0.798,
-   "bankroll": 539.34
+   "bankroll": 548.88
   },
   "polymarket-calib": {
    "trades": 30,
@@ -110,7 +110,7 @@
    "pnl": 58.58,
    "avg_price": 0.691,
    "avg_fair": 0.798,
-   "bankroll": 554.05
+   "bankroll": 558.59
   },
   "polymarket-fast": {
    "trades": 1,
@@ -118,7 +118,7 @@
    "pnl": 4.31,
    "avg_price": 0.76,
    "avg_fair": 0.891,
-   "bankroll": 500
+   "bankroll": 504.31
   },
   "polymarket-mix": {
    "trades": 34,
@@ -142,7 +142,7 @@
    "pnl": 37.31,
    "avg_price": 0.706,
    "avg_fair": 0.812,
-   "bankroll": 532.54
+   "bankroll": 537.31
   }
  },
  "pairs": 0,
@@ -4951,26 +4951,6 @@
  "pair_rows": [],
  "sessions": [
   {
-   "started": "2026-12-17T00:05:24Z",
-   "start_bankroll": {
-    "kalshi": 559.7,
-    "polymarket": 590.24,
-    "kalshi-6pct": 624.51,
-    "polymarket-6pct": 697.66,
-    "kalshi-challenge": 12.5,
-    "polymarket-challenge": 4.94,
-    "kalshi-double": 549.68,
-    "polymarket-double": 588.03,
-    "kalshi-safe": 530.86,
-    "polymarket-safe": 540.38,
-    "kalshi-careful": 516.8,
-    "polymarket-careful": 528.58,
-    "kalshi-mix": 490.54,
-    "polymarket-mix": 511.52
-   },
-   "stopped": {}
-  },
-  {
    "started": "2026-12-17T05:28:49Z",
    "start_bankroll": {
     "kalshi": 559.7,
@@ -6120,6 +6100,32 @@
     "polymarket-real": 468.55,
     "kalshi-fast": 500,
     "polymarket-fast": 500
+   },
+   "stopped": {}
+  },
+  {
+   "started": "2026-12-23T11:02:57Z",
+   "start_bankroll": {
+    "kalshi": 575.99,
+    "polymarket": 567.69,
+    "kalshi-6pct": 579.21,
+    "polymarket-6pct": 548.88,
+    "kalshi-challenge": 17.94,
+    "polymarket-challenge": 12.72,
+    "kalshi-double": 560.53,
+    "polymarket-double": 558.59,
+    "kalshi-safe": 551.58,
+    "polymarket-safe": 537.31,
+    "kalshi-careful": 504.87,
+    "polymarket-careful": 527.05,
+    "kalshi-mix": 490.55,
+    "polymarket-mix": 510.49,
+    "kalshi-calib": 493.56,
+    "polymarket-calib": 475.44,
+    "kalshi-real": 448.42,
+    "polymarket-real": 468.55,
+    "kalshi-fast": 504.13,
+    "polymarket-fast": 504.31
    },
    "stopped": {}
   }
