@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 475 | 399 | 76 | $-119.00 |
+| kalshi | 0c | 476 | 400 | 76 | $-116.63 |
 | kalshi | 1c | 293 | 231 | 62 | $-104.87 |
 | kalshi | 2c | 200 | 149 | 51 | $-114.78 |
 | kalshi | 3c | 145 | 104 | 41 | $-97.39 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 34 | 20 | 14 | $-24.92 |
 | kalshi | 9c | 28 | 15 | 13 | $-35.77 |
 | kalshi | 10c | 23 | 12 | 11 | $-26.58 |
-| polymarket | 0c | 500 | 424 | 76 | $+9.57 |
+| polymarket | 0c | 501 | 425 | 76 | $+12.07 |
 | polymarket | 1c | 316 | 253 | 63 | $+10.42 |
 | polymarket | 2c | 232 | 177 | 55 | $-27.32 |
 | polymarket | 3c | 170 | 129 | 41 | $+46.42 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 785 | 648 | 83% | 83c | $-150.89 |
-| kalshi | 0-2c | 435 | 384 | 88% | 88c | $-0.10 |
+| kalshi | below fair (no discount) | 786 | 648 | 82% | 83c | $-162.79 |
+| kalshi | 0-2c | 436 | 385 | 88% | 88c | $+2.27 |
 | kalshi | 2-4c | 166 | 129 | 78% | 80c | $-106.89 |
 | kalshi | 4-6c | 81 | 59 | 73% | 77c | $-68.61 |
 | kalshi | 6-8c | 39 | 26 | 67% | 75c | $-58.76 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 12 | 6 | 50% | 48c | $+4.10 |
-| polymarket | below fair (no discount) | 887 | 734 | 83% | 83c | $-154.01 |
-| polymarket | 0-2c | 439 | 388 | 88% | 88c | $+22.13 |
+| polymarket | below fair (no discount) | 888 | 734 | 83% | 83c | $-165.30 |
+| polymarket | 0-2c | 440 | 389 | 88% | 88c | $+24.63 |
 | polymarket | 2-4c | 185 | 145 | 78% | 80c | $-88.99 |
 | polymarket | 4-6c | 92 | 70 | 76% | 78c | $-31.78 |
 | polymarket | 6-8c | 41 | 30 | 73% | 73c | $+3.55 |
