@@ -170,6 +170,12 @@ def run_scenario(name, hours=24, seed=1, cfg=None, **kw):
                     self.candles[k] = (world.p[world.i(k)], world.p[world.i(k + 59)])
     bot.Btc = FakeBtc
     bot.kalshi_depth = lambda *a: None
+    def fake_book(v, m, side, lag=0.4):   # v2.18 "-fast": the book as it looks ~0.4 s later
+        for x in world.market(clock.t + lag):
+            if x["id"] == m["id"]:
+                return (x["up_ask"] if side == "up" else x["down_ask"]), 10 ** 6
+        return None, 0
+    bot.book_side = fake_book
     bot.VENUES = {"kalshi": (lambda b: world.market(clock.t), lambda mid: world.result(mid, clock.t))}
     out = open(os.path.join(tmp, "log.txt"), "w")
     real_print = print
@@ -199,7 +205,8 @@ def check(trades, st, log, world):
             bad.append(f"bought outside 2-6 min: {t['market']} {t['minutes_left']}")
         if float(t["cushion"]) <= 25:
             bad.append(f"cushion too small: {t['market']}")
-        if float(t["edge"]) < 0.08 - 1e-9 or float(t["edge"]) > 0.25 + 1e-9:
+        lo = 0.06 if t["book"].endswith(("-real", "-fast")) else 0.05 if t["book"].endswith("-mix") else 0.08
+        if float(t["edge"]) < lo - 1e-9 or (float(t["edge"]) > 0.25 + 1e-9 and not t["book"].endswith(("-real", "-fast"))):
             bad.append(f"edge outside 8-25c: {t['market']} {t['edge']}")
         if t["result"] == "WIN" and "sold" not in t["status"] and abs(float(t["pnl"]) - (int(t["contracts"]) - float(t["cost"]) - float(t["fee"]))) > 0.011:
             bad.append(f"win paid wrong amount: {t['market']}")

@@ -82,11 +82,13 @@ for v in ("kalshi", "polymarket"):
     mix = [r for r in tr if r.get("book") == v + "-mix"]
     calib = [r for r in tr if r.get("book") == v + "-calib"]
     real = [r for r in tr if r.get("book") == v + "-real"]
+    fast = [r for r in tr if r.get("book") == v + "-fast"]
     for name, rs in (("Hold to the end", hold), ("Sell if it doubles", dbl), ("70%+ only (from Dec 14 7 PM)", safe),
                      ("Careful: 70%+, skip choppy, cool-off (from Dec 15)", careful),
                      ("Mix: 5c Kalshi / 7c Polymarket cutoff (from Dec 15 8:30 PM)", mix),
                      ("Calibrated formula, 8c (from Dec 17 3 AM)", calib),
-                     ("Realistic fills: delayed, room 2c, depth-capped (from Dec 17 night)", real)):
+                     ("Realistic fills: delayed, room 2c, depth-capped (from Dec 17 night)", real),
+                     ("Fast fills: same rules as Realistic, checked instantly (from Dec 22 night)", fast)):
         lines.append(f"| {v} | {name} | {len(rs)} | {sum(r['result'] == 'WIN' for r in rs)} | {sum(r['result'] == 'LOSS' for r in rs)} | "
                      f"{sum('sold' in r['status'] for r in rs)} | ${sum(float(r['pnl']) for r in rs):+.2f} |")
 # v2.14 fill-delay check

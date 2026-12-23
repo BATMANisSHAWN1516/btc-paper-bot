@@ -21,6 +21,7 @@ Rules (from the conditions list / fair-value calculator):
 Also logged separately: the "both sides under 45c" pair idea.
 """
 import csv, json, math, os, sys, time, urllib.request, urllib.error
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 CFG = {
@@ -28,7 +29,7 @@ CFG = {
     "stake_pct": 0.03,
     # Extra pretend accounts that copy every trade with a different bet size.
     # Account name = venue + suffix.  "" is the main 3% account.
-    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03, "-calib": 0.03, "-real": 0.03},
+    "accounts": {"": 0.03, "-6pct": 0.06, "-double": 0.03, "-safe": 0.03, "-careful": 0.03, "-mix": 0.03, "-calib": 0.03, "-real": 0.03, "-fast": 0.03},
     # Daily challenge: start each day (Eastern time) with $10, go all-in on every
     # trade, stop for the day at $37.70 (an hour's wage of profit) or when broke.
     "challenge": {"start": 10.0, "target": 37.70, "confirm_quotes": True,
@@ -48,11 +49,18 @@ CFG = {
     "stop_on_realized": True,
     # v2.9: "-double" = a third 3% account that sells as soon as it can sell for 2x what it paid
     # (or 99c, whichever is lower) instead of holding to the end. Starts fresh at $400.
-    "fresh_accounts": ["-double", "-safe", "-careful", "-mix", "-calib", "-real"],
+    "fresh_accounts": ["-double", "-safe", "-careful", "-mix", "-calib", "-real", "-fast"],
     # v2.15: "-real" = 3% hold account that copies the main 8c signal but only "fills" if, on the next
     # price check a few seconds later, the price is still within real_room of our price, the discount is
     # still at least real_min_edge, and only as many contracts as are really for sale. Undo: remove "-real".
     "real_delay_s": 1, "real_room": 0.02, "real_min_edge": 0.06,
+    # v2.18: "-fast" = same fill rules as "-real" (room 2c, discount still 6c+, depth-capped) but checked
+    # straight away: the moment the signal fires it re-reads BTC and that one order book at the same time
+    # (like sending the order instantly) instead of waiting for the next price check. Undo: remove "-fast".
+    "fast_room": 0.02, "fast_min_edge": 0.06,
+    # v2.18: fetch BTC, Kalshi and Polymarket at the same time instead of one after another, and only
+    # read order books for markets closing within 15 min, so each price check is fresher. Undo: False.
+    "parallel_fetch": True, "list_cache_s": 20,
     # v2.14: "-calib" = 3% hold account that adds the 90-day calibration gap to the formula's chance
     # before applying the usual 8c rule (the formula underrated the leader by 3-5c in the 50-90% range).
     "calib_adj": [(0.6, 0.047), (0.7, 0.044), (0.8, 0.036), (0.9, 0.032), (1.01, 0.0)],
@@ -101,6 +109,10 @@ TRADE_COLS = ["venue", "window_close_utc", "market", "entered_utc", "side", "min
 PAIR_COLS = ["venue", "window_close_utc", "market", "seen_utc", "minutes_left",
              "up_ask", "down_ask", "total", "fee_per_pair", "profit_per_pair_if_filled"]
 UA = {"User-Agent": "paper-bot/1.0", "Accept": "application/json"}
+POOL = ThreadPoolExecutor(max_workers=6)    # v2.18: top-level fetches
+BOOKS = ThreadPoolExecutor(max_workers=8)   # v2.18: order books inside a venue
+_KLIST = {"t": 0.0, "d": None}
+_PEV = {}
 
 
 def now():
@@ -194,7 +206,21 @@ class Btc:
 
 # ---------------------------------------------------------------- Venues
 def kalshi_markets(btc):
-    d = get("https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=20")
+    url = "https://api.elections.kalshi.com/trade-api/v2/markets?series_ticker=KXBTC15M&status=open&limit=20"
+    if not CFG.get("parallel_fetch"):
+        d = get(url)
+    else:
+        if _KLIST["d"] is None or time.time() - _KLIST["t"] > CFG.get("list_cache_s", 20):
+            d0 = get(url)
+            if d0:
+                _KLIST.update(t=time.time(), d=d0)
+        d = _KLIST["d"]
+    obs = {}
+    if CFG.get("parallel_fetch") and CFG.get("live_book"):
+        soon = [m["ticker"] for m in (d or {}).get("markets", [])
+                if parse_t(m.get("close_time")) and 0 < (parse_t(m.get("close_time")) - now()).total_seconds() <= 15.5 * 60]
+        for tk, ob in zip(soon, BOOKS.map(lambda tk: get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{tk}/orderbook"), soon)):
+            obs[tk] = ob
     out = []
     for m in (d or {}).get("markets", []):
         close = parse_t(m.get("close_time"))
@@ -213,11 +239,13 @@ def kalshi_markets(btc):
         row = {"venue": "kalshi", "id": m["ticker"], "open": opn, "close": close,
                "strike": strike, "up_ask": yes_ask, "down_ask": no_ask,
                "up_ask_api": yes_ask, "down_ask_api": no_ask}
-        if CFG.get("live_book") and close > now():
+        if CFG.get("parallel_fetch") and CFG.get("live_book") and m["ticker"] not in obs:
+            row["up_ask"] = row["down_ask"] = None   # not closing within 15 min: book not read
+        elif CFG.get("live_book") and close > now():
             # v2.8: Kalshi's market list can run 20-40 s behind its order book, which made
             # stale prices look like discounts. Use the live order book's best asks instead.
             # (Book lists bids only: best YES ask = 1 - best NO bid, and vice versa.)
-            ob = (get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{m['ticker']}/orderbook") or {})
+            ob = (obs[m["ticker"]] if m["ticker"] in obs else get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{m['ticker']}/orderbook")) or {}
             ob = ob.get("orderbook_fp") or ob.get("orderbook") or {}
             def best(key):
                 lv = ob.get(key + "_dollars") or [[float(p) / 100, q] for p, q in (ob.get(key) or [])]
@@ -265,6 +293,12 @@ def poly_markets(btc):
     out = []
     t = int(time.time())
     start = t - t % 900                      # only the window that is running now
+    if CFG.get("parallel_fetch") and start in _PEV:
+        rows = [dict(r) for r in _PEV[start]]
+        asks = list(BOOKS.map(best_ask, [tk for r in rows for tk in r["tokens"]]))
+        for i, r in enumerate(rows):
+            r["up_ask"], r["down_ask"] = asks[2 * i], asks[2 * i + 1]
+        return rows
     d = get(f"https://gamma-api.polymarket.com/events?slug=btc-updown-15m-{start}")
     for ev in d or []:
         strike = fnum((ev.get("eventMetadata") or {}).get("priceToBeat"))  # Chainlink start price
@@ -282,6 +316,10 @@ def poly_markets(btc):
                         "close": datetime.fromtimestamp(start + 900, timezone.utc),
                         "strike": strike, "up_ask": best_ask(tokens[0]), "down_ask": best_ask(tokens[1]),
                         "tokens": tokens[:2]})
+    if CFG.get("parallel_fetch") and out:
+        for k in [k for k in _PEV if k < start]:
+            del _PEV[k]
+        _PEV[start] = [{k: v for k, v in r.items() if k not in ("up_ask", "down_ask")} for r in out]
     return out
 
 
@@ -319,6 +357,81 @@ def kalshi_depth(mid, side, ask):
         if float(p) >= round(1 - ask, 4) - 1e-9:
             tot += float(q)
     return tot if d else None
+
+
+def book_side(v, m, side):
+    """v2.18: one fresh order-book read -> (best ask for our side, contracts for sale at that ask)."""
+    if v == "kalshi":
+        d = get(f"https://api.elections.kalshi.com/trade-api/v2/markets/{m['id']}/orderbook", tries=1)
+        ob = (d or {}).get("orderbook_fp") or (d or {}).get("orderbook") or {}
+        other = "no" if side == "up" else "yes"
+        lv = ob.get(other + "_dollars") or [[float(p) / 100, q] for p, q in (ob.get(other) or [])]
+        bids = [(float(p), float(q)) for p, q in lv if float(q) > 0]
+        if not bids:
+            return None, 0
+        bb = max(p for p, _ in bids)
+        return round(1 - bb, 4), sum(q for p, q in bids if p >= bb - 1e-9)
+    d = get(f"https://clob.polymarket.com/book?token_id={m['tokens'][0 if side == 'up' else 1]}", tries=1)
+    asks = [(fnum(x.get("price")), fnum(x.get("size")) or 0) for x in (d or {}).get("asks", [])]
+    asks = [(p, q) for p, q in asks if p is not None and q > 0]
+    if not asks:
+        return None, 0
+    a = min(p for p, _ in asks)
+    return a, sum(q for p, q in asks if p <= a + 1e-9)
+
+
+def fast_fill(st, sess, btc, v, m, side, ask, sigma, data_t):
+    """v2.18 "-fast": decide the fill right away from a fresh BTC price + order book read in parallel."""
+    acct = v + "-fast"
+    fb, fk = POOL.submit(btc.price), POOL.submit(book_side, v, m, side)
+    p2 = fb.result()
+    try:
+        ask2, dep = fk.result()
+    except Exception as e:
+        ask2, dep = None, 0
+        log(f"fast book read failed: {e}")
+    secs = round(time.time() - data_t, 2)
+    left2 = (m["close"] - now()).total_seconds() / 60
+    fu = phi((p2 - m["strike"]) / (sigma * math.sqrt(max(left2, 0.05)))) if p2 else None
+    f2 = None if fu is None else (fu if side == "up" else 1 - fu)
+    why = ""
+    if p2 is None:
+        why = "no BTC price"
+    elif ask2 is None or not (0 < ask2 < 1):
+        why = "nothing for sale"
+    elif ask2 > ask + CFG["fast_room"] + 1e-9:
+        why = f"price moved to {ask2}"
+    elif abs(p2 - m["strike"]) <= CFG["min_cushion"] or left2 < CFG["min_left"] - 0.1:
+        why = "cushion or time gone"
+    elif f2 - ask2 < CFG["fast_min_edge"]:
+        why = f"discount shrank to {(f2 - ask2)*100:.1f}c"
+    n = 0 if why else min(int(st["bankroll"][acct] * CFG["accounts"]["-fast"] // ask2), int(dep))
+    if not why and n < 1:
+        why = "nothing for sale"
+    if acct in sess["stopped"] or acct in st.get("paused", {}):
+        why = why or "account stopped"
+    append_csv(os.path.join(DATA, "fast_fills.csv"), ["utc", "venue", "market", "side", "signal_price", "secs_since_data",
+               "btc_later", "price_later", "fair_later", "for_sale", "contracts", "filled", "why_not"],
+               {"utc": iso(now()), "venue": v, "market": m["id"], "side": side, "signal_price": ask, "secs_since_data": secs,
+                "btc_later": p2, "price_later": ask2, "fair_later": None if f2 is None else round(f2, 4), "for_sale": dep,
+                "contracts": 0 if why else n, "filled": "no" if why else "yes", "why_not": why})
+    if why:
+        log(f"FAST skip {m['id']}: {why} ({secs}s)")
+        return
+    st["pending"].append({"venue": v, "book": acct, "window_close_utc": iso(m["close"]), "market": m["id"],
+        "entered_utc": iso(now()), "side": side, "minutes_left": round(left2, 2), "btc_price": p2,
+        "strike": m["strike"], "cushion": round(abs(p2 - m["strike"]), 2), "sigma": round(sigma, 2),
+        "fair": round(f2, 4), "price": ask2, "edge": round(f2 - ask2, 4), "contracts": n,
+        "cost": round(n * ask2, 2), "fee": fee(v, ask2, n), "status": "open", "rules": RULES_TAG()})
+    log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask2} (signal {ask}, {secs}s after data, {dep} for sale)")
+
+
+def venue_markets(v, btc):
+    try:
+        return VENUES[v][0](btc)
+    except Exception as e:
+        log(f"{v} fetch failed: {e}")
+        return []
 
 
 VENUES = {"kalshi": (kalshi_markets, kalshi_result), "polymarket": (poly_markets, poly_result)}
@@ -416,7 +529,7 @@ def append_csv(path, cols, row):
 
 
 def RULES_TAG():
-    return f"v2.17 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
+    return f"v2.18 (avg {CFG['smooth_seconds']}s, cap {CFG['max_edge']}, challenge sell-at-half-of-peak {CFG['challenge'].get('sell_at_half')})"
 
 
 SNAP_COLS = ["utc", "venue", "market", "minutes_left", "btc", "strike", "sigma", "fair_up", "up_ask", "down_ask",
@@ -621,7 +734,15 @@ def run(minutes):
     while time.time() < end:
         loop_t = time.time()
         in_window = False
-        raw = btc.price()
+        if CFG.get("parallel_fetch"):
+            btc.refresh_candles()
+            fb = POOL.submit(btc.price)
+            fm = {v: POOL.submit(venue_markets, v, btc) for v in CFG["venues"]}
+            raw = fb.result()
+            got = {v: f.result() for v, f in fm.items()}
+        else:
+            raw = btc.price()
+            got = None
         price = raw
         if raw is not None:
             ticks.append((time.time(), raw))
@@ -631,7 +752,7 @@ def run(minutes):
         sigma = btc.sigma()
         if price is not None:
             for v in CFG["venues"]:
-                for m in VENUES[v][0](btc):
+                for m in (got[v] if got is not None else VENUES[v][0](btc)):
                     left = (m["close"] - now()).total_seconds() / 60
                     if CFG["min_left"] - 0.2 <= left <= CFG["max_left"] + 0.2:
                         in_window = True
@@ -788,8 +909,8 @@ def run(minutes):
                     for suf, pct in CFG["accounts"].items():
                         acct = v + suf
                         n = int(st["bankroll"][acct] * pct // ask)
-                        if suf == "-real":
-                            continue   # v2.15: decided a few seconds later, see real_wait
+                        if suf in ("-real", "-fast"):
+                            continue   # v2.15/v2.18: decided separately, see real_wait / fast_fill
                         if suf == "-calib":
                             akey = acct + "|" + key
                             if not (CFG["min_edge"] <= cal_edge <= (CFG["max_edge"] or 9)) or akey in st.setdefault("done_acct", []):
@@ -837,6 +958,10 @@ def run(minutes):
                             log(f"PAPER BUY {acct} {m['id']} {side} x{n} @ {ask} (all-in ${cash:.2f})")
                     if bought:
                         st["done_windows"].append(key)
+                    if main_ok and "-fast" in CFG["accounts"] and (v + "-fast") in st["bankroll"] \
+                            and f"{v}-fast|{key}" not in st.setdefault("done_acct", []):
+                        st["done_acct"].append(f"{v}-fast|{key}")
+                        fast_fill(st, sess, btc, v, m, side, ask, sigma, loop_t)
                     if main_ok and "-real" in CFG["accounts"] and (v + "-real") in st["bankroll"] \
                             and f"{v}-real|{key}" not in st.setdefault("done_acct", []):
                         st["done_acct"].append(f"{v}-real|{key}")

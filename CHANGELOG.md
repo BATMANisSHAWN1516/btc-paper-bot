@@ -196,3 +196,29 @@ While any market has 2-6 minutes left, the bot now checks prices every second (w
 or 3 s with a trade open). Signals are fresher for every account, and Real's fill re-check comes
 about 1-2 s after the signal instead of ~3.5 s. Buy rules are unchanged.
 Undo: set "poll_seconds_window" to 0.
+
+## v2.18 - 2026-12-22, 9:50 PM ET - faster price checks and the "-fast" account
+
+**Why:** Shawn asked for a faster, stronger version after Real showed that slow
+fills mostly get the losing trades. The trades where Real missed because the
+price ran away went 42-18, and the ones it did fill went 10-7.
+
+**What changed:**
+- `parallel_fetch: True`. Each price check now reads Coinbase, Kalshi and
+  Polymarket at the same time instead of one after another. It only reads Kalshi
+  order books for markets closing within 15 minutes, and it reuses the Kalshi
+  market list (20 s) and the Polymarket window details (per window). Each check
+  should take about one web round trip instead of several, so signals are fresher
+  for every account.
+- New `-fast` 3% account at $500. It uses the same fill rules as `-real`: price
+  within 2c of the signal, discount still 6c or more, cushion and time still OK,
+  and capped at the contracts really for sale. The difference is that it checks
+  straight away. The moment a signal fires, it re-reads BTC and that one order
+  book in parallel, like sending the order instantly. Every decision is logged to
+  `data/fast_fills.csv` with `secs_since_data`.
+- Simulator: a fake `book_side` (the book 0.4 s later), and the safety check now
+  allows the 6c fills of `-real` and `-fast`.
+
+**How to undo:** remove `"-fast"` from `accounts` to drop the account. Set
+`"parallel_fetch": False` to go back to one-at-a-time reads.
+
