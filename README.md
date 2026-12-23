@@ -69,8 +69,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 449 | 376 | 73 | $-118.64 |
-| kalshi | 1c | 277 | 217 | 60 | $-109.05 |
+| kalshi | 0c | 450 | 377 | 73 | $-118.56 |
+| kalshi | 1c | 278 | 218 | 60 | $-108.82 |
 | kalshi | 2c | 192 | 142 | 50 | $-126.64 |
 | kalshi | 3c | 140 | 100 | 40 | $-104.08 |
 | kalshi | 4c | 103 | 74 | 29 | $-30.60 |
@@ -80,7 +80,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 33 | 19 | 14 | $-30.75 |
 | kalshi | 9c | 27 | 14 | 13 | $-41.60 |
 | kalshi | 10c | 22 | 11 | 11 | $-32.41 |
-| polymarket | 0c | 472 | 399 | 73 | $-7.57 |
+| polymarket | 0c | 473 | 400 | 73 | $-7.49 |
 | polymarket | 1c | 297 | 237 | 60 | $+7.88 |
 | polymarket | 2c | 222 | 169 | 53 | $-25.93 |
 | polymarket | 3c | 165 | 125 | 40 | $+45.04 |
@@ -97,15 +97,15 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
 | kalshi | below fair (no discount) | 745 | 612 | 82% | 83c | $-180.92 |
-| kalshi | 0-2c | 409 | 361 | 88% | 88c | $+2.78 |
+| kalshi | 0-2c | 410 | 362 | 88% | 88c | $+2.85 |
 | kalshi | 2-4c | 160 | 123 | 77% | 80c | $-120.68 |
 | kalshi | 4-6c | 79 | 58 | 73% | 77c | $-66.68 |
 | kalshi | 6-8c | 39 | 26 | 67% | 75c | $-58.76 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 11 | 5 | 45% | 46c | $-1.73 |
-| polymarket | below fair (no discount) | 845 | 695 | 82% | 83c | $-202.16 |
-| polymarket | 0-2c | 413 | 365 | 88% | 88c | $+14.98 |
+| polymarket | below fair (no discount) | 846 | 696 | 82% | 83c | $-202.11 |
+| polymarket | 0-2c | 414 | 366 | 88% | 88c | $+15.05 |
 | polymarket | 2-4c | 178 | 139 | 78% | 80c | $-91.98 |
 | polymarket | 4-6c | 89 | 67 | 75% | 78c | $-41.75 |
 | polymarket | 6-8c | 40 | 30 | 75% | 73c | $+15.54 |
