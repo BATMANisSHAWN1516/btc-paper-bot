@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 490 | 412 | 78 | $-123.57 |
+| kalshi | 0c | 491 | 413 | 78 | $-122.76 |
 | kalshi | 1c | 302 | 238 | 64 | $-110.79 |
 | kalshi | 2c | 209 | 156 | 53 | $-120.08 |
 | kalshi | 3c | 151 | 109 | 42 | $-94.65 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 36 | 21 | 15 | $-30.91 |
 | kalshi | 9c | 30 | 16 | 14 | $-41.76 |
 | kalshi | 10c | 25 | 13 | 12 | $-32.57 |
-| polymarket | 0c | 517 | 439 | 78 | $+27.29 |
+| polymarket | 0c | 518 | 440 | 78 | $+27.63 |
 | polymarket | 1c | 326 | 262 | 64 | $+25.61 |
 | polymarket | 2c | 241 | 185 | 56 | $-12.20 |
 | polymarket | 3c | 178 | 136 | 42 | $+58.64 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 813 | 668 | 82% | 83c | $-194.92 |
-| kalshi | 0-2c | 447 | 395 | 88% | 88c | $-1.70 |
+| kalshi | below fair (no discount) | 814 | 669 | 82% | 83c | $-194.29 |
+| kalshi | 0-2c | 448 | 396 | 88% | 88c | $-0.89 |
 | kalshi | 2-4c | 173 | 134 | 77% | 80c | $-120.79 |
 | kalshi | 4-6c | 84 | 61 | 73% | 77c | $-73.01 |
 | kalshi | 6-8c | 41 | 27 | 66% | 75c | $-68.45 |
 | kalshi | 8-10c | 21 | 11 | 52% | 71c | $-67.14 |
 | kalshi | 10-15c | 15 | 8 | 53% | 69c | $-42.06 |
 | kalshi | 15c+ | 13 | 7 | 54% | 49c | $+9.93 |
-| polymarket | below fair (no discount) | 916 | 756 | 83% | 83c | $-176.77 |
-| polymarket | 0-2c | 454 | 402 | 89% | 87c | $+44.04 |
+| polymarket | below fair (no discount) | 917 | 757 | 83% | 83c | $-175.97 |
+| polymarket | 0-2c | 455 | 403 | 89% | 87c | $+44.38 |
 | polymarket | 2-4c | 190 | 149 | 78% | 80c | $-93.41 |
 | polymarket | 4-6c | 98 | 75 | 77% | 78c | $-24.18 |
 | polymarket | 6-8c | 43 | 31 | 72% | 73c | $-4.11 |
