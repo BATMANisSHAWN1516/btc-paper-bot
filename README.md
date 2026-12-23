@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 473 | 397 | 76 | $-119.75 |
+| kalshi | 0c | 474 | 398 | 76 | $-119.73 |
 | kalshi | 1c | 292 | 230 | 62 | $-106.07 |
 | kalshi | 2c | 199 | 148 | 51 | $-115.97 |
 | kalshi | 3c | 145 | 104 | 41 | $-97.39 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 34 | 20 | 14 | $-24.92 |
 | kalshi | 9c | 28 | 15 | 13 | $-35.77 |
 | kalshi | 10c | 23 | 12 | 11 | $-26.58 |
-| polymarket | 0c | 498 | 422 | 76 | $+8.48 |
+| polymarket | 0c | 499 | 423 | 76 | $+8.48 |
 | polymarket | 1c | 315 | 252 | 63 | $+9.33 |
 | polymarket | 2c | 231 | 176 | 55 | $-28.41 |
 | polymarket | 3c | 170 | 129 | 41 | $+46.42 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 780 | 643 | 82% | 83c | $-158.99 |
-| kalshi | 0-2c | 433 | 382 | 88% | 88c | $-0.86 |
+| kalshi | below fair (no discount) | 781 | 644 | 82% | 83c | $-158.73 |
+| kalshi | 0-2c | 434 | 383 | 88% | 88c | $-0.84 |
 | kalshi | 2-4c | 165 | 128 | 78% | 80c | $-108.09 |
 | kalshi | 4-6c | 81 | 59 | 73% | 77c | $-68.61 |
 | kalshi | 6-8c | 39 | 26 | 67% | 75c | $-58.76 |
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 12 | 6 | 50% | 48c | $+4.10 |
-| polymarket | below fair (no discount) | 882 | 729 | 83% | 83c | $-164.28 |
-| polymarket | 0-2c | 437 | 386 | 88% | 88c | $+20.92 |
+| polymarket | below fair (no discount) | 883 | 730 | 83% | 83c | $-163.95 |
+| polymarket | 0-2c | 438 | 387 | 88% | 88c | $+20.92 |
 | polymarket | 2-4c | 184 | 144 | 78% | 80c | $-90.08 |
 | polymarket | 4-6c | 92 | 70 | 76% | 78c | $-31.78 |
 | polymarket | 6-8c | 41 | 30 | 73% | 73c | $+3.55 |
