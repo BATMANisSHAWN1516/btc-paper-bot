@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 33 | 19 | 14 | $-30.75 |
 | kalshi | 9c | 27 | 14 | 13 | $-41.60 |
 | kalshi | 10c | 22 | 11 | 11 | $-32.41 |
-| polymarket | 0c | 485 | 409 | 76 | $-13.04 |
+| polymarket | 0c | 486 | 410 | 76 | $-9.26 |
 | polymarket | 1c | 305 | 242 | 63 | $-10.63 |
 | polymarket | 2c | 226 | 171 | 55 | $-39.34 |
 | polymarket | 3c | 167 | 126 | 41 | $+37.14 |
@@ -98,7 +98,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 761 | 624 | 82% | 83c | $-198.14 |
+| kalshi | below fair (no discount) | 762 | 625 | 82% | 83c | $-196.43 |
 | kalshi | 0-2c | 421 | 370 | 88% | 88c | $-14.24 |
 | kalshi | 2-4c | 161 | 124 | 77% | 80c | $-116.59 |
 | kalshi | 4-6c | 81 | 59 | 73% | 77c | $-68.61 |
@@ -106,8 +106,8 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8-10c | 20 | 11 | 55% | 71c | $-54.85 |
 | kalshi | 10-15c | 14 | 8 | 57% | 69c | $-30.24 |
 | kalshi | 15c+ | 11 | 5 | 45% | 46c | $-1.73 |
-| polymarket | below fair (no discount) | 862 | 709 | 82% | 83c | $-204.32 |
-| polymarket | 0-2c | 425 | 374 | 88% | 88c | $+3.49 |
+| polymarket | below fair (no discount) | 863 | 710 | 82% | 83c | $-202.74 |
+| polymarket | 0-2c | 426 | 375 | 88% | 87c | $+7.27 |
 | polymarket | 2-4c | 181 | 141 | 78% | 80c | $-95.13 |
 | polymarket | 4-6c | 90 | 68 | 76% | 78c | $-37.66 |
 | polymarket | 6-8c | 41 | 30 | 73% | 73c | $+3.55 |
@@ -145,7 +145,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 ## $10 to $37.70 daily challenge (all-in, pretend money)
 
-Finished days: 18, hit the target: 2, busted: 0
+Finished days: 20, hit the target: 2, busted: 0
 
-- Today on kalshi: $0.28 after 1 trades (active); started with $10.00, you'd have added $48.29 so far
-- Today on polymarket: $0.45 after 1 trades (active); started with $10.00, you'd have added $58.39 so far
+- Today on kalshi: $10.00 after 0 trades (active); started with $10.00, you'd have added $58.01 so far
+- Today on polymarket: $10.00 after 0 trades (active); started with $10.00, you'd have added $67.94 so far
