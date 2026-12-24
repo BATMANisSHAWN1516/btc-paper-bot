@@ -2006,6 +2006,32 @@
     "kalshi-fast": 508.86,
     "polymarket-fast": 517.95
    }
+  },
+  {
+   "started": "2026-12-24T04:04:15Z",
+   "start_bankroll": {
+    "kalshi": 595.76,
+    "polymarket": 584.37,
+    "kalshi-6pct": 620.15,
+    "polymarket-6pct": 580.36,
+    "kalshi-challenge": 0.52,
+    "polymarket-challenge": 0.08,
+    "kalshi-double": 579.98,
+    "polymarket-double": 573.69,
+    "kalshi-safe": 570.54,
+    "polymarket-safe": 552.8,
+    "kalshi-careful": 504.87,
+    "polymarket-careful": 527.05,
+    "kalshi-mix": 490.55,
+    "polymarket-mix": 510.49,
+    "kalshi-calib": 493.56,
+    "polymarket-calib": 475.44,
+    "kalshi-real": 435.21,
+    "polymarket-real": 461.5,
+    "kalshi-fast": 508.86,
+    "polymarket-fast": 517.95
+   },
+   "stopped": {}
   }
  ],
  "challenge": {
@@ -2343,42 +2369,42 @@
  "real_wait": [],
  "pause_warn": {
   "kalshi": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 595.76
   },
   "polymarket": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 67%, needed 72% to break even",
    "bankroll": 584.37
   },
   "kalshi-6pct": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 63%, needed 74% to break even",
    "bankroll": 620.15
   },
   "polymarket-6pct": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 60%, needed 72% to break even",
    "bankroll": 580.36
   },
   "kalshi-double": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 579.98
   },
   "polymarket-double": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 67%, needed 72% to break even",
    "bankroll": 573.69
   },
   "polymarket-safe": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 552.8
   },
   "kalshi-safe": {
-   "at": "2026-12-24T04:03:42Z",
+   "at": "2026-12-24T04:19:02Z",
    "why": "last 30 trades won 73%, needed 74% to break even",
    "bankroll": 570.54
   }
