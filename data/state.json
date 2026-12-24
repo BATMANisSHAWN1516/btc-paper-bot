@@ -2369,42 +2369,42 @@
  "real_wait": [],
  "pause_warn": {
   "kalshi": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 595.76
   },
   "polymarket": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 67%, needed 72% to break even",
    "bankroll": 584.37
   },
   "kalshi-6pct": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 63%, needed 74% to break even",
    "bankroll": 620.15
   },
   "polymarket-6pct": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 60%, needed 72% to break even",
    "bankroll": 580.36
   },
   "kalshi-double": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 579.98
   },
   "polymarket-double": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 67%, needed 72% to break even",
    "bankroll": 573.69
   },
   "polymarket-safe": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 70%, needed 73% to break even",
    "bankroll": 552.8
   },
   "kalshi-safe": {
-   "at": "2026-12-24T04:19:02Z",
+   "at": "2026-12-24T04:34:02Z",
    "why": "last 30 trades won 73%, needed 74% to break even",
    "bankroll": 570.54
   }
