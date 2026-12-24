@@ -1,25 +1,25 @@
 {
  "bankroll": {
-  "kalshi": 593.46,
-  "polymarket": 595.54,
-  "kalshi-6pct": 614.51,
-  "polymarket-6pct": 602.24,
+  "kalshi": 575.28,
+  "polymarket": 577.36,
+  "kalshi-6pct": 576.91,
+  "polymarket-6pct": 565.26,
   "kalshi-challenge": 0.3,
   "polymarket-challenge": 0.16,
-  "kalshi-double": 577.77,
-  "polymarket-double": 583.53,
-  "kalshi-safe": 568.26,
-  "polymarket-safe": 563.22,
+  "kalshi-double": 560.22,
+  "polymarket-double": 565.98,
+  "kalshi-safe": 551.34,
+  "polymarket-safe": 546.3,
   "kalshi-careful": 504.87,
   "polymarket-careful": 527.05,
   "kalshi-mix": 490.55,
   "polymarket-mix": 510.49,
   "kalshi-calib": 493.56,
   "polymarket-calib": 475.44,
-  "kalshi-real": 435.21,
-  "polymarket-real": 465.74,
-  "kalshi-fast": 499.6,
-  "polymarket-fast": 512.17
+  "kalshi-real": 421.85,
+  "polymarket-real": 451.78,
+  "kalshi-fast": 484.42,
+  "polymarket-fast": 496.38
  },
  "pending": [],
  "done_windows": [
@@ -194,7 +194,9 @@
   "kalshi|KXBTC15M-26DEC240530-30",
   "polymarket|btc-updown-15m-1798107300",
   "kalshi|KXBTC15M-26DEC240630-30",
-  "polymarket|btc-updown-15m-1798110900"
+  "polymarket|btc-updown-15m-1798110900",
+  "kalshi|KXBTC15M-26DEC240800-00",
+  "polymarket|btc-updown-15m-1798116300"
  ],
  "pair_windows": [],
  "sessions": [
@@ -2436,30 +2438,34 @@
   "kalshi-fast|kalshi|KXBTC15M-26DEC240630-30",
   "kalshi-real|kalshi|KXBTC15M-26DEC240630-30",
   "polymarket-fast|polymarket|btc-updown-15m-1798110900",
-  "polymarket-real|polymarket|btc-updown-15m-1798110900"
+  "polymarket-real|polymarket|btc-updown-15m-1798110900",
+  "kalshi-fast|kalshi|KXBTC15M-26DEC240800-00",
+  "kalshi-real|kalshi|KXBTC15M-26DEC240800-00",
+  "polymarket-fast|polymarket|btc-updown-15m-1798116300",
+  "polymarket-real|polymarket|btc-updown-15m-1798116300"
  ],
  "delay": [],
  "real_wait": [],
  "pause_warn": {
   "kalshi": {
-   "at": "2026-12-24T12:49:22Z",
-   "why": "last 30 trades won 70%, needed 72% to break even",
-   "bankroll": 593.46
+   "at": "2026-12-24T13:04:42Z",
+   "why": "last 30 trades won 67%, needed 72% to break even",
+   "bankroll": 575.28
   },
   "kalshi-6pct": {
-   "at": "2026-12-24T12:49:22Z",
-   "why": "last 30 trades won 67%, needed 73% to break even",
-   "bankroll": 614.51
+   "at": "2026-12-24T13:04:42Z",
+   "why": "last 30 trades won 63%, needed 72% to break even",
+   "bankroll": 576.91
   },
   "polymarket-6pct": {
-   "at": "2026-12-24T12:49:22Z",
-   "why": "last 30 trades won 63%, needed 70% to break even",
-   "bankroll": 602.24
+   "at": "2026-12-24T13:04:42Z",
+   "why": "last 30 trades won 60%, needed 71% to break even",
+   "bankroll": 565.26
   },
   "kalshi-double": {
-   "at": "2026-12-24T12:49:22Z",
-   "why": "last 30 trades won 70%, needed 72% to break even",
-   "bankroll": 577.77
+   "at": "2026-12-24T13:04:42Z",
+   "why": "last 30 trades won 67%, needed 72% to break even",
+   "bankroll": 560.22
   }
  },
  "adjust_done": "2026-12-23 stale-start fix"
