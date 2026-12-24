@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 507 | 425 | 82 | $-147.58 |
+| kalshi | 0c | 508 | 426 | 82 | $-147.23 |
 | kalshi | 1c | 314 | 246 | 68 | $-139.91 |
 | kalshi | 2c | 219 | 162 | 57 | $-151.40 |
 | kalshi | 3c | 157 | 111 | 46 | $-137.19 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 36 | 21 | 15 | $-30.91 |
 | kalshi | 9c | 30 | 16 | 14 | $-41.76 |
 | kalshi | 10c | 25 | 13 | 12 | $-32.57 |
-| polymarket | 0c | 536 | 454 | 82 | $+13.19 |
+| polymarket | 0c | 537 | 455 | 82 | $+13.50 |
 | polymarket | 1c | 340 | 273 | 67 | $+20.84 |
 | polymarket | 2c | 252 | 193 | 59 | $-21.40 |
 | polymarket | 3c | 186 | 142 | 44 | $+54.02 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 833 | 686 | 82% | 83c | $-174.42 |
-| kalshi | 0-2c | 459 | 405 | 88% | 88c | $-15.99 |
+| kalshi | below fair (no discount) | 834 | 687 | 82% | 83c | $-174.19 |
+| kalshi | 0-2c | 460 | 406 | 88% | 88c | $-15.64 |
 | kalshi | 2-4c | 182 | 140 | 77% | 80c | $-140.52 |
 | kalshi | 4-6c | 87 | 61 | 70% | 77c | $-108.35 |
 | kalshi | 6-8c | 41 | 27 | 66% | 75c | $-68.45 |
 | kalshi | 8-10c | 21 | 11 | 52% | 71c | $-67.14 |
 | kalshi | 10-15c | 15 | 8 | 53% | 69c | $-42.06 |
 | kalshi | 15c+ | 13 | 7 | 54% | 49c | $+9.93 |
-| polymarket | below fair (no discount) | 935 | 772 | 83% | 83c | $-171.30 |
-| polymarket | 0-2c | 470 | 415 | 88% | 87c | $+31.33 |
+| polymarket | below fair (no discount) | 936 | 773 | 83% | 83c | $-171.05 |
+| polymarket | 0-2c | 471 | 416 | 88% | 87c | $+31.64 |
 | polymarket | 2-4c | 198 | 155 | 78% | 80c | $-98.63 |
 | polymarket | 4-6c | 103 | 78 | 76% | 77c | $-33.78 |
 | polymarket | 6-8c | 44 | 32 | 73% | 73c | $-0.85 |
