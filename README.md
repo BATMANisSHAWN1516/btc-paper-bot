@@ -71,7 +71,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Cutoff | Trades | Wins | Losses | P&L |
 |---|---|---|---|---|---|
-| kalshi | 0c | 520 | 436 | 84 | $-155.13 |
+| kalshi | 0c | 521 | 437 | 84 | $-155.05 |
 | kalshi | 1c | 323 | 253 | 70 | $-149.92 |
 | kalshi | 2c | 225 | 166 | 59 | $-166.20 |
 | kalshi | 3c | 160 | 113 | 47 | $-142.57 |
@@ -82,7 +82,7 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 | kalshi | 8c | 37 | 22 | 15 | $-25.90 |
 | kalshi | 9c | 31 | 17 | 14 | $-36.75 |
 | kalshi | 10c | 26 | 14 | 12 | $-27.56 |
-| polymarket | 0c | 551 | 467 | 84 | $+18.11 |
+| polymarket | 0c | 552 | 468 | 84 | $+18.16 |
 | polymarket | 1c | 351 | 282 | 69 | $+21.08 |
 | polymarket | 2c | 257 | 196 | 61 | $-31.17 |
 | polymarket | 3c | 189 | 143 | 46 | $+36.83 |
@@ -98,16 +98,16 @@ Accounts ending in -6pct copy the same trades with 6% bets instead of 3%.
 
 | Venue | Discount vs fair | Trades | Wins | Win rate | Avg paid | P&L |
 |---|---|---|---|---|---|---|
-| kalshi | below fair (no discount) | 854 | 703 | 82% | 83c | $-179.68 |
-| kalshi | 0-2c | 470 | 415 | 88% | 88c | $-18.87 |
+| kalshi | below fair (no discount) | 855 | 704 | 82% | 83c | $-179.60 |
+| kalshi | 0-2c | 471 | 416 | 88% | 88c | $-18.80 |
 | kalshi | 2-4c | 187 | 143 | 76% | 80c | $-160.33 |
 | kalshi | 4-6c | 88 | 61 | 69% | 77c | $-119.85 |
 | kalshi | 6-8c | 42 | 27 | 64% | 75c | $-80.21 |
 | kalshi | 8-10c | 21 | 11 | 52% | 71c | $-67.14 |
 | kalshi | 10-15c | 15 | 8 | 53% | 69c | $-42.06 |
 | kalshi | 15c+ | 14 | 8 | 57% | 51c | $+14.94 |
-| polymarket | below fair (no discount) | 956 | 790 | 83% | 83c | $-160.19 |
-| polymarket | 0-2c | 482 | 426 | 88% | 87c | $+34.97 |
+| polymarket | below fair (no discount) | 957 | 791 | 83% | 83c | $-160.14 |
+| polymarket | 0-2c | 483 | 427 | 88% | 87c | $+35.02 |
 | polymarket | 2-4c | 201 | 157 | 78% | 80c | $-102.81 |
 | polymarket | 4-6c | 104 | 78 | 75% | 77c | $-45.28 |
 | polymarket | 6-8c | 45 | 32 | 71% | 73c | $-12.45 |
